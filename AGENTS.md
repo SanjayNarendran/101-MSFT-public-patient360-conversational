@@ -3,10 +3,15 @@
 This repository is a Microsoft Fabric demo: synthetic Epic-style EHR data, a PACS with DICOM images, clinical
 documents, OMOP (Silver) and i2b2 (Gold) layers, semantic models, natural-language cohort discovery with GitHub
 Copilot, Fabric Apps (Project Rayfin) for approving and delivering data requests, and Patient 360 with Ask, a
-conversation with GitHub Copilot about one patient or many. The [README](README.md) describes it. The repository holds
-code only: every dataset is downloaded from its publisher during setup.
+conversation with GitHub Copilot about one patient or many. It also includes Coding Command Center, Revenue Cycle
+and Digital Quality Measures. [README](README.md) maps the apps. Build datasets locally from public sources and
+the handwritten simulation templates.
 
 ## Setting it up
+
+Ask which apps the person wants and whether to stay local. For a local install follow
+[Local setup without Fabric](docs/setup.md#local-setup-without-fabric) and stop after the requested checks.
+Never accept a licence or use a Copilot model on the person's behalf without their involvement.
 
 To set the demo up on a new computer or in a new tenant, follow [docs/setup.md](docs/setup.md) from the top. In VS Code,
 the **Demo Setup** agent does this.
@@ -35,9 +40,17 @@ the **Demo Setup** agent does this.
   The same goes for the Container Apps of the Discovery tab and Ask (stop them, minimum replicas 0).
 - **Git.** Commit messages are short sentences in the imperative ("Add the Discovery tab to the approval app"). Don't
   commit settings, state, Rayfin deployment state (`apps/*/rayfin/.deployments.json`, `apps/*/rayfin/.env`), a
-  deployed app's address in a `rayfin.yml`, or downloaded and generated data.
+  deployed app's address in a `rayfin.yml`, or downloaded and generated data. Keep the two source packages
+  `apps/approval/packages/data` and `apps/patient360/rayfin/data` tracked; do not exclude them as datasets.
 
 ## Working in this repository
+
+- [Coding](apps/coding/README.md) runs on 8774. Build the scenarios locally and export them before `33_patient360_coding.py`.
+  `33` extends the local copy from `24` and can merge into native OneLake Delta. Regenerate claim previews
+  before the hosted patient app build. Patient 360 without `33` must work without any Coding tables.
+- [Revenue Cycle](apps/rcm/README.md) runs on 8773. [Digital Quality Measures](apps/dqm/README.md) runs on 8772
+  and needs local Silver OMOP. Use `NO_CHAT=1` for local checks. Keep the optional shared relay separate from
+  Discovery and Ask. Use Node 22.12+ (22.x) or 24 for the complete suite.
 
 - Python: always `.venv/bin/python`. On macOS, scripts that load the SQL driver restart Python with Homebrew's OpenSSL
   (`common.ensure_openssl()`), so code fed through standard input runs nothing; save it to a `.py` file and set

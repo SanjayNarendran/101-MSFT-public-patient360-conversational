@@ -1,0 +1,322 @@
+/* Briefing tab (assets/js/briefing.js): a one-page view for executives, with a full-screen Present mode. */
+#brApp { --br-side: clamp(260px, 25cqw, 370px); padding-bottom: 40px; }
+
+/* the headline and the band of numbers */
+.br-top { padding: 44px 0 40px; }
+.br-head { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 20px; }
+.br-eyebrow { font-size: 13px; color: var(--muted); }
+.br-present-wrap { display: flex; align-items: center; gap: 12px; }
+.br-present-hint { font-size: 12.5px; color: var(--muted); }
+.br-appendix {
+  all: unset; cursor: pointer; font-size: 13.5px; color: var(--text-2); padding-bottom: 1px; border-bottom: 1px solid var(--border-strong);
+}
+.br-appendix:hover { color: var(--text); border-color: var(--text); }
+.br-appendix:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.br-headline {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(32px, 3.9cqw, 58px); line-height: 1.04; letter-spacing: -0.015em;
+  margin: 0 0 18px; max-width: none; text-wrap: pretty;
+}
+.br-lede { font-size: 17px; line-height: 1.55; color: var(--text-2); margin: 0 0 40px; max-width: none; }
+.br-band { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--text); }
+.br-num {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 7px; min-width: 0;
+  padding: 20px 20px 4px; border-left: 1px solid var(--border);
+}
+.br-num:first-child { border-left: 0; padding-left: 0; }
+.br-num:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.br-num-label { font-size: 13.5px; color: var(--text-2); }
+.br-num:hover .br-num-label { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.br-num-value {
+  font-family: var(--font-display); font-size: clamp(36px, 3.6cqw, 60px); font-weight: 500; line-height: 1; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; color: var(--text); min-height: 1em; white-space: nowrap;
+}
+.br-num-risk .br-num-value { color: var(--accent); }
+.br-num-delta { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.br-num-delta.bad { color: var(--accent); }
+.br-num-delta.flat { font-weight: 500; }
+.br-num-bench { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+/* one section per visual: the sentence on the left, the picture on the right */
+.br-sec {
+  display: grid; grid-template-columns: var(--br-side) minmax(0, 1fr); gap: 24px clamp(32px, 4cqw, 72px);
+  padding: 48px 0 56px; border-top: 1px solid var(--border-strong);
+}
+.br-sec { grid-template-rows: auto 1fr; }
+.br-sec > .br-side { grid-column: 1; grid-row: 1 / span 2; }
+.br-sec > .br-stage { grid-column: 2; grid-row: 1; }
+.br-sec > .br-note { grid-column: 2; grid-row: 2; align-self: start; }
+.br-side { min-width: 0; }
+
+/* the note under each visual: the executive takeaway and the next steps */
+.br-note:empty { display: none; }
+.br-note {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px clamp(24px, 3cqw, 48px); min-width: 0;
+  border-top: 1px solid var(--border); padding-top: 14px;
+}
+.br-note-label { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.br-note-text { font-size: 14px; line-height: 1.5; color: var(--text); margin: 0; }
+.br-note-steps { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.br-note-steps li + li { margin-top: 4px; }
+.br-note-steps li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.br-note-when { color: var(--text); font-variant-numeric: tabular-nums; }
+.br-kicker {
+  display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px;
+  font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
+}
+.br-kicker-num { font-variant-numeric: tabular-nums; }
+.br-title {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(24px, 2.2cqw, 33px); line-height: 1.12; letter-spacing: -0.01em;
+  margin: 0 0 14px; text-wrap: pretty;
+}
+.br-sub { font-size: 14px; line-height: 1.55; color: var(--text-2); margin: 0 0 18px; }
+.br-link {
+  all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; padding-bottom: 2px;
+  font-size: 13.5px; font-weight: 500; color: var(--text); border-bottom: 1px solid var(--border-strong);
+}
+.br-link:hover { border-color: var(--text); }
+.br-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.br-stage { min-width: 0; }
+.br-loading { color: var(--muted); font-size: 13px; padding: 48px 0; }
+
+/* charts */
+.br-svg { display: block; overflow: visible; font-family: var(--font); }
+.br-svg text { fill: var(--text); }
+.br-svg .br-hit { fill: transparent; cursor: pointer; }
+.br-svg .br-grid { stroke: var(--grid); stroke-width: 1; }
+.br-svg .br-axis { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+
+.br-svg .br-flow { cursor: default; transition: fill-opacity .2s; }
+.br-svg .br-flow.ink { fill: var(--text); fill-opacity: .12; }
+.br-svg .br-flow.grey { fill: var(--neutral); fill-opacity: .32; }
+.br-svg .br-flow.hot { fill: var(--accent); fill-opacity: .6; }
+.br-svg .br-flow.open { fill: var(--text-2); fill-opacity: .3; }
+.br-svg .br-flow:hover { fill-opacity: .26; }
+.br-svg .br-flow.hot:hover { fill-opacity: .85; }
+.br-svg .br-node.ink { fill: var(--text); }
+.br-svg .br-node.grey { fill: var(--neutral); }
+.br-svg .br-node.hot { fill: var(--accent); }
+.br-svg .br-node.open { fill: var(--text-2); }
+.br-svg .br-lbl-name { font-size: 13px; fill: var(--text-2); }
+.br-svg .br-lbl-val { font-size: 15px; font-weight: 600; fill: var(--text); font-variant-numeric: tabular-nums; }
+.br-svg .br-lbl-val.big { font-family: var(--font-display); font-size: 25px; font-weight: 500; }
+.br-svg .br-lbl-note { font-size: 12.5px; fill: var(--muted); }
+.br-svg .br-lbl.hot .br-lbl-name, .br-svg .br-lbl.hot .br-lbl-val { fill: var(--accent); }
+.br-svg .br-lbl.muted .br-lbl-val { fill: var(--text-2); }
+
+/* the cycle: one column per step on a common baseline */
+.br-svg .br-phase { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; fill: var(--accent); }
+.br-svg .br-phase-rule { stroke: var(--accent); stroke-width: 1; }
+.br-svg .br-sky-base { stroke: var(--text); stroke-width: 1; }
+.br-svg .br-col.grey { fill: var(--neutral); }
+.br-svg .br-col.hot { fill: var(--accent); }
+.br-svg .br-col-val { font-family: var(--font-display); font-weight: 500; fill: var(--text); font-variant-numeric: tabular-nums; }
+.br-svg .br-col-name { fill: var(--text-2); }
+.br-svg .br-col-n { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.br-svg .br-sky-ann { font-size: 13px; font-weight: 600; fill: var(--accent); }
+/* the cycle as a faceted band: flat across each step, straight joins between steps */
+.br-svg .br-band-fill { fill: var(--text); fill-opacity: .13; }
+.br-svg .br-band-hot { fill: var(--accent); fill-opacity: .86; }
+.br-svg .br-stream {
+  stroke: var(--text); stroke-opacity: .45; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 18;
+  animation: br-stream 3.6s linear infinite; pointer-events: none;
+}
+@keyframes br-stream { to { stroke-dashoffset: -18.1; } }
+.br-svg .br-divider { stroke: var(--border); stroke-dasharray: 2 4; }
+.br-svg .br-stage-name { font-size: 13px; fill: var(--text-2); }
+.br-svg .br-stage-val { font-family: var(--font-display); font-size: 21px; font-weight: 500; fill: var(--text); font-variant-numeric: tabular-nums; }
+.br-svg .br-stage-n { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.br-svg .br-band-pct { font-family: var(--font-display); font-size: 27px; font-weight: 600; fill: var(--bg); font-variant-numeric: tabular-nums; pointer-events: none; }
+.br-svg .br-band-pct-s { font-size: 12px; font-weight: 600; fill: var(--bg); pointer-events: none; }
+.br-presenting .br-svg .br-stage-name { font-size: 14px; }
+.br-presenting .br-svg .br-stage-n { font-size: 13px; }
+@media (prefers-reduced-motion: reduce) {
+  .br-svg .br-stream { animation: none; }
+}
+
+.br-svg .br-warn-name { font-size: 15px; font-weight: 500; }
+.br-svg .br-warn-cat { font-size: 12.5px; fill: var(--muted); }
+.br-svg .br-warn-line { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.br-svg .br-warn-dot { fill: var(--accent); }
+.br-svg .br-warn-report { fill: var(--bg); stroke: var(--text-2); stroke-width: 2; }
+.br-svg .br-warn-lead { font-size: 13px; font-weight: 600; fill: var(--accent); }
+.br-svg .br-warn-date { font-size: 12px; fill: var(--muted); }
+.br-svg .br-warn-amt { font-family: var(--font-display); font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.br-svg .br-today { stroke: var(--text-2); stroke-dasharray: 3 3; }
+.br-svg .br-fc-band { fill: var(--accent); fill-opacity: .16; }
+.br-svg .br-fc-line { fill: none; stroke: var(--accent); stroke-width: 2.6; }
+.br-svg .br-act-line { fill: none; stroke: var(--text); stroke-width: 2.2; }
+.br-svg .br-bt-line { fill: none; stroke: var(--text-2); stroke-width: 1.6; stroke-dasharray: 4 4; }
+.br-svg .br-end { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.br-svg .br-end.hot { fill: var(--accent); }
+.br-svg .br-end.muted { fill: var(--text-2); }
+
+/* the map and its list */
+.br-map-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px 40px; align-items: start; }
+.br-map { min-width: 0; }
+.br-svg .br-state { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 1.2; stroke-linejoin: round; }
+.br-svg .br-fac circle:not(.br-hit) { fill: var(--text); fill-opacity: .82; stroke: var(--bg); stroke-width: 1.5; }
+.br-svg .br-fac.hot circle:not(.br-hit) { fill: var(--accent); fill-opacity: .92; }
+.br-svg .br-fac-num { font-size: 12px; font-weight: 700; fill: var(--bg); pointer-events: none; }
+.br-svg .br-fac-city { font-size: 13px; font-weight: 500; pointer-events: none; }
+.br-group + .br-group { margin-top: 26px; }
+.br-group-head { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.br-fac-list { list-style: none; margin: 0; padding: 0; }
+.br-fac-item {
+  all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; width: 100%;
+  padding: 10px 0 10px 14px; border-top: 1px solid var(--border);
+}
+.br-fac-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.br-fac-rank { font-size: 14px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.br-fac-item.hot .br-fac-rank { color: var(--accent); }
+.br-fac-body { min-width: 0; }
+.br-fac-name { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; font-weight: 500; color: var(--text); }
+.br-fac-net { color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.br-fac-issue { display: block; margin-top: 3px; font-size: 13px; line-height: 1.45; color: var(--text-2); }
+.br-fac-item:hover .br-fac-name > :first-child, .br-fac-item:hover .br-fac-name { text-decoration: underline; text-underline-offset: 3px; }
+
+/* decisions */
+.br-dec { list-style: none; margin: 0; padding: 0; }
+.br-dec-item { display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(150px, 200px); gap: 8px 24px; padding: 24px 0; border-top: 1px solid var(--border); }
+.br-dec-item:first-child { border-top: 2px solid var(--text); }
+.br-dec-num { font-family: var(--font-display); font-size: 46px; line-height: .9; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+.br-dec-action { font-family: var(--font-display); font-size: clamp(20px, 1.7cqw, 25px); line-height: 1.2; font-weight: 500; margin-bottom: 8px; text-wrap: pretty; }
+.br-dec-why { font-size: 14px; line-height: 1.5; color: var(--text-2); margin-bottom: 14px; }
+.br-dec-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.br-dec-meta { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 3px; }
+.br-dec-amt { font-family: var(--font-display); font-size: 36px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; margin-bottom: 10px; }
+.br-dec-owner-l { font-size: 12px; color: var(--muted); }
+.br-dec-owner { font-size: 13.5px; color: var(--text); }
+
+/* Present mode: the top band, then sections 01 to 06, one per screen, each sized to fit a laptop screen */
+.br-present-bar { display: none; }
+html.br-lock, html.br-lock body { overflow: hidden; }
+.br-presenting .br-slide { display: none; }
+.br-presenting .br-slide.on {
+  position: fixed; inset: 0; z-index: 110; overflow: auto; background: var(--bg); border-top: 0;
+  padding: clamp(28px, 5.5vh, 64px) clamp(32px, 4.5vw, 88px) 72px;
+}
+.br-presenting .br-sec.on {
+  display: grid; align-content: safe center; grid-template-columns: minmax(280px, 26vw) minmax(0, 1fr); grid-template-rows: auto auto;
+  gap: 18px clamp(32px, 3.5vw, 64px);
+}
+.br-presenting .br-sec.on > .br-side { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+.br-presenting .br-sec.on > .br-stage { grid-column: 2; grid-row: 1; }
+.br-presenting .br-sec.on > .br-note { grid-column: 2; grid-row: 2; }
+.br-presenting .br-top.on { display: flex; flex-direction: column; justify-content: safe center; }
+.br-presenting .br-present-wrap { display: none; }
+.br-presenting .br-link { display: none; }
+.br-presenting .br-kicker { font-size: 14px; margin-bottom: 12px; }
+.br-presenting .br-title { font-size: clamp(27px, 2.5vw, 42px); }
+.br-presenting .br-sub { font-size: clamp(15px, 1.15vw, 18px); margin-bottom: 0; }
+.br-presenting .br-headline { font-size: clamp(38px, 4.2vw, 70px); }
+.br-presenting .br-lede { font-size: clamp(17px, 1.4vw, 22px); }
+.br-presenting .br-num-label { font-size: 15px; }
+.br-presenting .br-num-delta { font-size: 14.5px; }
+.br-presenting .br-num-bench { font-size: 14px; }
+.br-presenting .br-note { padding-top: 12px; }
+.br-presenting .br-note-label { font-size: 13.5px; }
+.br-presenting .br-note-text, .br-presenting .br-note-steps { font-size: clamp(15px, 1.2vw, 18px); line-height: 1.42; }
+.br-presenting .br-svg .br-axis { font-size: 13.5px; }
+.br-presenting .br-svg .br-lbl-name { font-size: 14.5px; }
+.br-presenting .br-svg .br-lbl-val { font-size: 17px; }
+.br-presenting .br-svg .br-lbl-val.big { font-size: 27px; }
+.br-presenting .br-svg .br-lbl-note { font-size: 13.5px; }
+.br-presenting .br-svg .br-phase { font-size: 13px; }
+.br-presenting .br-svg .br-col-n { font-size: 13.5px; }
+.br-presenting .br-svg .br-sky-ann { font-size: 15px; }
+.br-presenting .br-svg .br-warn-name { font-size: 17px; }
+.br-presenting .br-svg .br-warn-cat { font-size: 14px; }
+.br-presenting .br-svg .br-warn-lead { font-size: 15px; }
+.br-presenting .br-svg .br-warn-date { font-size: 13.5px; }
+.br-presenting .br-svg .br-warn-amt { font-size: 24px; }
+.br-presenting .br-svg .br-end { font-size: 15px; }
+.br-presenting .br-svg .br-fac-city { font-size: 15px; }
+.br-presenting .br-map-wrap { grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 16px 32px; }
+.br-presenting .br-group + .br-group { margin-top: 14px; }
+.br-presenting .br-fac-item { padding: 7px 0 7px 12px; }
+.br-presenting .br-fac-name { font-size: 16px; }
+.br-presenting .br-fac-issue { font-size: 14px; line-height: 1.4; }
+.br-presenting .br-fac-item:not(.hot) .br-fac-issue { display: none; }
+/* the hospital list needs the full height, so in Present this slide's note sits under the heading */
+@media (min-height: 860px) { .br-presenting .br-fac-item.hot .br-fac-issue { -webkit-line-clamp: 3; } }
+.br-presenting .br-fac-item.hot .br-fac-issue { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.br-presenting .br-dec-item { padding: 16px 0; }
+.br-presenting .br-dec-btns { display: none; }
+.br-presenting .br-dec-why { font-size: 15px; margin-bottom: 0; }
+.br-presenting .br-dec-action { font-size: clamp(20px, 1.75vw, 28px); }
+.br-presenting .br-present-bar { display: flex; position: fixed; z-index: 111; right: 24px; bottom: 16px; gap: 8px; align-items: center; }
+.br-present-count { min-width: 52px; text-align: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@container page (max-width: 1240px) {
+  .br-sec { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 40px 0 48px; }
+  .br-sec > .br-side, .br-sec > .br-stage, .br-sec > .br-note { grid-column: 1; grid-row: auto; }
+}
+@container page (max-width: 1000px) {
+  .br-map-wrap { grid-template-columns: minmax(0, 1fr); }
+  .br-band { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .br-num:nth-child(4) { border-left: 0; padding-left: 0; }
+  .br-dec-item { grid-template-columns: 44px minmax(0, 1fr); }
+  .br-dec-meta { grid-column: 2; align-items: flex-start; text-align: left; }
+}
+
+/* the cycle band needs the full width for its twelve steps */
+.br-sec.br-wide { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+.br-wide > .br-side, .br-wide > .br-stage, .br-wide > .br-note { grid-column: 1; grid-row: auto; }
+.br-wide .br-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 4cqw, 72px); align-items: end; }
+.br-wide .br-kicker { grid-column: 1 / -1; }
+.br-wide .br-title { margin-bottom: 0; }
+.br-wide .br-sub { margin-bottom: 8px; }
+.br-wide .br-link { grid-column: 2; justify-self: start; }
+.br-presenting .br-sec.br-wide.on { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+.br-presenting .br-sec.br-wide.on > * { grid-column: 1; grid-row: auto; }
+@container page (max-width: 1000px) {
+  .br-wide .br-side { grid-template-columns: minmax(0, 1fr); }
+  .br-wide .br-title { margin-bottom: 14px; }
+  .br-wide .br-link { grid-column: 1; }
+}
+
+/* Present: one fixed 1600 x 900 frame scaled to the window. The heading, the visual box, the note band and the controls sit
+   at the same place on every step; the text crossfades in place and the new visual draws in. */
+.br-top > .br-note { display: none; }
+.br-presenting::before { content: ""; position: fixed; inset: 0; z-index: 109; background: var(--bg); }
+.br-presenting .br-slide.on {
+  position: fixed; left: 50%; top: 50%; right: auto; bottom: auto; width: 1600px; height: 900px; margin: 0; padding: 0;
+  transform: translate(-50%, -50%) scale(var(--br-k, 1)); transform-origin: 50% 50%; overflow: hidden;
+}
+.br-presenting .br-sec.on, .br-presenting .br-top.on { display: block; }
+.br-presenting .br-slide.on > .br-side, .br-presenting .br-top.on > .br-head { position: static; display: block; margin: 0; }
+.br-presenting .br-slide.on .br-kicker, .br-presenting .br-top.on .br-eyebrow {
+  position: absolute; left: 64px; top: 40px; width: 1472px; height: 20px; margin: 0; font-size: 15px; line-height: 20px;
+}
+.br-presenting .br-top.on .br-eyebrow { font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.br-presenting .br-slide.on .br-title, .br-presenting .br-top.on .br-headline {
+  position: absolute; left: 64px; top: 72px; width: 1472px; height: 88px; margin: 0; font-size: 38px; line-height: 44px; letter-spacing: -0.01em;
+  overflow: hidden;
+}
+.br-presenting .br-slide.on .br-sub, .br-presenting .br-top.on .br-lede {
+  position: absolute; left: 64px; top: 168px; width: 1472px; height: 52px; margin: 0; font-size: 17px; line-height: 26px; color: var(--text-2);
+  overflow: hidden;
+}
+.br-presenting .br-slide.on > .br-stage, .br-presenting .br-top.on > .br-band {
+  position: absolute; left: 64px; top: 236px; width: 1472px; height: 452px; margin: 0; overflow: hidden;
+}
+.br-presenting .br-top.on > .br-band { align-content: center; border-top: 0; }
+.br-presenting .br-top.on .br-num { border-top: 2px solid var(--text); padding-top: 26px; }
+.br-presenting .br-top.on .br-num:first-child { padding-left: 0; }
+.br-presenting .br-top.on .br-num-value { font-size: 64px; }
+.br-presenting .br-slide.on > .br-note {
+  position: absolute; left: 64px; top: 702px; width: 1472px; height: 142px; margin: 0; padding-top: 12px; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; align-content: start;
+}
+.br-presenting .br-slide.on .br-note-label { font-size: 14px; line-height: 18px; height: 18px; margin-bottom: 8px; }
+.br-presenting .br-slide.on .br-note-text, .br-presenting .br-slide.on .br-note-steps { font-size: 16.5px; line-height: 1.4; }
+.br-presenting .br-slide.on > .br-present-bar { position: absolute; left: auto; top: auto; right: 64px; bottom: 12px; display: flex; }
+.br-presenting .br-slide.on .br-fac-item.hot .br-fac-issue { -webkit-line-clamp: 1; }
+.br-presenting .br-slide.on .br-fac-item { padding: 6px 0 6px 12px; }
+.br-presenting .br-slide.on .br-group + .br-group { margin-top: 10px; }
+.br-presenting .br-slide.on .br-kicker, .br-presenting .br-slide.on .br-title, .br-presenting .br-slide.on .br-sub,
+.br-presenting .br-top.on .br-headline, .br-presenting .br-top.on .br-lede,
+.br-presenting .br-slide.on .br-note-text, .br-presenting .br-slide.on .br-note-steps { animation: br-fade 260ms ease-out both; }
+@keyframes br-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .br-presenting .br-slide.on * { animation: none; } }

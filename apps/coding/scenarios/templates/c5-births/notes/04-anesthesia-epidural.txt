@@ -1,0 +1,19 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+ANESTHESIA PROCEDURE NOTE - LABOR EPIDURAL
+
+Patient: MORETZ, ALYSSA N      MRN: 88551098      CSN: 9100000005
+Date of service: 12/09/2026 01:05
+Anesthesiologist: Owen Fairley, MD
+
+Indication: Labor analgesia; patient request. Preeclampsia with severe features on magnesium. Platelets 141 at 01:00,
+no anticoagulants. Consent obtained.
+Procedure: Sitting position, chlorhexidine prep, timeout at 01:08. L3-L4 interspace, 17-gauge Tuohy needle, loss of
+resistance to saline at 6 cm, catheter threaded to 11 cm at the skin. Negative aspiration and negative test dose of
+lidocaine 1.5% with epinephrine 3 mL. Bolus bupivacaine 0.125% 10 mL, then infusion of bupivacaine 0.0625% with
+fentanyl 2 mcg/mL at 10 mL/hr with patient-controlled boluses.
+Result: Bilateral T10 sensory level, pain 1/10 at 01:25. BP 118/72 at 01:20 after the bolus, treated with position
+change; no vasopressor needed. Fetal heart tracing category I throughout.
+Complications: None.
+
+Electronically signed by Owen Fairley, MD on 12/09/2026 at 01:40

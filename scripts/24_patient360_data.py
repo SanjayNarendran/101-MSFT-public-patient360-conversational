@@ -24,7 +24,7 @@ endpoint, apart from the time columns that endpoint can leave out (timestamp_ntz
 the documents change. It also measures every source item in OneLake (each table's size, the Files area's files and
 bytes) into p360_inventory, for the app's Where the data lives page; rerun it after files change.
 
-Run:  .venv/bin/python scripts/24_patient360_data.py [--fabric]
+Run:  .venv/bin/python scripts/24_patient360_data.py [--fabric | --local-only]
 """
 from __future__ import annotations
 
@@ -63,6 +63,10 @@ HIDDEN_TIMES = {
     "ORDER_RESULTS": ("clarity", ["ORDER_PROC_ID", "LINE"], ["RESULT_TIME"]),
     "IP_FLWSHT_MEAS": ("clarity", ["FSD_ID", "LINE", "FLO_MEAS_ID"], ["RECORDED_TIME"]),
     "ORDER_PROC": ("clarity", ["ORDER_PROC_ID"], ["ORDER_INST", "PROC_START_TIME"]),
+    # The coding demo's tables, written by 33_patient360_coding.py
+    "HSP_ACCOUNT": ("clarity", ["HSP_ACCOUNT_ID"], ["ADM_DATE_TIME", "DISCH_DATE_TIME"]),
+    "MAR_ADMIN_INFO": ("clarity", ["ORDER_MED_ID", "LINE"], ["TAKEN_TIME"]),
+    "HNO_INFO": ("clarity", ["NOTE_ID"], ["DATE_OF_SERVIC_DTTM", "SIGNED_DTTM"]),
     "document_index": ("documents", ["DocumentId"], ["ServiceDateTime", "DocumentDateTime"]),
 }
 
@@ -72,6 +76,8 @@ def time_tables() -> dict[str, pd.DataFrame]:
     shows (the clock times are kept as they are)."""
     frames = {}
     for table, (silo, key, times) in HIDDEN_TIMES.items():
+        if table in ("HSP_ACCOUNT", "MAR_ADMIN_INFO", "HNO_INFO") and not (BRONZE / silo / f"{table}.parquet").exists():
+            continue
         df = pd.read_parquet(BRONZE / silo / f"{table}.parquet", columns=key + times).dropna(subset=times, how="all")
         for col in times:
             df[col] = pd.to_datetime(df[col]).dt.tz_localize("UTC")
@@ -156,7 +162,7 @@ def tidy(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def copy_bronze(con: duckdb.DuckDBPyConnection):
+def copy_bronze(con: duckdb.DuckDBPyConnection, *, local_only=False):
     """Clarity CSVs, the PACS index and the document index as Parquet, with the same columns as in Fabric."""
     from epic_schema import CLARITY as SCHEMA  # noqa: PLC0415
 
@@ -171,10 +177,10 @@ def copy_bronze(con: duckdb.DuckDBPyConnection):
                     f"TO '{out / f'{table}.parquet'}' (FORMAT parquet, COMPRESSION zstd)")
     print(f"  Clarity: {len(CLARITY)} tables")
 
-    import pacs_index  # noqa: PLC0415  (needs data/state.json for the archive's OneLake address)
+    import pacs_index  # noqa: PLC0415
     out = BRONZE / "pacs"
     out.mkdir(parents=True, exist_ok=True)
-    tables = pacs_index.named_tables(skip=())
+    tables = pacs_index.named_tables(skip=(), local_only=local_only)
     for name, df in tables.items():
         tidy(df).to_parquet(out / f"{name}.parquet", index=False)
     print("  PACS: " + ", ".join(f"{n} {len(d):,}" for n, d in tables.items()))
@@ -482,7 +488,9 @@ def build_index(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
         research = con.execute(RESEARCH_SQL.format(r=RESEARCH)).df()
         df = pd.concat([df, research[df.columns.tolist()]], ignore_index=True)
     demo = json.loads(DEMO_FILE.read_text()) if DEMO_FILE.exists() else {"patients": []}
-    demo["patients"] = demo["patients"] + [r for r in demo.get("research", []) if r["patient_id"] in set(df.patient_id)]
+    ids = set(df.patient_id)
+    demo["patients"] = [r for r in demo["patients"] + demo.get("research", [])
+                        if not r["patient_id"].startswith("TCGA-") or r["patient_id"] in ids]
     order = {d["patient_id"]: i + 1 for i, d in enumerate(demo["patients"])}
     df["demo_order"] = df.patient_id.map(order).astype("Int64")
     df["demo_title"] = df.patient_id.map({d["patient_id"]: d["title"] for d in demo["patients"]})
@@ -504,17 +512,21 @@ def build_index(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--index-only", action="store_true", help="rebuild the patient index from the existing copy")
-    ap.add_argument("--fabric", action="store_true", help="also write the index and demo tables to the Patient360 lakehouse")
+    target = ap.add_mutually_exclusive_group()
+    target.add_argument("--fabric", action="store_true", help="also write the index and demo tables to the Patient360 lakehouse")
+    target.add_argument("--local-only", action="store_true", help="skip Fabric and cohort requests; mark imaging studies offline")
     args = ap.parse_args()
-    ensure_openssl()  # the data requests are read with the SQL driver (macOS restarts Python here once)
+    if not args.local_only:
+        ensure_openssl()  # the data requests are read with the SQL driver (macOS restarts Python here once)
     P360.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
     t0 = time.time()
     if not args.index_only:
         print("Bronze tables")
-        copy_bronze(con)
+        copy_bronze(con, local_only=args.local_only)
     views(con)
-    copy_requests()
+    if not args.local_only:
+        copy_requests()
     print("Patient index")
     df = build_index(con)
     print(f"  {len(df):,} patients; {int((df.online_kinds >= 2).sum()):,} with two or more kinds of online image; "

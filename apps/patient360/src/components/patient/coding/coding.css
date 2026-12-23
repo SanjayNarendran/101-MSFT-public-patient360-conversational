@@ -1,0 +1,2600 @@
+/*
+ * The Coding tab: episodes, the episode timeline, codes by encounter, discrepancies with their citations, the
+ * simulated Epic actions and the evidence reader. Patient 360's tokens only (atlas.css): hairlines, one accent,
+ * the alert red for critical, tabular numbers.
+ */
+
+.cd {
+  --cd-reader-top: 50px;
+  font-size: 13.5px;
+  /* Layout follows the tab's width, which the record's timeline (on top or on the left) decides. */
+  container-type: inline-size;
+}
+
+/* Secondary text a step darker (lighter in dark) than the record's, for small type read at a distance: at least
+   5.2:1 on both the page and the surface. */
+:root[data-theme='light'] .cd {
+  --ink-2: #4b4a44;
+  --ink-3: #64625a;
+  /* The episode card on the page, its header bar, the section bands, the table rows and the inset panels. */
+  --cd-card: #ffffff;
+  --cd-bar: #ebe8de;
+  --cd-band: #f2f0e9;
+  --cd-zebra: #f9f8f4;
+  --cd-hover: #f1eee6;
+  --cd-open: #f5f4ef;
+  --cd-inset: #f6f4ee;
+}
+
+:root[data-theme='dark'] .cd {
+  --ink-2: #cbc8be;
+  --ink-3: #a6a399;
+  --cd-card: #232220;
+  --cd-bar: #302f2b;
+  --cd-band: #2a2926;
+  --cd-zebra: #272624;
+  --cd-hover: #2d2c29;
+  --cd-open: #2b2a27;
+  --cd-inset: #1d1c1a;
+  /* Red apart from the accent orange (#f26419). */
+  --c-alert: #ff5f6d;
+}
+
+.cd-headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 27px;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.cd-sec-note {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+/* Plain glosses of coding terms, the first time they appear. */
+.cd-gloss {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 4px 28px;
+  margin: -2px 0 16px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.cd-gloss b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+abbr.cd-term {
+  text-decoration: underline dotted var(--line-strong);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+/* Labels and chips. */
+.cd-crit {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 6px;
+  border: 1px solid var(--c-alert);
+  border-radius: 3px;
+  color: var(--c-alert);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cd-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cd-chip.missed,
+.cd-chip.poa {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.cd-chip.unsupported {
+  border-color: var(--c-alert);
+  color: var(--c-alert);
+}
+
+.cd-chip.live {
+  border-color: var(--c-good);
+  color: var(--c-good);
+}
+
+/* A coder's judgment call: neither a difference nor agreement. */
+.cd-chip.review {
+  border-color: var(--ink-3);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+/* A charge that isn't on a claim yet: "Pending signature". */
+.cd-pending {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 3px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* Identifiers and keys, folded away under the plain account. */
+.cd-tech {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.cd-tech > summary {
+  width: max-content;
+  cursor: pointer;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.cd-tech > summary:hover {
+  color: var(--ink);
+}
+
+.cd-tech[open] > summary {
+  color: var(--ink-2);
+}
+
+.cd-tech-body {
+  margin-top: 6px;
+  padding: 2px 0 2px 12px;
+  border-left: 1px solid var(--line-strong);
+  color: var(--ink-2);
+}
+
+.cd-kv.cd-tech-kv {
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 3px 12px;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.cd-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* Episodes: one button each; the open one has the accent edge. */
+/* The episode timeline. */
+.cd-tl {
+  position: relative;
+  user-select: none;
+}
+
+.cd-tl svg {
+  display: block;
+  overflow: visible;
+}
+
+.cd-tl text {
+  font-family: var(--font);
+  font-size: 11.5px;
+  fill: var(--ink-3);
+}
+
+.cd-tl .lane-name {
+  font-size: 12px;
+  fill: var(--ink-2);
+}
+
+.cd-tl .lane-name.head {
+  fill: var(--ink);
+  font-weight: 500;
+}
+
+.cd-tl .seg-date {
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--ink-2);
+}
+
+.cd-tl .bar-label {
+  font-size: 12px;
+  fill: var(--ink);
+}
+
+.cd-tl .bar-label.on-fill {
+  fill: var(--bg);
+}
+
+.cd-tl .mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.cd-tl .hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.cd-tl .enc-bar {
+  cursor: pointer;
+}
+
+.cd-tl .enc-bar:hover {
+  opacity: 0.85;
+}
+
+.cd-tl-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.cd-tl-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Codes by encounter. */
+.cd-enc {
+  margin-bottom: 26px;
+}
+
+.cd-enc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 8px;
+}
+
+.cd-enc-title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.cd-rec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 12px 0 4px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.cd-rec-head b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cd-codes td,
+.cd-codes th {
+  padding-left: 8px;
+}
+
+.cd-codes td:first-child,
+.cd-codes th:first-child {
+  border-left: 3px solid transparent;
+}
+
+.cd-codes > thead > tr > th {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  background: var(--cd-band);
+}
+
+.cd-codes tr.drg td {
+  border-top: 1px solid var(--line-strong);
+}
+
+/* The DRG, once per inpatient account; a what-if is priced but not claimed. */
+.cd-drg {
+  margin-top: 6px;
+}
+
+.cd-codes tr.cd-whatif td {
+  border-top: 1px dashed var(--line-strong);
+  color: var(--ink-2);
+}
+
+.cd-code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+/* "first-listed diagnosis on the account" against "… in the record". */
+.cd-where {
+  color: var(--accent-ink);
+}
+
+.cd-code.dx-diff {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cd-subtotal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  padding: 8px 0 0 10px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.cd-subtotal b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cd-total td {
+  font-weight: 500;
+  border-top: 1px solid var(--ink);
+}
+
+/* Discrepancies. */
+.cd-finding-why {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 92ch;
+}
+
+.cd-kv {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 5px 14px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.cd-kv > dt {
+  color: var(--ink-3);
+}
+
+.cd-kv > dd {
+  min-width: 0;
+}
+
+.cd-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.cd-change .cd-code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.cd-cites {
+  margin-top: 2px;
+}
+
+.cd-cite {
+  display: block;
+  width: 100%;
+  padding: 3px 6px;
+  margin-left: -6px;
+  border-radius: 3px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+button.cd-cite:hover,
+a.cd-cite:hover {
+  background: var(--cd-hover);
+}
+
+.cd-cite.on q {
+  background: var(--accent-wash);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cd-cite q {
+  quotes: '\201C' '\201D';
+  color: var(--ink-2);
+}
+
+.cd-cite .go {
+  margin-left: 4px;
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* The citation open in the reader says so, in place of its Read link. */
+.cd-cite.on .go {
+  color: var(--ink-3);
+  text-decoration: none;
+}
+
+/* Simulated Epic actions. */
+.cd-actions {
+  display: grid;
+  gap: 1px;
+}
+
+.cd-action-wrap {
+  border-top: 1px solid var(--line);
+}
+
+.cd-action-wrap:first-child {
+  border-top: 0;
+}
+
+.cd-action {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 13px;
+}
+
+.cd-action-what {
+  min-width: 0;
+}
+
+.cd-step {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.cd-action-side {
+  display: grid;
+  grid-template-columns: 74px 168px 150px;
+  align-items: center;
+  gap: 10px;
+}
+
+.cd-action-side > :last-child:not(:nth-child(2)) {
+  justify-self: end;
+}
+
+.cd-state {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cd-state.waiting {
+  color: var(--accent-ink);
+}
+
+.cd-state.done {
+  color: var(--c-good);
+}
+
+.cd-state.bad {
+  color: var(--c-alert);
+}
+
+/* The physician query, read as the physician will see it before it is approved. */
+.cd-query {
+  margin: 2px 0 10px;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  max-width: 92ch;
+}
+
+.cd-query-q {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cd-query-opts {
+  margin-top: 6px;
+  padding-left: 24px;
+  list-style: upper-alpha;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.cd-query-ind {
+  margin-top: 4px;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cd-query-more {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+
+/* A state with no button beside it takes the button's room too, and wraps. */
+.cd-action-side .cd-state.wide {
+  grid-column: 2 / -1;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+/* A question the visit's recording raised: what was said in the visit beside what the signed note says. */
+.cd-vc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px 0;
+  margin: 0 0 10px;
+}
+
+.cd-vc-col {
+  min-width: 0;
+  padding-right: 18px;
+}
+
+.cd-vc-col + .cd-vc-col {
+  padding: 0 0 0 18px;
+  border-left: 1px solid var(--line);
+}
+
+.cd-vc-h {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.cd-vc-list {
+  display: grid;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.cd-vc-rec + .cd-vc-rec {
+  margin-top: 6px;
+}
+
+.cd-vc-rec-h {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.cd-vc-item q {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.cd-vc-src {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.cd-vc-says {
+  margin-top: 3px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.cd-vc-read {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.cd-vc-foot {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+/* The page under the timeline: the review on the left, the evidence reader on the right. */
+.cd-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(460px, 640px);
+  gap: 0 34px;
+  align-items: start;
+}
+
+/* The reader's column runs the full height of the sections beside it, so the reader stays in view while they scroll. */
+.cd-split > aside {
+  align-self: stretch;
+  padding-top: 14px;
+}
+
+.cd-split > :first-child {
+  padding-bottom: 40px;
+}
+
+@container (max-width: 1360px) {
+  .cd-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cd-reader {
+  position: sticky;
+  top: var(--cd-reader-top);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 57px - var(--cd-reader-top) - 100px);
+  min-height: 420px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--cd-card);
+}
+
+@container (max-width: 1360px) {
+  .cd-reader {
+    position: relative;
+    top: 0;
+    max-height: 760px;
+    margin-top: 28px;
+  }
+}
+
+.cd-reader-head {
+  flex: none;
+  padding: 10px 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cd-reader-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  margin-top: 8px;
+}
+
+.cd-reader-tab {
+  height: 30px;
+  padding: 0 9px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+
+.cd-reader-tab:hover {
+  color: var(--ink);
+}
+
+.cd-reader-tab[aria-selected='true'] {
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom-color: var(--accent);
+}
+
+.cd-reader-tab .n {
+  margin-left: 4px;
+  font-size: 10.5px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-reader-pick {
+  flex: none;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cd-reader-pick select {
+  max-width: 100%;
+}
+
+.cd-reader-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px 18px;
+}
+
+.cd-doc-meta {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-bottom: 10px;
+}
+
+/* Notes read as documents: the note's own line breaks are kept. */
+.cd-doc {
+  white-space: pre-wrap;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.cd-doc mark {
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  color: inherit;
+  padding: 0 1px;
+}
+
+.cd-doc mark.on {
+  background: var(--accent-wash);
+  border-bottom: 2px solid var(--accent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Transcripts read as a conversation: the patient on the right, everyone else on the left. */
+.cd-turns {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+}
+
+.cd-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  scroll-margin: 40px;
+}
+
+.cd-turn.same {
+  margin-top: 4px;
+}
+
+.cd-turn.pt {
+  align-items: flex-end;
+}
+
+.cd-bub {
+  width: fit-content;
+  max-width: 82%;
+  padding: 7px 12px 8px;
+  border-radius: 12px 12px 12px 3px;
+  background: color-mix(in srgb, var(--ink) 6%, var(--cd-card));
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme='dark'] .cd-bub {
+  background: color-mix(in srgb, var(--ink) 9%, var(--cd-card));
+}
+
+.cd-turn.pt .cd-bub {
+  border-radius: 12px 12px 3px 12px;
+  background: color-mix(in srgb, var(--accent) 16%, var(--cd-card));
+}
+
+:root[data-theme='dark'] .cd-turn.pt .cd-bub {
+  background: color-mix(in srgb, var(--accent) 24%, var(--cd-card));
+}
+
+/* A cited turn's words are underlined; the turn opened from an issue is outlined. */
+.cd-turn mark {
+  background: none;
+  color: inherit;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cd-turn mark.on {
+  background: var(--accent-wash);
+  border-bottom: 2px solid var(--accent);
+}
+
+.cd-turn.pt mark.on {
+  background: color-mix(in srgb, var(--accent) 32%, var(--cd-card));
+}
+
+.cd-turn.on .cd-bub {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.cd-turn-when {
+  margin-top: 2px;
+  padding: 0 4px;
+  font-size: 11px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-turn-who {
+  margin-bottom: 3px;
+  padding: 0 4px;
+  font-size: 12px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.cd-turn-who.physician,
+.cd-turn-who.clinician {
+  color: var(--c-rad);
+}
+
+.cd-res tr.cited td {
+  background: color-mix(in srgb, var(--accent) 3%, var(--cd-card));
+}
+
+.cd-res tr.on td {
+  background: var(--accent-wash);
+}
+
+.cd-res td:first-child,
+.cd-res th:first-child {
+  padding-left: 6px;
+}
+
+.cd-res .grp td {
+  padding-top: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* Rows a finding cites from outside the episode: an earlier encounter, the mother's record. */
+.cd-res .cd-elsewhere td {
+  padding-top: 18px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.cd-flag {
+  color: var(--c-alert);
+  font-weight: 500;
+}
+
+.cd-note-fine {
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------------ the outline */
+
+/* The patient's line above the episodes. */
+.cd-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding-bottom: 10px;
+}
+
+.cd-top-counts b {
+  font-weight: 600;
+}
+
+.cd-o-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cd-o-chev {
+  flex: none;
+  color: var(--ink-3);
+  transition: transform 160ms ease;
+}
+
+.cd-o-chev.open {
+  transform: rotate(90deg);
+}
+
+/* An episode: a card on the page with a header bar. */
+.cd-ep {
+  margin-top: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--cd-card);
+}
+
+.cd-ep + .cd-ep {
+  margin-top: 24px;
+}
+
+.cd-ep-bar {
+  background: var(--cd-bar);
+  border-radius: 6px;
+}
+
+.cd-ep.open > .cd-ep-bar {
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 6px 6px 0 0;
+}
+
+.cd-ep-toggle {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 0 10px;
+  align-items: start;
+  width: 100%;
+  padding: 12px 18px 10px 14px;
+  text-align: left;
+}
+
+.cd-ep-toggle > .cd-o-chev {
+  margin-top: 5px;
+}
+
+.cd-ep-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cd-ep-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+
+.cd-ep-id {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.cd-ep-status {
+  margin-left: 10px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  vertical-align: 3px;
+}
+
+.cd-ep-facts {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.cd-ep-facts b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cd-ep-summary {
+  max-width: 100ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.cd-ep-act {
+  padding-top: 3px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.cd-ep-toggle:hover .cd-ep-act {
+  color: var(--ink);
+}
+
+.cd-ep-extra {
+  padding: 0 18px 10px 42px;
+  margin-top: -4px;
+}
+
+.cd-ep-extra > p {
+  margin-top: 0;
+}
+
+.cd-ep-body {
+  padding: 6px 18px 22px;
+}
+
+/* 1 to 4: a solid band across the section, with its number, title, count and Hide or Show. */
+.cd-sec2 {
+  margin-top: 28px;
+}
+
+.cd-sec2:first-child {
+  margin-top: 14px;
+}
+
+.cd-sec2-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px 9px 10px;
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--cd-band);
+  text-align: left;
+}
+
+.cd-sec2-head:hover {
+  background: var(--cd-hover);
+}
+
+.cd-sec2-n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 12px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-sec2-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.cd-sec2-note {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.cd-sec2-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex: none;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.cd-sec2-act .cd-o-chev {
+  transform: rotate(90deg);
+}
+
+.cd-sec2-act .cd-o-chev.open {
+  transform: rotate(-90deg);
+}
+
+.cd-sec2-head:focus-visible,
+.cd-ep-toggle:focus-visible,
+.cd-no-btn:focus-visible,
+.cd-box-techbtn:focus-visible,
+.cd-row-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.cd-sec2-body {
+  padding: 12px 0 0;
+}
+
+.cd-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+  margin-bottom: 6px;
+}
+
+.cd-more > summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.cd-more > summary:hover {
+  color: var(--ink);
+}
+
+.cd-more[open] > p {
+  max-width: 110ch;
+  margin-top: 4px;
+}
+
+.cd-sum-line {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.cd-sum-line b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* The encounter and claim tables: each row apart from the next, zebra and hover fills, numbers on the right. */
+.cd-tbl {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--cd-card);
+  font-size: 13px;
+}
+
+.cd-tbl > thead > tr > th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--cd-band);
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.cd-tbl > thead > tr > th:first-child {
+  border-top-left-radius: 4px;
+}
+
+.cd-tbl > thead > tr > th:last-child {
+  border-top-right-radius: 4px;
+}
+
+.cd-tbl > tbody > tr > td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  line-height: 1.35;
+}
+
+.cd-tbl > thead > tr > .num,
+.cd-tbl > tbody > tr > .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cd-tbl tr.cd-row > td {
+  height: 50px;
+  background: var(--cd-card);
+}
+
+.cd-tbl tr.cd-row.alt > td {
+  background: var(--cd-zebra);
+}
+
+.cd-tbl tr.cd-row:not(.static) {
+  cursor: pointer;
+}
+
+.cd-tbl tr.cd-row:not(.static):hover > td {
+  background: var(--cd-hover);
+}
+
+.cd-tbl tr.cd-row > td:first-child {
+  border-left: 3px solid transparent;
+}
+
+.cd-tbl tr.cd-row.open > td {
+  background: var(--cd-open);
+  border-bottom-color: transparent;
+}
+
+.cd-tbl tr.cd-row.open > td:first-child {
+  border-left-color: var(--line-strong);
+}
+
+.cd-tbl tr.cd-row.has-urgent > td {
+  background: color-mix(in srgb, var(--accent) 5%, var(--cd-card));
+}
+
+.cd-tbl tr.cd-row.has-crit > td {
+  background: color-mix(in srgb, var(--c-alert) 5%, var(--cd-card));
+}
+
+.cd-tbl tr.cd-row.has-urgent:not(.static):hover > td {
+  background: color-mix(in srgb, var(--accent) 9%, var(--cd-card));
+}
+
+.cd-tbl tr.cd-row.has-crit:not(.static):hover > td {
+  background: color-mix(in srgb, var(--c-alert) 9%, var(--cd-card));
+}
+
+.cd-tbl tr.cd-row.quiet > td {
+  color: var(--ink-2);
+}
+
+/* Under an open row: its details, in an inset panel that hangs from the row. */
+.cd-tbl tr.cd-detail > td {
+  padding: 0 12px 14px 38px;
+  border-left: 3px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--cd-card);
+}
+
+.cd-row-n {
+  white-space: nowrap;
+}
+
+.cd-row-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 2px;
+  font: 500 12.5px/1.3 var(--font-mono);
+  color: var(--ink-2);
+}
+
+.cd-row-pad {
+  padding-left: 20px;
+  font: 500 12.5px/1.3 var(--font-mono);
+  color: var(--ink-3);
+}
+
+.cd-cell-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.cd-cell-sub.cd-neg,
+.cd-neg {
+  color: var(--c-alert);
+}
+
+.cd-cell-sub.cd-pos,
+.cd-pos {
+  color: var(--c-good);
+}
+
+.cd-cell-sub.cd-warn {
+  color: var(--accent-ink);
+}
+
+.cd-enc-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.cd-anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: 60px;
+}
+
+.cd-tbl tr {
+  scroll-margin-top: 60px;
+}
+
+.cd-enc-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cd-planned {
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 3px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.cd-payer {
+  font-size: 12.5px;
+}
+
+
+
+/* Types, counts and the claims' group rows. */
+.cd-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--cd-card);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.cd-type > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.cd-type.fac {
+  border-color: var(--ink-3);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cd-count {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cd-count.crit {
+  border-color: var(--c-alert);
+  background: color-mix(in srgb, var(--c-alert) 8%, var(--cd-card));
+  color: var(--c-alert);
+}
+
+.cd-count.open {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--cd-card));
+  color: var(--accent-ink);
+}
+
+button.cd-count:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cd-tbl tr.cd-grp > td {
+  padding: 9px 12px;
+  border-top: 2px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+  background: var(--cd-zebra);
+  font-size: 13px;
+}
+
+.cd-tbl tbody:first-of-type tr.cd-grp > td {
+  border-top: 0;
+}
+
+.cd-tbl tr.cd-grp.episode > td {
+  background: color-mix(in srgb, var(--accent) 7%, var(--cd-card));
+  border-top: 2px dashed var(--accent);
+}
+
+.cd-grp-n {
+  margin-right: 10px;
+  font: 500 12.5px var(--font-mono);
+  color: var(--ink-2);
+}
+
+.cd-grp b {
+  font-weight: 600;
+}
+
+.cd-grp-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  margin-right: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+.cd-grp-issues {
+  color: var(--accent-ink);
+}
+
+.cd-claim-id {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Built, sent, accepted, paid. */
+.cd-prog {
+  display: grid;
+  gap: 4px;
+}
+
+.cd-prog-dots {
+  display: flex;
+  align-items: center;
+  width: 104px;
+}
+
+.cd-prog-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--cd-card);
+}
+
+.cd-prog-dot.done {
+  border-color: var(--ink-3);
+  background: var(--ink-3);
+}
+
+.cd-prog-dot.current {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+}
+
+.cd-prog.good .cd-prog-dot.current {
+  border-color: var(--c-good);
+  background: var(--c-good);
+}
+
+.cd-prog.wait .cd-prog-dot.current {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.cd-prog-dot.bad {
+  width: 12px;
+  height: 12px;
+  border-color: var(--c-alert);
+  background: var(--c-alert);
+}
+
+.cd-prog-line {
+  flex: 1;
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.cd-prog-line.done {
+  background: var(--ink-3);
+}
+
+.cd-prog-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cd-prog.good .cd-prog-label {
+  color: var(--c-good);
+}
+
+.cd-prog.wait .cd-prog-label {
+  color: var(--accent-ink);
+}
+
+.cd-prog-label.bad {
+  color: var(--c-alert);
+}
+
+/* An opened row's body: a claim's details, an encounter's code tables; set off by the row's rule and an indent. */
+.cd-inset {
+  padding: 10px 0 2px;
+}
+
+.cd-claim-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 1.2fr);
+  gap: 14px 28px;
+}
+
+@container (max-width: 1160px) {
+  .cd-claim-detail {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.cd-claim-item {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.cd-inset-h {
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cd-claim-item .cd-inset-h {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.cd-dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.cd-dl > dt {
+  color: var(--ink-3);
+}
+
+.cd-dl > dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.cd-placeholder {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+.cd-bad {
+  color: var(--c-alert);
+}
+
+.cd-receipt {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--cd-card);
+  font-size: 12.5px;
+}
+
+.cd-receipt + .cd-receipt {
+  margin-top: 8px;
+}
+
+.cd-receipt-h {
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.cd-receipt table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cd-receipt td {
+  padding: 2px 0;
+}
+
+.cd-receipt tr.total td {
+  padding-top: 4px;
+  border-top: 1px solid var(--line-strong);
+  font-weight: 600;
+}
+
+.cd-receipt-note {
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* A claim's history: one dot per event on a line. */
+.cd-vtl {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 16px;
+  list-style: none;
+}
+
+.cd-vtl::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.cd-vtl > li {
+  position: relative;
+  padding: 0 0 8px;
+}
+
+.cd-vtl > li::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--ink-3);
+}
+
+.cd-vtl > li:last-child::before {
+  background: var(--ink);
+}
+
+.cd-vtl > li.bad::before {
+  background: var(--c-alert);
+}
+
+.cd-vtl-h {
+  font-size: 12.5px;
+}
+
+.cd-vtl-h b {
+  font-weight: 600;
+}
+
+.cd-vtl-msg {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.cd-hist-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.cd-crit-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 4px;
+  border-radius: 3px;
+  background: var(--c-alert);
+  vertical-align: 1px;
+}
+
+.cd-enc-detail {
+  margin-top: 2px;
+}
+
+.cd-issue.open > .cd-issue:not(.open) .cd-urgent-label {
+  color: var(--accent-ink);
+}
+
+.cd-why-chev {
+  color: var(--ink-3);
+  transition: transform 160ms ease;
+}
+
+.cd-why-chev.open {
+  transform: rotate(180deg);
+}
+
+.cd-issue-ctx {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 18px;
+  padding: 6px 0 4px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+/* Critical, Urgent, Review. */
+.cd-sev {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 19px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cd-sev.crit {
+  border-color: var(--c-alert);
+  color: var(--c-alert);
+}
+
+.cd-sev.urgent {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.cd-part-p {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 110ch;
+}
+
+.cd-sub-head:hover /* The evidence, grouped by kind and numbered through. */
+.cd-cite-group + .cd-cite-group {
+  margin-top: 8px;
+}
+
+.cd-cite-group-h {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cd-cite-list {
+  margin: 2px 0 0;
+  padding-left: 28px;
+  list-style: decimal;
+}
+
+.cd-cite-list > li {
+  padding-left: 4px;
+}
+
+.cd-cite-list > li::marker {
+  font: 500 12px var(--font-mono);
+  color: var(--ink-3);
+}
+
+.cd-total-block {
+  margin-top: 16px;
+  padding: 8px 14px 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.cd .tbl th.num {
+  text-align: right;
+}
+
+/* Numbered Epic actions. */
+.cd-action-wrap.numbered .cd-action {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+}
+
+.cd-action-wrap.numbered .cd-query {
+  margin-left: 44px;
+}
+
+.cd-actions {
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--cd-card);
+}
+
+.cd-action-wrap {
+  padding: 0 12px;
+}
+
+.cd-action-wrap.numbered:nth-child(even) {
+  background: var(--cd-zebra);
+}
+
+
+/* The code tables' issue numbers, and the Difference column's tag and word. */
+.cd-codes th.cd-no,
+.cd-codes td.cd-no {
+  width: 74px;
+  padding-left: 4px;
+  padding-right: 4px;
+  font: 500 12px/1.45 var(--font-mono);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cd-diff {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+
+.cd-diff-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
+  font-size: 12.5px;
+}
+
+.cd-diff-q {
+  font-size: 12px;
+}
+
+/* A row that carries issues: a light tint in its worst issue's severity; the whole row opens and closes its details. */
+.cd-codes tr.cd-irow {
+  cursor: pointer;
+  scroll-margin-top: 60px;
+}
+
+.cd-codes tr.cd-irow.sev-crit > td {
+  background: color-mix(in srgb, var(--c-alert) 7%, var(--cd-card));
+}
+
+.cd-codes tr.cd-irow.sev-urgent > td {
+  background: color-mix(in srgb, var(--accent) 9%, var(--cd-card));
+}
+
+.cd-codes tr.cd-irow.sev-review > td {
+  background: color-mix(in srgb, var(--ink) 5%, var(--cd-card));
+}
+
+.cd-codes tr.cd-irow.sev-crit:hover > td {
+  background: color-mix(in srgb, var(--c-alert) 12%, var(--cd-card));
+}
+
+.cd-codes tr.cd-irow.sev-urgent:hover > td {
+  background: color-mix(in srgb, var(--accent) 15%, var(--cd-card));
+}
+
+.cd-codes tr.cd-irow.sev-review:hover > td {
+  background: color-mix(in srgb, var(--ink) 9%, var(--cd-card));
+}
+
+/* Only part of another row's issue: a lighter grey, no chevron; its Difference column points to that row. */
+.cd-codes tr.diff.part > td {
+  background: color-mix(in srgb, var(--ink) 3%, var(--cd-card));
+}
+
+.cd-no-btn {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 3px;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+}
+
+.cd-no-btn .cd-o-chev {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+/* Its details, in the row beneath it: the plain background, indented to the first column after the number. An open
+   row and its details read as one block, with no line between them. */
+.cd-codes tr.cd-irow.open > td {
+  border-bottom-color: transparent;
+}
+
+.cd-codes tr.cd-idetail > td {
+  padding-top: 0;
+  padding-bottom: 12px;
+  padding-right: 16px;
+  border-bottom-color: var(--line-strong);
+  background: var(--cd-card);
+}
+
+/* Two issues on one row: a hairline between their details. */
+.cd-codes tr.cd-idetail:has(+ tr.cd-idetail:not([hidden])) > td {
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.cd-idet {
+  max-width: 1180px;
+}
+
+.cd-idet-sum {
+  padding-top: 7px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.cd-idet-n {
+  margin-right: 8px;
+  font: 500 12px/1.45 var(--font-mono);
+  color: var(--ink-2);
+}
+
+.cd-idet-sum .cd-sev {
+  margin-right: 4px;
+  vertical-align: 1px;
+}
+
+.cd-idet-meta {
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.cd-idet-meta .cd-code {
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.cd-idet-meta .cd-urgent-label {
+  font-weight: 500;
+  color: var(--accent-ink);
+}
+
+.cd-idet > .cd-issue-ctx {
+  padding: 4px 0 6px;
+}
+
+/* The details: a label on the left, its content beside it, a hairline between them. */
+.cd-box-sec {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 0 16px;
+  padding: 8px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.cd-box-h {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.cd-box-c {
+  min-width: 0;
+}
+
+.cd-box-c > .cd-kv:first-child {
+  margin-top: 0;
+}
+
+.cd-box-techbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.cd-box-techbtn:hover {
+  color: var(--ink);
+}
+
+/* Records and questions: captioned, in the same style as the code tables. */
+.cd-records {
+  margin-top: 14px;
+}
+
+.cd-cap {
+  caption-side: top;
+  padding: 0 0 4px;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* An Epic action inside an issue's details: no card of its own, narrower columns. */
+.cd-idet .cd-actions {
+  border: 0;
+  background: transparent;
+}
+
+.cd-idet .cd-action-wrap {
+  padding: 0;
+}
+
+.cd-idet .cd-action-side {
+  grid-template-columns: 70px 150px 132px;
+}
+
+/* ------------------------------------------------------------------ every line, its claim and the claim builder */
+
+/* Every line opens; a line with no issue stays untinted, with a hover. */
+.cd-codes tr.cd-line {
+  cursor: pointer;
+  scroll-margin-top: 60px;
+}
+
+/* A caption over each of the physician claims' tables: their diagnoses, then their service lines. */
+.cd-tbl-cap {
+  margin: 10px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* The account's itemized charges under one row that opens: a zebra band set off by rules, like a group header. */
+.cd-codes tr.cd-fc {
+  cursor: pointer;
+}
+
+.cd-codes tr.cd-fc > td {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-top: 2px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+  background: var(--cd-zebra);
+  font-size: 13px;
+}
+
+.cd-codes tr.cd-fc:hover > td {
+  background: var(--cd-hover);
+}
+
+.cd-codes tr.cd-fc b {
+  font-weight: 600;
+}
+
+.cd-fc-act {
+  float: right;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Its lines, when open, end with a rule so the codes after them read as their own. */
+.cd-codes tr.cd-fc-line:not(:has(~ tr.cd-fc-line)) > td {
+  border-bottom: 2px solid var(--line-strong);
+}
+
+.cd-codes tr.cd-line:not(.cd-irow):not(.part):hover > td {
+  background: var(--cd-hover);
+}
+
+.cd-codes tr.cd-line.open:not(.cd-irow):not(.part) > td {
+  border-bottom-color: transparent;
+}
+
+/* A selected line that has no tint of its own takes a light one. */
+.cd-codes tr.cd-line.picked:not(.cd-irow) > td {
+  background: color-mix(in srgb, var(--accent) 6%, var(--cd-card));
+}
+
+/* A line an open query would add: plain, its words a little quieter. */
+.cd-codes tr.cd-line.waits > td {
+  color: var(--ink-2);
+}
+
+.cd-codes th.cd-pick,
+.cd-codes td.cd-pick {
+  width: 28px;
+  padding-left: 7px;
+  padding-right: 0;
+}
+
+.cd-check {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  accent-color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.cd-check:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.cd-claim-cell {
+  display: grid;
+  gap: 1px;
+  font-size: 12.5px;
+}
+
+.cd-claim-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.cd-claim-cell .cd-cell-sub {
+  margin-top: 0;
+  line-height: 1.35;
+}
+
+.cd-diff-letter {
+  font: 500 11.5px/1 var(--font-mono);
+  color: var(--ink-3);
+}
+
+/* An issue accepted onto a draft claim: no tint, where it went in its place. */
+.cd-accepted {
+  font-size: 12.5px;
+  color: var(--c-good);
+}
+
+.cd-accepted .link {
+  color: inherit;
+}
+
+.cd-diff-line .cd-accepted-to {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: var(--c-good);
+  text-align: left;
+}
+
+.cd-count-acc {
+  font-size: 12.5px;
+  color: var(--c-good);
+}
+
+button.cd-count-acc {
+  color: var(--c-good);
+}
+
+.cd-codes tr.cd-irow.accepted:hover > td {
+  background: var(--cd-hover);
+}
+
+/* A line's own action, in its details. */
+.cd-idet-act {
+  padding: 2px 0 8px;
+}
+
+.cd-line-act {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+/* The bar at the foot of an encounter while lines are selected: plain, in the flow of the page. */
+.cd-selbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.cd-selbar-clear {
+  font-size: 12.5px;
+}
+
+.cd-saved {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* The claim builder: a panel under the encounter, its header a band like a table head. */
+.cd-builder {
+  margin-top: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  scroll-margin-top: 70px;
+}
+
+.cd-builder-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 4px 4px 0 0;
+  background: var(--cd-band);
+}
+
+.cd-builder-t {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.cd-builder-mode {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.cd-builder-close {
+  margin-left: auto;
+  font-size: 12.5px;
+}
+
+.cd-builder-wait,
+.cd-builder-err {
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.cd-builder-body {
+  padding: 4px 12px 12px;
+}
+
+.cd-builder-note {
+  padding: 6px 0 4px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.cd-builder-changes {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.cd-builder-changes > li {
+  padding-left: 14px;
+  text-indent: -14px;
+}
+
+.cd-builder-changes > li::before {
+  content: '·';
+  display: inline-block;
+  width: 14px;
+  text-indent: 0;
+  color: var(--ink-3);
+}
+
+.cd-builder-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 18px;
+  padding: 8px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.cd-bl-h {
+  padding-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.cd-bl-k {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.cd-bl-list > li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 0 8px;
+  align-items: baseline;
+  padding: 3px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.cd-bl-list > li.chg.added,
+.cd-bl-list > li.chg.changed {
+  background: color-mix(in srgb, var(--c-good) 7%, var(--cd-card));
+}
+
+.cd-bl-list > li.chg.removed {
+  background: color-mix(in srgb, var(--c-alert) 6%, var(--cd-card));
+}
+
+.cd-bl-list > li.chg.removed .cd-bl-code {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--c-alert) 60%, transparent);
+}
+
+.cd-bl-seq {
+  font: 500 11.5px/1.4 var(--font-mono);
+  color: var(--ink-3);
+  text-align: right;
+}
+
+.cd-bl-label {
+  color: var(--ink);
+}
+
+.cd-bl-note {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.cd-bl-side {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.cd-bl-from {
+  font: 500 11.5px var(--font-mono);
+}
+
+.cd-bl-taken {
+  font-size: 11.5px;
+  color: var(--c-good);
+}
+
+/* Added, removed, changed: a word on a light tint. */
+.cd-chg {
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cd-chg.added,
+.cd-chg.changed {
+  background: color-mix(in srgb, var(--c-good) 14%, var(--cd-card));
+  color: var(--c-good);
+}
+
+.cd-chg.removed {
+  background: color-mix(in srgb, var(--c-alert) 12%, var(--cd-card));
+  color: var(--c-alert);
+}
+
+.cd-builder-edits {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.cd-builder-edits > li {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 0 10px;
+  align-items: baseline;
+}
+
+.cd-edit {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.cd-edit.ok {
+  color: var(--c-good);
+}
+
+.cd-edit.bad {
+  color: var(--c-alert);
+}
+
+.cd-edit.skip {
+  color: var(--ink-3);
+}
+
+/* Checked for some codes only: never shown as a pass. */
+.cd-edit.part {
+  color: var(--accent-ink);
+}
+
+/* Why the selection can't be saved, or what the document lacks: said once, plainly. */
+.cd-builder-reason {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  color: var(--accent-ink);
+}
+
+.cd-builder-help {
+  margin-bottom: 4px;
+}
+
+/* What the command center refused, reason by reason. */
+.cd-refusal {
+  font-size: 13px;
+  color: var(--c-alert);
+}
+
+.cd-refusal ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+  color: var(--ink-2);
+}
+
+.cd-refusal li + li {
+  margin-top: 2px;
+}
+
+.cd-warn {
+  color: var(--accent-ink);
+}
+
+/* The claim document: the form and the 837 text, one at a time. */
+.cd-doc-tabs {
+  display: inline-flex;
+  gap: 0;
+  margin-bottom: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cd-doc-tabs > button {
+  padding: 3px 10px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.cd-doc-tabs > button + button {
+  border-left: 1px solid var(--line-strong);
+}
+
+.cd-doc-tabs > button.on {
+  background: var(--cd-band);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cd-doc-frame {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: #fff;
+}
+
+.cd-doc-x12 {
+  max-height: 420px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  font: 11.5px/1.5 var(--font-mono);
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--ink-2);
+}
+
+.cd-builder-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+/* Section 3: a draft made here, and the codes on a claim with their lines in section 2. */
+.cd-claim-wide {
+  grid-column: 1 / -1;
+}
+
+/* A draft made here: its bar, then its second review and Submit as steps when it raises the expected payment. */
+.cd-draft {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.cd-draftbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 13px;
+}
+
+.cd-dsteps {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.cd-dsteps > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.cd-dsteps-n {
+  width: 14px;
+  font: 600 12px var(--font-mono);
+  color: var(--ink-2);
+}
+
+.cd-dsteps > li.done .cd-dsteps-n,
+.cd-dsteps > li.done b {
+  color: var(--c-good);
+}
+
+.cd-dsteps > li.todo .cd-dsteps-t {
+  color: var(--ink-3);
+}
+
+.cd-dsteps-t {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.cd-clines {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.cd-clines th {
+  padding: 4px 8px 4px 0;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  text-align: left;
+}
+
+.cd-clines td {
+  padding: 4px 8px 4px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.cd-clines th.num,
+.cd-clines td.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.cd-clines td:first-child {
+  font: 500 12px/1.45 var(--font-mono);
+  color: var(--ink-2);
+}
+
+.cd-clines .cd-clines-k td {
+  padding-top: 8px;
+  border-bottom: 0;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.cd-clines tr.on td {
+  background: var(--accent-wash);
+}
+
+.cd-clines tr.removed td {
+  color: var(--ink-3);
+}
+
+.cd-clines tr.removed td.cd-code {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--c-alert) 60%, transparent);
+}
+
+.cd-cl-from {
+  font: 500 11.5px var(--font-mono);
+}

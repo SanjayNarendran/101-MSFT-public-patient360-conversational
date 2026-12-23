@@ -1,0 +1,38 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH PINECREST MEDICAL CENTER
+NUTRITION ASSESSMENT
+
+Patient: BERNHARD, STANLEY      MRN: 24245484      CSN: 9100000001
+Date/time: 11/25/2026 13:30
+Author: Lauren Pike, RD, LDN
+Reason: Consult for poor appetite. Malnutrition screening tool score 2.
+
+ANTHROPOMETRICS
+Height 170 cm. Weight 88 kg (bed scale, 11/23). Usual body weight 89 kg per patient and wife. BMI 30.4.
+Weight change: 1 kg (1%) over about 1 month, not significant.
+
+INTAKE
+Poor appetite for about 6 days with the illness. Eating 25-50% of meals since admission. Before this illness he ate
+3 meals a day.
+
+NUTRITION-FOCUSED PHYSICAL EXAM
+Temples, clavicles, shoulders, interosseous muscles and quadriceps without wasting. Orbital and triceps fat stores
+intact. No edema. Grip strength not measured.
+
+MALNUTRITION CRITERIA (ASPEN/AND)
+Energy intake below 75% of estimated needs for less than 7 days, weight loss 1% in 1 month, no muscle or fat loss, no
+fluid accumulation. Does not meet criteria for malnutrition at this time. GLIM: no phenotypic criterion met.
+
+ESTIMATED NEEDS
+2,000-2,200 kcal per day (25 kcal/kg adjusted body weight), protein 70-85 g per day (0.8 to 1.0 g/kg for chronic kidney disease stage 4, not on dialysis).
+
+NUTRITION DIAGNOSIS
+Inadequate oral intake related to acute illness and decreased appetite as evidenced by meal intake of 25-50% for 3 days.
+
+INTERVENTIONS
+1. Renal diabetes nutrition shake twice daily between meals.
+2. Renal, carbohydrate-consistent diet (potassium and phosphorus limits for chronic kidney disease
+stage 4); offered menu choices he prefers.
+3. Will follow intake and weight in 2 to 3 days if still admitted.
+
+Electronically signed by Lauren Pike, RD, LDN on 11/25/2026 at 14:05

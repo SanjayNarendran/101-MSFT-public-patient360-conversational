@@ -1,0 +1,31 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+ANESTHESIA RECORD SUMMARY
+
+Patient: MORETZ, ALYSSA N      MRN: 88551098      CSN: 9100000005
+Date: 12/09/2026      Procedures: Neuraxial labor analgesia; primary cesarean delivery under the labor epidural
+Anesthesiologist: Owen Fairley, MD
+ASA physical status: 3 (preeclampsia with severe features, on magnesium sulfate)
+
+LABOR ANALGESIA
+Anesthesia start 01:05 at the bedside for epidural placement (procedure note of 01:05). Platelets 141 at 01:00.
+Timeout 01:08. L3-L4 epidural, negative test dose at 01:10, bupivacaine 0.125% 10 mL at 01:13, then bupivacaine
+0.0625% with fentanyl 2 mcg/mL at 10 mL/hr with patient-controlled boluses from 01:18. Bilateral T10 level and pain
+1/10 at 01:25. BP 118/72 at 01:20 after the bolus, treated with position change, no vasopressor. Magnesium sulfate
+2 g/hr throughout. Labor analgesia continued until 10:30, when she was taken to the operating room for cesarean
+delivery and the epidural was dosed for surgery.
+Anesthesia end for labor analgesia 10:30.
+Total labor analgesia time: 565 minutes
+
+CESAREAN DELIVERY
+Anesthesia start 10:30 in the operating room. Epidural dosed with lidocaine 2% with epinephrine 20 mL at 10:32 to a
+bilateral T4 level. Cefazolin 2 g and azithromycin 500 mg IV at 10:40. Incision 10:48, delivery 10:55. Uterine atony
+after the placenta at 10:58, treated by the surgeon with oxytocin, carboprost 250 mcg IM at 11:02 and 11:18, tranexamic
+acid 1 g IV at 11:08 and misoprostol 800 mcg per rectum at 11:12. Lowest BP 104/62 with HR 118 at 11:10, recovered
+with lactated Ringer's 1,500 mL; no vasopressors and no blood products. Fibrinogen 298, platelets 132 and INR 1.0 at
+11:10. Quantitative blood loss 1,250 mL. Magnesium continued. Skin closed 11:48. To PACU at 11:52, awake and stable,
+T4 level receding.
+Anesthesia end 11:52.
+Total anesthesia time for the cesarean: 82 minutes
+
+Electronically signed by Owen Fairley, MD on 12/09/2026 at 12:20

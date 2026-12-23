@@ -49,3 +49,7 @@ dist-local
 
 # Fabric IDs written by scripts/setup_fabric.py
 fabric.env
+
+# The optional Coding build creates the claim previews and integration-test inputs locally.
+public/coding/claims-snapshot/
+src/__tests__/fixtures/coding-*.json

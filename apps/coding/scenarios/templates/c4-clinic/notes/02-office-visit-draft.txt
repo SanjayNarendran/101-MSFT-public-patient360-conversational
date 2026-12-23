@@ -1,0 +1,58 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH SILVERLEAF PRIMARY CARE (Contoso Health Medical Group)
+OFFICE VISIT NOTE - DRAFT, PENDED, NOT SIGNED
+Drafted from the visit recording by the ambient documentation tool; under review by the provider.
+
+Patient: BERNHARD, STANLEY      MRN: 24245484      DOB: 11/07/1953 (73 y)      Sex: M
+CSN: 9100000004      Date of service: 12/14/2026 09:20
+Provider: Catherine Abernethy, MD, Family Medicine
+Visit type: In person, established patient, hospital follow-up and chronic care
+
+CHIEF COMPLAINT
+Follow-up after his hospital stay for pneumonia; diabetes and heart disease follow-up.
+
+HISTORY OF PRESENT ILLNESS
+Mr. Bernhard is a 73-year-old man seen after his stay at Pinecrest from 11/23 to 11/27/2026 for sepsis from right lower
+lobe pneumonia. He finished cefpodoxime on 11/29. His cough is nearly gone and he has had no fever. His insulin 70/30
+was lowered to 10 units twice daily at discharge; morning sugars run 120 to 160 with no low readings. He takes
+clopidogrel, amlodipine and simvastatin every day and has not needed nitroglycerin. He moved here from Massachusetts in
+July; referrals to nephrology and oncology are pending.
+
+REVIEW OF SYSTEMS
+Constitutional: Negative for fever and unintended weight loss.
+Cardiovascular: Negative for chest pain, palpitations and leg swelling.
+Respiratory: Negative for shortness of breath and cough.
+Gastrointestinal: Negative for abdominal pain.
+Genitourinary: Negative for dysuria.
+Neurological: Negative for numbness in the feet.
+
+MEDICATIONS
+Insulin 70/30 10 units twice daily. Clopidogrel 75 mg daily. Amlodipine 5 mg daily. Simvastatin 20 mg daily.
+Nitroglycerin 0.4 mg spray as needed.
+
+ALLERGIES
+No known drug allergies.
+
+PHYSICAL EXAM
+Vitals: BP 136/80, repeat 134/78. HR 78. RR 16. SpO2 96% on room air. Temp 36.6 C. Weight 90.0 kg (87.2 kg on
+09/08/2026). BMI 31.1.
+General: Well-appearing, in no distress.
+Neck: No JVD.
+Lungs: Clear to auscultation bilaterally.
+Heart: Regular rate and rhythm, no murmur.
+Extremities: No edema.
+Diabetic foot exam: Monofilament sensation intact in both feet. Dorsalis pedis pulses 2+. No ulcers or calluses.
+
+RESULTS REVIEWED
+Drawn this morning: hemoglobin A1c 4.9% (4.5% in July). Sodium 138, potassium 5.1, glucose 128, creatinine 4.6,
+eGFR 21.
+
+ASSESSMENT AND PLAN
+1. Hospital follow-up for sepsis due to right lower lobe pneumonia, resolved. Chest x-ray in January as planned.
+2. Type 2 diabetes mellitus on insulin. A1c 4.9%, low for his age. Keep insulin 70/30 at 10 units twice daily and call
+for any reading under 90. Foot exam normal today. Diabetic eye exam due; referral placed.
+3. Coronary artery disease, stable. Continue clopidogrel, amlodipine and simvastatin.
+
+Follow-up in 3 months, sooner if needed.
+
+Pended by Catherine Abernethy, MD on 12/14/2026 at 10:31. Not signed.

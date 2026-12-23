@@ -1,0 +1,15 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+NURSING NOTE - LABOR AND DELIVERY TRIAGE
+
+Patient: MORETZ, ALYSSA N      MRN: 88551098      CSN: 9100000005
+Date/time: 12/08/2026 18:58
+Author: Carmen Ruiz, RN
+
+G1P0 at 37w2d to triage with headache since 1400, not relieved by Tylenol at home. BP 164/106 at 1852, repeat at 1904
+166/112 with patient resting on her left side. Dr. Castellano notified at 1905 of severe-range pressures confirmed on
+repeat; orders received for labetalol 20 mg IV, labs and admission. Denies visual changes and RUQ pain. FHR 140s,
+moderate variability, accels present, no decels, category I. Irregular mild contractions. IV placed, labs drawn at
+1905. Patient and partner updated on plan.
+
+Electronically signed by Carmen Ruiz, RN on 12/08/2026 at 19:14

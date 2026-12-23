@@ -5,7 +5,7 @@
  * documents lakehouse and the oncology research silos. Files (viewer files, scanned documents, research slides and
  * volumes) stream straight from OneLake to the browser through short-lived, read-only, folder-scoped SAS links.
  *
- * Every function runs as the signed-in user (Rayfin passes their tokens), so the workspace's own permissions apply.
+ * External SQL and OneLake connections use the Fabric app identity.
  * scripts/27_patient360_app.py writes config.generated.ts for the workspace and deploys the app.
  */
 import { createHmac } from 'node:crypto';
@@ -256,10 +256,12 @@ udf.func(
   async (request: string, ctx: RayfinContext<AppSchema, AudienceType.Sql>): Promise<SearchResult> => {
     const req = JSON.parse(request || '{}') as SearchRequest;
     const tracer = new Tracer(await getPool(ctx.Tokens.Sql));
-    const { count, list, params } = searchSql('tsql', N, req);
+    const { count, list, params } = searchSql('tsql', N, req, CONFIG.codingEnabled);
+    const tables = ['p360_patient', 'PATIENT', 'PAT_ENC', 'Study', 'document_index'];
+    if (CONFIG.codingEnabled) tables.push('p360_coding_finding');
     const [total, patients] = await Promise.all([
       tracer.run('count', ['p360'], ['p360_patient'], count, params),
-      tracer.run('patients', ['p360', 'clarity', 'pacs', 'documents'], ['p360_patient', 'PATIENT', 'PAT_ENC', 'Study', 'document_index'], list, params),
+      tracer.run('patients', ['p360', 'clarity', 'pacs', 'documents'], tables, list, params),
     ]);
     return { patients, total: Number(total[0]?.n ?? 0), offset: req.offset ?? 0, limit: req.limit ?? 10, provenance: tracer.provenance(list) };
   },
@@ -303,7 +305,7 @@ udf.func(
     );
     if (!head.length) throw new Error(`Patient ${patientId} not found`);
     const params = { id: patientId, mrn: String(head[0].mrn) };
-    const defs = [...epicQueries('tsql', N), ...(Number(head[0].has_genome) === 1 ? epicGenomeQueries('tsql', N) : [])];
+    const defs = [...epicQueries('tsql', N, CONFIG.codingEnabled), ...(Number(head[0].has_genome) === 1 ? epicGenomeQueries('tsql', N) : [])];
     // The data requests and genomes are optional: a workspace without the cohort apps or the genomics silo still
     // shows the record.
     const results = await Promise.all(

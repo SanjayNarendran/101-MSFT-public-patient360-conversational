@@ -1,0 +1,114 @@
+/* Account pipeline on Operations (assets/js/pipeline.js), the step and table styles the account list reuses
+   (assets/js/worklist.js), and the account's journey in the drawer (assets/js/drawer.js). */
+.ops-pipeline { margin: 0; }
+.ops-pipeline:empty { display: none; }
+.pl-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 14px; }
+.pl-head-t { flex: 1 1 520px; min-width: 0; }
+.pl-title { margin: 3px 0 4px; font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-wrap: pretty; }
+.pl-sub { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.5; }
+.pl-pick label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.pl-pick select { min-width: 230px; }
+
+/* Band: the Briefing's cycle band over a grid of twelve step buttons; the phases run above it */
+.pl-band-wrap { overflow-x: auto; scrollbar-width: thin; }
+.pl-band { min-width: 940px; }
+.pl-phases { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-bottom: 6px; }
+.pl-phase {
+  padding: 0 8px 5px 0; border-bottom: 1px solid var(--accent); color: var(--accent-strong);
+  font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pl-phase + .pl-phase { margin-left: 10px; }
+.pl-band-body { position: relative; }
+.pl-band-svg { position: absolute; left: 0; right: 0; top: 0; height: var(--band-h); pointer-events: none; }
+.pl-svg { display: block; }
+.pl-svg .pl-band-fill { fill: var(--text); fill-opacity: .13; }
+.pl-svg .pl-band-hot { fill: var(--accent); fill-opacity: .86; }
+.pl-svg .pl-stream { stroke: var(--text); stroke-opacity: .45; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 18; animation: pl-stream 3.6s linear infinite; }
+@keyframes pl-stream { to { stroke-dashoffset: -18.1; } }
+.pl-svg .pl-div { stroke: var(--border); stroke-dasharray: 2 4; }
+.pl-svg .pl-phase-div { stroke: var(--border-strong); }
+.pl-svg .pl-band-pct { font-family: var(--font-display); font-size: 25px; font-weight: 600; fill: var(--text); font-variant-numeric: tabular-nums; }
+.pl-svg .pl-band-pct-s { font-size: 11.5px; font-weight: 600; fill: var(--text-2); }
+.pl-svg .pl-band-pct.on-hot, .pl-svg .pl-band-pct-s.on-hot { fill: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .pl-svg .pl-stream { animation: none; } }
+.pl-cols { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.pl-stage {
+  position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0; margin: 0; padding: 0 7px 12px;
+  border: 0; border-radius: 0; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color .15s;
+}
+.pl-stage:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.pl-stage.is-on { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.pl-stage.is-on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--text); }
+.pl-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pl-gap { display: block; height: var(--band-h); }
+.pl-name {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  min-height: 2.6em; margin-top: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.3; color: var(--text); overflow-wrap: break-word;
+}
+.pl-nw { white-space: nowrap; }
+.pl-usd { margin-top: 6px; font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-stage.is-flag .pl-usd { color: var(--accent-strong); }
+.pl-count { margin-top: 3px; color: var(--text-2); font-size: 12px; line-height: 1.35; }
+.pl-count .pl-n { color: var(--text); font-weight: 600; }
+.pl-flag { display: flex; gap: 4px; align-items: flex-start; margin-top: 7px; color: var(--accent-strong); font-size: 12px; font-weight: 600; line-height: 1.3; }
+.pl-flag .ic { width: 12px; height: 12px; margin-top: 1px; }
+.pl-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Tooltip for a step (the tooltip element is shared, so these classes are prefixed) */
+.pl-tt-sub { margin-bottom: 4px; color: var(--text-2); font-size: 12.5px; }
+.pl-tt-flag { margin: 6px 0 2px; color: var(--accent-strong); font-weight: 600; }
+.pl-tt-h { margin: 8px 0 2px; color: var(--text-2); font-size: 12.5px; font-weight: 600; }
+.pl-tt-note { margin-top: 6px; color: var(--text-2); }
+.pl-caption { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+
+/* Step detail and table, used by the account list */
+.pl-drill-flag { margin: 6px 0 0; color: var(--accent-strong); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.pl-age { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-top: 5px; color: var(--text-2); font-size: 12.5px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.pl-age-h { color: var(--text); font-weight: 600; }
+.pl-age-i b { color: var(--text); font-weight: 500; }
+.pl-drill-note { margin: 4px 0 0; color: var(--text-2); font-size: 12.5px; line-height: 1.45; }
+.data-table.compact.pl-table th, .data-table.compact.pl-table td { padding: 5px 10px; font-size: 12.5px; line-height: 1.35; white-space: nowrap; }
+.pl-table th { padding-right: 12px; }
+.pl-table td { color: var(--text); padding-right: 12px; }
+.pl-table td.pl-wide { max-width: 260px; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); }
+.pl-sort { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
+.pl-sort:hover, .pl-sort.on { color: var(--text); }
+.pl-empty { color: var(--muted); padding: 14px 0 !important; }
+.pl-note { margin: 8px 0 0; padding-left: 10px; border-left: 2px solid var(--accent); color: var(--text-2); font-size: 12.5px; line-height: 1.5; }
+
+/* Account journey in the drawer */
+.aj { margin: 4px 0 6px; }
+.aj-now { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; color: var(--text); }
+.aj-now b { font-weight: 600; color: var(--accent-strong); }
+.aj svg { display: block; width: 100%; height: auto; overflow: visible; }
+.aj .lane-bg { fill: transparent; }
+.aj .lane-bg.alt { fill: var(--surface-2); }
+.aj .lane-l { fill: var(--text-2); font-size: 12px; }
+.aj .lane-l.on { fill: var(--text); font-weight: 600; }
+.aj .ax { stroke: var(--border-strong); }
+.aj .ax-l { fill: var(--muted); font-size: 11.5px; }
+.aj .gap-l { fill: var(--muted); font-size: 11.5px; font-style: italic; }
+.aj .edge { fill: none; stroke: var(--text-2); stroke-width: 1.3; }
+.aj .edge.inf { stroke: var(--faint); stroke-dasharray: 2 3; }
+.aj .edge.next { stroke: var(--accent); stroke-dasharray: 4 3; }
+.aj .arrow { fill: var(--text-2); }
+.aj .arrow.next { fill: var(--accent); }
+.aj .node { fill: var(--text); stroke: var(--bg); stroke-width: 2; }
+.aj .node.inf { fill: var(--bg); stroke: var(--faint); stroke-width: 1.4; stroke-dasharray: 2 2; }
+.aj .node.bad { fill: var(--accent); }
+.aj .node.next { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 3 2; }
+.aj .node.now { fill: var(--accent); stroke: var(--bg); }
+.aj .now-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.aj .now-line { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.aj .now-l { fill: var(--accent-strong); font-size: 12px; font-weight: 600; }
+.aj .node-l { fill: var(--text); font-size: 12px; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.aj .node-l.inf { fill: var(--muted); }
+.aj .node-l.next { fill: var(--accent-strong); }
+.aj .node-l.bad { fill: var(--accent-strong); font-weight: 500; }
+.aj-note { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.aj-key { display: inline-flex; align-items: center; gap: 5px; margin-right: 12px; }
+.aj-key i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.aj-key .k-done { background: var(--text); }
+.aj-key .k-inf { border: 1.4px dashed var(--faint); }
+.aj-key .k-next { border: 1.6px dashed var(--accent); }
+.acct-act-wrap:has(.acct-act-slot:empty) { display: none; }

@@ -1,0 +1,74 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH PINECREST MEDICAL CENTER
+EMERGENCY DEPARTMENT PROVIDER NOTE
+
+Patient: BERNHARD, STANLEY      MRN: 24245484      DOB: 11/07/1953 (73 y)      Sex: M
+CSN: 9100000001      Arrival: 11/23/2026 14:06      Seen by provider: 14:20
+Provider: Graham Whitlock, MD, Emergency Medicine
+
+CHIEF COMPLAINT
+Cough, fever and confusion.
+
+HISTORY OF PRESENT ILLNESS
+73-year-old man with insulin-treated type 2 diabetes with diabetic kidney disease, chronic kidney disease stage 4,
+coronary artery disease and a history of stage I lung cancer treated with chemotherapy, brought in by his wife for
+4 days of productive cough with rust-colored sputum, fevers, chills and right-sided chest pain that is worse with a deep
+breath. Over the last day his wife says he has been "not making sense" and keeps asking the same questions. Poor oral
+intake for 2 days. No vomiting or diarrhea. No hospital stay or antibiotics in the last 90 days. He and his wife moved
+here from Sharon, Massachusetts in July to live near their daughter; his records from Contoso Medical Center in Boston
+are available in Care Everywhere. History is limited by his confusion and is mostly from his wife at the bedside.
+
+PAST MEDICAL HISTORY
+Type 2 diabetes mellitus on insulin, with diabetic kidney disease. Chronic kidney disease stage 4. Coronary artery
+disease. Hypertriglyceridemia. Chronic anemia. Stage I non-small cell lung cancer of the right upper lobe (12/2021),
+treated with chemotherapy; a 39.6 mm left lower lobe nodule in 01/2023 treated with more chemotherapy, last cycle
+06/2026.
+
+MEDICATIONS
+Insulin 70/30, 18 units twice daily. Clopidogrel 75 mg daily. Amlodipine 5 mg daily. Simvastatin 20 mg daily.
+Nitroglycerin spray as needed (none used this year).
+
+ALLERGIES
+No known drug allergies.
+
+SOCIAL HISTORY
+Former smoker, about 40 pack-years, quit in 12/2021. No alcohol. Remote opioid misuse in his twenties, none since.
+
+REVIEW OF SYSTEMS
+Positive for fever, chills, productive cough, pleuritic right chest pain and confusion. Negative for headache, neck
+stiffness, abdominal pain, dysuria and rash. Limited by mental status.
+
+PHYSICAL EXAM
+Triage vitals: T 39.2 C, HR 121, RR 26, BP 96/58, SpO2 90% on room air, 94% on 2 L nasal cannula.
+General: Ill-appearing, flushed, mildly tachypneic.
+HEENT: Dry mucous membranes.
+Neck: Supple. No meningismus.
+Lungs: Bronchial breath sounds and crackles at the right base. No wheezing.
+Cardiovascular: Tachycardic, regular rhythm. No murmur.
+Abdomen: Soft, nontender.
+Neuro: Awake, oriented to self only, follows simple commands, moves all extremities. No focal deficit. GCS 14 (E4 V4 M6).
+Skin: Warm, no rash.
+
+ED COURSE AND MEDICAL DECISION MAKING
+Sepsis alert called at 14:24. Lactate 3.6 mmol/L. WBC 19.4 with 14% bands. Creatinine 7.40 and BUN 96; his last
+creatinine was 4.8 at Contoso Medical Center on 07/04/2026. Potassium 5.0. Glucose 248. Bilirubin 0.9, platelets 182,
+INR 1.1.
+Chest x-ray: right lower lobe consolidation, radiology report reviewed.
+Blood cultures x2 drawn at 14:38 and 14:44, before antibiotics. Ceftriaxone 2 g IV at 15:02 and azithromycin 500 mg IV
+at 15:25. Lactated Ringer's 30 mL/kg (2,640 mL for 88 kg) given from 14:52 to 16:20 with lung exam rechecked during the
+bolus. Blood pressure 108/64 after fluids without vasopressors. Repeat lactate 2.3 at 17:10.
+Urinalysis without signs of infection. No head CT: no trauma, no focal findings, and the confusion fits fever, sepsis
+and his kidney function. No meningismus; I do not suspect meningitis.
+Discussed with the hospitalist, Dr. Raghavan, who accepts him for inpatient admission to progressive care.
+Critical care time: 45 minutes, excluding separately billable procedures, for sepsis with hypotension, lactate 3.6, acute kidney injury and acute encephalopathy, directing fluid resuscitation and antibiotics and reassessing after each bolus.
+
+IMPRESSION
+1. Sepsis secondary to right lower lobe community-acquired pneumonia
+2. Acute kidney injury on chronic kidney disease stage 4
+3. Acute encephalopathy
+4. Type 2 diabetes mellitus with hyperglycemia
+
+DISPOSITION
+Admit, inpatient, progressive care. Condition guarded.
+
+Electronically signed by Graham Whitlock, MD on 11/23/2026 at 18:30

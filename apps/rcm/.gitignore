@@ -1,0 +1,8 @@
+/data/
+/assets/accounts.js
+/assets/data.js
+/assets/explore.js
+/assets/js/icons.js
+/tests/baseline.json
+/tests/.downloads-*/
+__pycache__/

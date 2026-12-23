@@ -1,0 +1,42 @@
+/* The Overview: plain sentences, a few tables and one chart, in Patient 360's look (plain.css). */
+
+.ov-eyebrow { display: flex; align-items: center; gap: 8px; }
+.pl-lede.ov-lede, .ov-eyebrow + .pl-h1 + .pl-lede { font-size: 17px; line-height: 1.6; max-width: 1080px; color: var(--ink); }
+.pl-page > .pl-lede { margin-bottom: 30px; }
+.ov-crit { color: var(--c-alert); }
+.ov-soon { color: var(--c-alert) !important; }
+.ov-name { font-weight: 500; }
+
+.ov-patients col, .ov-patients td { vertical-align: top; }
+.ov-patients td[data-open] { font-weight: 500; }
+.ov-kind-bar { display: flex; height: 12px; background: var(--surface); }
+.ov-bar-crit { display: block; height: 100%; background: var(--c-alert); }
+.ov-bar-rest { display: block; height: 100%; background: var(--ink-3); }
+.ov-links { white-space: nowrap; }
+.ov-links a + a { margin-left: 14px; }
+
+.ov-kinds { display: grid; grid-template-columns: max-content minmax(240px, 520px) max-content; gap: 8px 16px; align-items: center; font-size: 13px; }
+.ov-kind { display: contents; }
+.ov-kind-n { color: var(--ink-2); white-space: nowrap; }
+
+/* Fixed shares, so a long finding under "To fix before then" doesn't squeeze what is due. */
+.ov-due { table-layout: fixed; }
+.ov-due th:nth-child(1) { width: 9%; }
+.ov-due th:nth-child(2) { width: 33%; }
+.ov-due th:nth-child(3) { width: 10%; }
+.ov-due th:nth-child(5) { width: 17%; }
+.ov-due td:first-child { white-space: nowrap; }
+.ov-changes td:first-child { width: 130px; white-space: nowrap; }
+.ov-todo { max-width: 440px; }
+.ov-here { max-width: 240px; color: var(--ink-2); }
+.ov-ready { display: flex; flex-direction: column; gap: 4px; min-width: 150px; }
+.ov-ready-bar { width: 140px; }
+.ov-ready-bar > span { background: var(--c-good); }
+.ov-ready-label { font-size: 12px; color: var(--ink-2); }
+.ov-more { margin: 12px 0 0; font-size: 13px; }
+.ov-foot { margin: 18px 0 0; font-size: 12px; max-width: 980px; }
+.ov-sentence { margin: 0 0 14px !important; font-size: 14px; color: var(--ink-2); }
+.ov-sentence b { color: var(--ink); font-weight: 500; }
+.ov-urgent { color: var(--accent-ink); font-weight: 500; }
+.ov-urgent-line { display: block; color: var(--accent-ink); }
+.ov-urgent-line b { font-weight: 600; }

@@ -12,7 +12,7 @@ s5cmd>=0.3
 deltalake>=1.0
 pillow>=11
 # Stage 3: Silver OMOP and Gold i2b2 ETL
-duckdb>=1.4
+duckdb==1.5.6
 # Stage 4: cohort discovery MCP server for GitHub Copilot (mcp 2.x: MCPServer)
 mcp>=2.3,<3
 # Stage 4b: local cohort discovery app (GitHub Copilot SDK; downloads its Copilot runtime on first run)
@@ -28,3 +28,6 @@ openslide-bin
 pylibjpeg
 pylibjpeg-openjpeg
 pylibjpeg-libjpeg
+# Revenue Cycle: denial, propensity and appeal models, CMS workbooks
+scikit-learn>=1.5
+openpyxl>=3.1

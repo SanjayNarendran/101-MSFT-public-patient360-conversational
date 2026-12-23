@@ -1,0 +1,20 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH PINECREST MEDICAL CENTER
+NURSING NOTE - PROGRESSIVE CARE UNIT
+
+Patient: BERNHARD, STANLEY      MRN: 24245484      CSN: 9100000001
+Date/time: 11/23/2026 20:15
+Author: Tasha Greene, RN
+
+Patient arrived on the unit at 1935 from the ED by stretcher with wife. Admission assessment done.
+Neuro: Awake, oriented to self only. Restless, picking at the nasal cannula and pulling at the IV tubing. CAM-ICU
+positive at 2000 (inattention and disorganized thinking). RASS +1. GCS 14. Pupils equal and reactive. Moves all
+extremities.
+Resp: 2 L nasal cannula, SpO2 94-95%. Productive cough with rust-colored sputum. Crackles right base.
+CV: HR 98-104 sinus tachycardia on the monitor. BP 112/66.
+GU: Voided 150 mL dark amber urine in urinal. No Foley.
+IV: LR infusing at 100 mL/hr per order.
+Safety: Bed alarm on, low bed, fall precautions, frequent reorientation. Wife at bedside and says he is "not himself."
+Dr. Raghavan aware of mental status; no new orders.
+
+Electronically signed by Tasha Greene, RN on 11/23/2026 at 20:41

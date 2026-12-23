@@ -1,0 +1,26 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH OAKFIELD MEDICAL CENTER
+ANESTHESIA RECORD SUMMARY
+
+Patient: COLLIER, BRET      MRN: 37050507      CSN: 9100000003
+Date: 11/12/2026      Procedure: Right knee arthroscopy, partial medial meniscectomy
+Anesthesiologist: Ravi Bhatt, MD
+ASA physical status: 3 (emphysema; ischemic stroke in 2005 without residual deficits)
+
+PREANESTHETIC EVALUATION (06:55)
+Airway Mallampati 2, good mouth opening, full neck range of motion. NPO since midnight. Emphysema stable, took his
+inhaler this morning, no wheezing, SpO2 95% on room air.
+Plan: general anesthesia with laryngeal mask airway. Discussed risks including sore throat, nausea and dental injury.
+Patient agrees.
+
+INTRAOPERATIVE COURSE
+Anesthesia start 07:25. Induction with propofol 200 mg IV and fentanyl 100 mcg IV; LMA size 5 placed easily.
+Maintenance with sevoflurane in oxygen and air. Cefazolin 2 g IV at 07:31. Dexamethasone 4 mg IV and ondansetron 4 mg IV
+for nausea prophylaxis. Ketorolac 15 mg IV at 08:15 (age-adjusted dose). Hemodynamically stable throughout, no
+bronchospasm; SpO2 96 to 99%.
+Crystalloid 800 mL. Estimated blood loss minimal. LMA removed awake at 08:31.
+Anesthesia end 08:35. To PACU in stable condition.
+
+Total anesthesia time: 70 minutes.
+
+Electronically signed by Ravi Bhatt, MD on 11/12/2026 at 08:52

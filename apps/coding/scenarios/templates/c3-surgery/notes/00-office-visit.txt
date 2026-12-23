@@ -1,0 +1,54 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH OAKFIELD ORTHOPEDICS (Contoso Health Medical Group, fictional practice name)
+OFFICE VISIT NOTE
+
+Patient: COLLIER, BRET      MRN: 37050507      DOB: 02/18/1959 (67 y)      Sex: M
+CSN: 9100000031      Date of service: 10/29/2026 14:00
+Provider: Gregory Lindqvist, MD, Orthopaedic Surgery
+Visit type: In person, established patient, MRI review
+
+CHIEF COMPLAINT
+Right knee pain and catching, MRI follow-up.
+
+HISTORY OF PRESENT ILLNESS
+Mr. Collier is a 67-year-old man who twisted his right knee pivoting during pickleball in late August 2026. He has had
+medial knee pain, swelling after activity and catching, worst on stairs and with squatting. Six weeks of physical
+therapy and the corticosteroid injection I gave on 09/17/2026 helped for about three weeks. The knee caught twice this
+week and nearly gave way once going down stairs. He wants to get back to walking 2 miles a day and to pickleball.
+
+PAST MEDICAL HISTORY
+Emphysema, on fluticasone-salmeterol, no exacerbation in the past year. Ischemic stroke in 2005 without residual
+deficits. Colon cancer in 2024, treated with surgery, no recurrence. Hyperlipidemia.
+
+MEDICATIONS
+Fluticasone-salmeterol 250/50 one inhalation twice daily. Simvastatin 10 mg daily. Naproxen 220 mg as needed.
+
+ALLERGIES
+No known drug allergies.
+
+SOCIAL HISTORY
+Retired machinist. Moved from North Andover, Massachusetts in August 2026. Former smoker, about 35 pack-years, quit
+in 2005.
+
+PHYSICAL EXAM
+BP 134/82, HR 74, SpO2 95% on room air. Weight 94 kg, BMI 28.1.
+Right knee: Small effusion. Tender at the medial joint line. Positive McMurray test medially with a palpable click.
+Full extension, flexion to 120 degrees. Stable to varus and valgus stress, negative Lachman. Neurovascularly intact.
+Gait: Antalgic on the right.
+
+RESULTS
+MRI right knee 10/14/2026, report and images reviewed by me today. Complex tear of the posterior horn of the medial
+meniscus with horizontal and radial components. Focal high-grade cartilage loss on the weight-bearing medial femoral
+condyle, about 1.5 cm. No ligament tear. On my own review of the images, the flap of the meniscus tear sits at the
+posterior horn where he catches, and the lateral compartment is preserved.
+
+ASSESSMENT AND PLAN
+1. Complex tear of the posterior horn of the right medial meniscus from the August injury, with mechanical symptoms
+despite physical therapy and an injection. We discussed continued therapy, a second injection and arthroscopy. He
+chose arthroscopy. Plan right knee arthroscopy with partial medial meniscectomy and, if unstable cartilage flaps are
+found on the medial femoral condyle, chondroplasty through the same portals. Risks discussed, including infection,
+stiffness, blood clots, persistent pain and future arthritis. Scheduled at Oakfield on 11/12/2026.
+2. Emphysema, stable, with his prior stroke, which raises his anesthesia risk. Continue his inhaler, including the
+morning of surgery. Preanesthesia evaluation requested. Stop naproxen 7 days before surgery.
+
+Electronically signed by Gregory Lindqvist, MD on 10/29/2026 at 15:10

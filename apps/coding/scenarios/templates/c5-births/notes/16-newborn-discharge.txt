@@ -1,0 +1,26 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+NEWBORN DISCHARGE SUMMARY
+
+Patient: MORETZ, GIRL ALYSSA      MRN: 88551099      DOB: 12/09/2026      CSN: 9100000006
+Admission: 12/09/2026 10:55 (birth)      Discharge: 12/12/2026
+Provider: Naomi Park, MD, Pediatrics (Newborn Hospitalist)
+Mother: Alyssa Moretz, CSN 9100000005
+
+DIAGNOSIS
+Healthy term female infant, single liveborn, delivered by cesarean.
+
+HOSPITAL COURSE
+Born at 37 weeks 3 days by primary cesarean delivery for arrest of dilation; mother had preeclampsia with severe
+features and received magnesium. Apgars 8 and 9. The baby had no signs of magnesium effect and an uneventful nursery
+course. Exclusively breastfed with good latch. Hepatitis B vaccine 12/09. Transcutaneous bilirubin 7.2 mg/dL at
+36 hours, 6.4 below the AAP 2022 phototherapy threshold for 37 weeks. Hearing and CCHD screens passed. Newborn
+metabolic screen sent 12/10.
+
+DISCHARGE EXAM
+Weight 2,996 g (down 5.8% from birth). T 36.8 C, HR 136, RR 42. Normal exam.
+
+FOLLOW-UP
+Pediatrician visit on 12/14/2026 for a weight check.
+
+Electronically signed by Naomi Park, MD on 12/12/2026 at 11:20

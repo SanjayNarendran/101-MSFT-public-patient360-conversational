@@ -1,0 +1,19 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+NEWBORN PROGRESS NOTE
+
+Patient: MORETZ, GIRL ALYSSA      MRN: 88551099      CSN: 9100000006
+Date of service: 12/11/2026 09:10
+Provider: Naomi Park, MD, Pediatrics (Newborn Hospitalist)
+Day of life 2
+
+Feeding well. 5 voids and 3 transitional stools in 24 hours. Weight 3,012 g (down 5.3%).
+Transcutaneous bilirubin 7.2 mg/dL at 36 hours (12/10 22:55), 6.4 below the AAP 2022 phototherapy threshold of 13.6
+for 37 weeks with no neurotoxicity risk factors.
+Hearing screen passed both ears. CCHD screen passed (SpO2 98% right hand, 99% foot). Metabolic screen sent 12/10 11:30.
+Exam: Active, pink, lungs clear, no murmur, abdomen soft, good tone.
+
+Assessment and plan: Healthy term female infant. Bilirubin 6.4 below the phototherapy threshold; no repeat needed before
+discharge. Expect discharge with mother tomorrow.
+
+Electronically signed by Naomi Park, MD on 12/11/2026 at 09:30

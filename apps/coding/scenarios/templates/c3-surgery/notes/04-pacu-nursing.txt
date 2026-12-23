@@ -1,0 +1,16 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH OAKFIELD MEDICAL CENTER
+PACU AND DISCHARGE NURSING NOTE
+
+Patient: COLLIER, BRET      MRN: 37050507      CSN: 9100000003
+Date/time: 11/12/2026 10:50
+Author: Anh Nguyen, RN
+
+Arrived in PACU at 08:34, awake, airway patent, SpO2 99% on 2 L by face mask, weaned to room air by 08:55. Pain 5/10 in
+the right knee at 08:45, oxycodone 5 mg PO given at 08:50, pain 2/10 at 09:30. No nausea. Dressing clean, dry and intact.
+Right foot warm with brisk capillary refill, moves toes, sensation intact. Moved to phase II at 09:40. Tolerated crackers
+and juice, voided 300 mL at 10:15. Walked with crutches with a steady gait. Discharge instructions reviewed with patient
+and wife, who verbalized understanding. Prescription for oxycodone sent by surgeon. Discharged home with wife at 10:55 in
+stable condition.
+
+Electronically signed by Anh Nguyen, RN on 11/12/2026 at 11:02

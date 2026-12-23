@@ -1,0 +1,20 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+LABOR PROGRESS NOTE
+
+Patient: MORETZ, ALYSSA N      MRN: 88551098      CSN: 9100000005
+Date of service: 12/09/2026 04:05
+Provider: Monica Treadwell, MD, Obstetrics and Gynecology (overnight, covering for Dr. Castellano)
+
+Comfortable with the epidural placed at 01:05. Artificial rupture of membranes at 02:15 for clear fluid at 5 cm. Cervix at
+03:45 was 5 cm, 90%, -1. Contractions every 3 minutes but palpate mild; intrauterine pressure catheter placed at 03:50,
+Montevideo units about 180, so oxytocin increased to 14 mU/min.
+BP 124-140/81-86. Magnesium 2 g/hr, reflexes 2+, urine output 70 to 75 mL/hr. Labs at 01:00: platelets 141, AST 44,
+ALT 36, creatinine 0.80.
+Fetal heart tracing: baseline 140, moderate variability, accelerations, no decelerations. Category I.
+
+Assessment and plan: Induction for preeclampsia with severe features, latent labor at 5 cm with membranes ruptured.
+Titrate oxytocin to adequate contractions (above 200 Montevideo units). Recheck cervix in 2 hours. Handoff to
+Dr. Castellano at 07:00.
+
+Electronically signed by Monica Treadwell, MD on 12/09/2026 at 04:16

@@ -1,0 +1,17 @@
+{
+  "name": "coding-command-center-fabric",
+  "description": "The Coding command center as a read-only snapshot Microsoft Fabric App (Rayfin static hosting, no app server).",
+  "license": "MIT",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && python3 -m http.server 5182 --bind 127.0.0.1 --directory dist",
+    "deploy": "rayfin up",
+    "deploy:static": "rayfin up staticapp deploy"
+  },
+  "devDependencies": {
+    "@microsoft/rayfin-cli": "^1.36.2"
+  }
+}

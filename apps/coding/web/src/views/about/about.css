@@ -1,0 +1,43 @@
+/* #/about: a document page in Patient 360's look. */
+.ab-head { padding-bottom: 26px; }
+.ab-lede { font-size: 17px; max-width: 920px; }
+.ab-tbl { max-width: 1100px; margin: 4px 0 12px; font-size: 14px; }
+.ab-tbl th { width: 190px; padding-top: 10px; font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ab-tbl td { padding-top: 10px; color: var(--ink-2); line-height: 1.55; }
+.ab-after { color: var(--ink-2); font-size: 14.5px; line-height: 1.6; }
+.ab-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line-strong); }
+.ab-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 14px 18px 4px 0; border-left: 1px solid var(--line); padding-left: 16px; }
+.ab-steps li:first-child { border-left: 0; padding-left: 0; }
+.ab-n { width: 24px; height: 24px; border: 1.5px solid var(--ink); border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 500; font-size: 14px; }
+.ab-steps h3 { margin: 1px 0 6px; font-family: var(--font-display); font-weight: 500; font-size: 18px; letter-spacing: -.01em; }
+.ab-steps p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
+.ab-steps .ab-where { font-size: 12px; color: var(--ink-3); }
+.ab-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+.ab-two h3 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 500; font-size: 17px; }
+.ab-two p { font-size: 13.5px; color: var(--ink-2); }
+.ab-kv { grid-template-columns: 170px minmax(0, 1fr); gap: 7px 16px; font-size: 13.5px; line-height: 1.5; }
+.ab-kv dt { color: var(--ink); font-weight: 500; }
+.ab-kv dd { color: var(--ink-2); }
+.ab-how { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 10px 24px; max-width: 1180px; margin: 0; }
+.ab-how dt { font-family: var(--font-display); font-weight: 500; font-size: 17px; }
+.ab-how dd { margin: 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
+.ab-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+.ab-gloss { display: grid; grid-template-columns: 170px minmax(0, 1fr) 170px minmax(0, 1fr); gap: 8px 18px; margin: 0; }
+.ab-gloss dt { font-weight: 500; font-size: 13.5px; }
+.ab-gloss dd { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+.ab-paths { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin-bottom: 18px; }
+.ab-paths h3 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 500; font-size: 18px; letter-spacing: -.01em; }
+.ab-paths p { margin: 0 0 8px; font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
+.ab-paths > div { padding-top: 10px; border-top: 2px solid var(--ink); }
+.ab-small { font-size: 12.5px !important; color: var(--ink-3) !important; }
+.ab-acc { max-width: 1180px; margin: 6px 0 12px; font-size: 14px; }
+.ab-acc th { font-size: 12px; }
+.ab-acc td:first-child { color: var(--ink-2); }
+.ab-acc td.r { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ab-acc td.ab-hy, .ab-acc th:nth-child(4) { background: var(--surface); }
+.ab-read { max-width: 1060px; font-size: 14.5px; color: var(--ink); line-height: 1.6; }
+.ab-toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-top: 18px; font-size: 14px; }
+.ab-toc-b { appearance: none; border: 0; padding: 0; background: none; color: var(--ink-2); font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.ab-toc-b:hover { color: var(--ink); text-decoration-color: var(--accent); }
+.ab-toc-l { margin-left: auto; font-weight: 500; }
+.pl-sec { scroll-margin-top: 12px; }

@@ -1,0 +1,42 @@
+/* #/library: the rules and the knowledge base, as plain tables in Patient 360's look. */
+.lb-head { padding-bottom: 22px; }
+.lb-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 18px; }
+.lb-jump { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; }
+.lb-search { width: 360px; }
+.lb-kind, .lb-fam { margin: 6px 0 26px; }
+.lb-kh { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 4px; }
+.lb-kh h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 18px; letter-spacing: -.01em; }
+.lb-kh .n { font-size: 12.5px; color: var(--ink-3); }
+.lb-means { margin: 0 0 8px; max-width: 980px; font-size: 13.5px; color: var(--ink-2); }
+.lb-tbl { table-layout: fixed; }
+.lb-tbl th:nth-child(1) { width: 32%; }
+.lb-tbl th:nth-child(2) { width: 31%; }
+.lb-tbl th:nth-child(3) { width: 11%; }
+.lb-tbl th:nth-child(4) { width: 15%; }
+.lb-tbl th:nth-child(5) { width: 11%; }
+.lb-vtbl th:nth-child(1) { width: 34%; }
+.lb-vtbl th:nth-child(2) { width: 18%; }
+.lb-vtbl th:nth-child(3) { width: 22%; }
+.lb-vtbl th:nth-child(4) { width: 12%; }
+.lb-vtbl th:nth-child(5) { width: 14%; }
+.lb-tbl td { font-size: 13.5px; overflow-wrap: anywhere; }
+.lb-tbl .sub.pl-mono { font-size: 11px; color: var(--ink-3); }
+.lb-t { font-weight: 500; color: var(--ink); }
+.lb-doc { color: var(--ink-2); }
+.lb-dates { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lb-st.now { color: var(--c-good); }
+.lb-st.later { color: var(--accent-ink); }
+.lb-st.past { color: var(--ink-3); }
+.lb-rule { cursor: pointer; }
+.lb-rule:hover td { background: var(--surface); }
+.lb-rule.on td, .lb-tbl tr.on td { background: var(--accent-wash); }
+.lb-detail td { padding: 0 0 4px; background: var(--surface); border-bottom: 1px solid var(--line-strong); }
+.lb-open { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; padding: 14px 16px 12px; }
+.lb-cite { margin: 0 0 6px; font-weight: 500; color: var(--ink); }
+.lb-body { grid-template-columns: 160px minmax(0, 1fr); margin-top: 8px; }
+.lb-body dd { color: var(--ink-2); }
+.lb-vers { margin-top: 12px; font-size: 13px; line-height: 1.6; }
+.lb-vers b { font-weight: 500; }
+.lb-not { grid-template-columns: 190px minmax(0, 1fr); max-width: 1100px; font-size: 14px; }
+.lb-not dt { color: var(--ink); font-weight: 500; }
+.lb-not dd { color: var(--ink-2); line-height: 1.55; }

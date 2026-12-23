@@ -669,7 +669,7 @@ function overviewText(b: PatientBundle, notes: number): string {
   enc.forEach((e) => byClass.set(str(e.encounter_class) ?? 'other', (byClass.get(str(e.encounter_class) ?? 'other') ?? 0) + 1));
   const labs = b.observations.filter((o) => o.category === 'laboratory').length;
   L.push(
-    `Record: ${plural(enc.length, 'visit')}${enc.length ? ` (${day(enc[0].start)} to ${day(enc[enc.length - 1].start)}; ${[...byClass].map(([k, v]) => `${v} ${k}`).join(', ')})` : ''}, ${plural(labs, 'lab result')}, ${plural(b.observations.length - labs, 'other measurement')}, ${plural(b.conditions.length, 'problem-list entry', 'problem-list entries')}, ${plural(b.medications.length, 'medication order')}, ${plural(b.procedures.length, 'procedure')}, ${plural(b.documents.length, 'document')}, ${plural(notes, 'tumour board note')}.`
+    `Record: ${plural(enc.length, 'encounter')}${enc.length ? ` (${day(enc[0].start)} to ${day(enc[enc.length - 1].start)}; ${[...byClass].map(([k, v]) => `${v} ${k}`).join(', ')})` : ''}, ${plural(labs, 'lab result')}, ${plural(b.observations.length - labs, 'other measurement')}, ${plural(b.conditions.length, 'problem-list entry', 'problem-list entries')}, ${plural(b.medications.length, 'medication order')}, ${plural(b.procedures.length, 'procedure')}, ${plural(b.documents.length, 'document')}, ${plural(notes, 'tumour board note')}.`
   );
 
   // Cancer
@@ -1283,7 +1283,7 @@ function listRow(p: PatientListRow): string {
     n(p.scanned_documents) ? `${n(p.scanned_documents)} scanned documents` : '',
     n(p.has_genome) ? 'tumour genome' : '',
   ].filter(Boolean);
-  return `${str(p.patient_id)} ${str(p.display_name)} · ${str(p.sex)}, ${n(p.age)}${day(p.death_date) ? `, died ${day(p.death_date)}` : ''}${str(p.demo_title) ? ` · demo: ${str(p.demo_title)}` : ''} · ${str(p.cancers) ? `cancers: ${str(p.cancers)}` : 'no cancer recorded'} · online: ${online.join(', ') || 'none'} · ${n(p.visits)} visits, ${n(p.studies)} studies (${n(p.studies_online)} online), ${n(p.documents)} documents`;
+  return `${str(p.patient_id)} ${str(p.display_name)} · ${str(p.sex)}, ${n(p.age)}${day(p.death_date) ? `, died ${day(p.death_date)}` : ''}${str(p.demo_title) ? ` · demo: ${str(p.demo_title)}` : ''} · ${str(p.cancers) ? `cancers: ${str(p.cancers)}` : 'no cancer recorded'} · online: ${online.join(', ') || 'none'} · ${n(p.visits)} encounters, ${n(p.studies)} studies (${n(p.studies_online)} online), ${n(p.documents)} documents`;
 }
 
 const handlers: Record<string, Handler> = {
@@ -1531,7 +1531,7 @@ const handlers: Record<string, Handler> = {
           to,
           anchors: [null],
         },
-        text: `The card is ${who(b)}'s lifetime timeline, ${m.birth.toISOString().slice(0, 4)} to ${m.last.toISOString().slice(0, 10)}${day(b.patient.death_date) ? ' (died)' : ''}: ${count(['visit'])} visits, ${count(['condition'])} condition spans, ${count(['medication', 'vaccine'])} medication spans${m.hasCancer ? `, the cancer course from ${day(b.patient.diagnosis_date)} with ${count(['surgery', 'radiation', 'drug'])} treatment courses` : ''}, ${count(['scan'])} imaging studies, ${count(['slide'])} slides, ${count(['document', 'report'])} documents${count(['genome']) ? ' and the tumour genome' : ''}. Life before the cancer (or the last ten years) is compressed. The reader can zoom and select any mark.`,
+        text: `The card is ${who(b)}'s lifetime timeline, ${m.birth.toISOString().slice(0, 4)} to ${m.last.toISOString().slice(0, 10)}${day(b.patient.death_date) ? ' (died)' : ''}: ${count(['visit'])} encounters, ${count(['condition'])} condition spans, ${count(['medication', 'vaccine'])} medication spans${m.hasCancer ? `, the cancer course from ${day(b.patient.diagnosis_date)} with ${count(['surgery', 'radiation', 'drug'])} treatment courses` : ''}, ${count(['scan'])} imaging studies, ${count(['slide'])} slides, ${count(['document', 'report'])} documents${count(['genome']) ? ' and the tumour genome' : ''}. Life before the cancer (or the last ten years) is compressed. The reader can zoom and select any mark.`,
       };
     }
     const match = words(a.match) || undefined;

@@ -1,0 +1,85 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+LABOR AND DELIVERY ADMISSION HISTORY AND PHYSICAL
+
+Patient: MORETZ, ALYSSA N      MRN: 88551098      DOB: 04/03/1999 (27 y)      Sex: F
+CSN: 9100000005      Arrived L&D triage: 12/08/2026 18:42      Admitted: 12/08/2026 19:20
+Attending: Lauren Castellano, MD, Obstetrics and Gynecology
+Date of service: 12/08/2026 19:25
+
+CHIEF COMPLAINT
+Headache and high blood pressure at 37 weeks.
+
+HISTORY OF PRESENT ILLNESS
+27-year-old G1P0 at 37 weeks 2 days by LMP consistent with a 7-week ultrasound (EDD 12/27/2026) who came to L&D triage
+with a frontal headache since about 14:00 that did not improve with acetaminophen 650 mg at 15:00. She denies visual
+changes, right upper quadrant or epigastric pain, shortness of breath, contractions, leakage of fluid and vaginal
+bleeding. Good fetal movement. Blood pressures at her prenatal visits were normal, most recently 128/82 at 36 weeks
+on 12/02 with a negative urine protein dipstick.
+In triage: BP 164/106 at 18:52 and 166/112 at 19:04. Labetalol 20 mg IV given at 19:12; BP 162/108 at 19:22, so
+labetalol 40 mg IV given at 19:26; BP 150/98 at 19:36 and in the 140s over 90s since. Headache improved to 2/10.
+
+PRENATAL CARE
+Prenatal care with our practice since 7 weeks, 11 visits. Blood type O positive, antibody screen negative. Rubella
+immune. HIV, syphilis and hepatitis B negative. Normal anatomy ultrasound at 20 weeks. One-hour glucose 118 at 27 weeks.
+GBS negative on 11/25/2026. Tdap 10/01/2026.
+
+OB HISTORY
+G1P0. This is her first pregnancy.
+
+PAST MEDICAL HISTORY
+None. No chronic hypertension, no diabetes, no kidney disease.
+
+PAST SURGICAL HISTORY
+Wisdom teeth extraction, 2018.
+
+FAMILY HISTORY
+Mother had preeclampsia and was induced at 36 weeks.
+
+MEDICATIONS
+Prenatal vitamin daily. Aspirin 81 mg daily from 12 weeks, stopped at 36 weeks.
+
+ALLERGIES
+No known drug allergies. No asthma.
+
+SOCIAL HISTORY
+Lives with her partner. Works as a dental hygienist. No tobacco, alcohol or drugs.
+
+PHYSICAL EXAM
+BP 150/98 at 19:36, HR 92, RR 16, T 36.8 C, SpO2 99% on room air. Height 165 cm, weight 79.8 kg.
+General: Alert, uncomfortable with headache, in no distress.
+Lungs: Clear. No crackles.
+Heart: Regular, no murmur.
+Abdomen: Gravid, nontender, including the right upper quadrant.
+Extremities: 1+ edema of the ankles. Reflexes 2+ and symmetric, no clonus.
+Cervix (19:50): 2 cm, 50%, -2 station, soft, mid-position. Bishop score 6.
+Fetal heart tracing: baseline 140, moderate variability, accelerations present, no decelerations. Category I.
+Tocometry: irregular, mild contractions every 8 to 12 minutes.
+Bedside ultrasound: single live intrauterine pregnancy, vertex.
+
+LABS (19:05)
+WBC 11.2, hemoglobin 11.2, hematocrit 33.6, platelets 148. Creatinine 0.78. AST 42, ALT 35, bilirubin 0.6. Uric acid
+6.8. Urine protein-creatinine ratio 0.82. Type and screen sent.
+
+ASSESSMENT
+27-year-old G1P0 at 37 weeks 2 days with preeclampsia with severe features: severe-range blood pressures confirmed
+within 15 minutes and treated with IV labetalol, proteinuria (protein-creatinine ratio 0.82) and a headache that did not
+respond to acetaminophen. Platelets 148 and AST 42 are mildly abnormal but short of severe features (platelets under
+100,000 or transaminases twice normal), and creatinine is normal, so no HELLP syndrome. No seizure activity.
+No signs of placental abruption. Fetal status reassuring.
+
+PLAN
+1. Admit to Labor and Delivery for delivery at 37 weeks per ACOG guidance for preeclampsia with severe features.
+2. Magnesium sulfate for seizure prophylaxis: 4 g IV over 20 minutes, then 2 g/hr, continued for 24 hours after
+delivery. Foley catheter for strict intake and output. Hourly reflexes, respirations and urine output.
+3. Blood pressure: labetalol IV per the severe hypertension protocol for BP of 160 systolic or 110 diastolic or higher
+confirmed within 15 minutes. Goal under 160/110.
+4. Induction of labor: transcervical balloon and oxytocin per protocol.
+5. Repeat CBC, CMP and LDH every 6 to 8 hours while on magnesium. Type and screen.
+6. Continuous fetal monitoring. Anesthesia aware; early epidural encouraged.
+7. Fluids limited to 80 mL/hr total.
+
+Discussed the diagnosis, the plan for induction and the possibility of cesarean delivery with the patient and her
+partner, who agree.
+
+Electronically signed by Lauren Castellano, MD on 12/08/2026 at 20:20

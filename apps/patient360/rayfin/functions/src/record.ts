@@ -162,9 +162,513 @@ export type PatientBundle = {
   /** Studies from the imaging demo attached to this demo patient (scripts/30_patient360_showcase.py); `meta_json` is
    * the study in the imaging demo's catalog shape, with paths relative to `folder`. */
   showcase: Row[];
+  /** The patient's coding episodes, codes and findings (Simulated; scripts/33_patient360_coding.py), or null. */
+  coding: CodingBundle | null;
   access: { slide: FileAccess; radiology: FileAccess; report: FileAccess; documents: FileAccess; archive: FileAccess };
   provenance: Provenance;
 };
+
+/* ================================================================== coding (Simulated) */
+
+/**
+ * The coding story of a patient: Epic's episodes, encounters, hospital accounts, codes and claims (Clarity), with the
+ * coding command center's findings and actions on them (Patient360's p360_coding_* tables, from apps/coding's export).
+ * Ids are strings and URL-safe: `/p/<PAT_ID>?tab=coding&e=<finding_id or episode_id>`.
+ */
+export type CodingBundle = {
+  simulated: true;
+  /** The engine's run time: the demo's "today". */
+  asOf: string | null;
+  /** The command center's worklist, `${worklistBase}?f=<finding_id>`. */
+  worklistBase: string;
+  /** The command center's rules and sources, `${libraryBase}?rule=<rule_id>`. */
+  libraryBase: string;
+  episodes: CodingEpisode[];
+  encounters: CodingEncounter[];
+  accounts: CodingAccount[];
+  codes: CodingCode[];
+  findings: CodingFinding[];
+  actions: CodingAction[];
+  /** The evidence: every note, transcript, result, administration and order of the episodes' encounters. */
+  notes: CodingNote[];
+  transcripts: CodingTranscript[];
+  labs: CodingResult[];
+  vitals: CodingResult[];
+  meds: CodingMed[];
+  orders: CodingOrder[];
+  /** Open findings (the patient list's Code mismatches) and open critical findings (Critical). */
+  counts: { open: number; critical: number };
+};
+
+export type CodingEpisode = {
+  episode_id: string;
+  /** Whose episode it is (the mother's, for the newborn's birth stay). */
+  pat_id: string;
+  title: string;
+  /** inpatient | ed_obs | surgery | pregnancy | newborn */
+  kind: string;
+  /** The coding review's state: Open while any finding is open, Reviewed when none is. */
+  status: string | null;
+  /** Epic's (EPISODE.STATUS_C): Active, or Resolved once the episode has ended. */
+  clinical_status?: string | null;
+  start: string | null;
+  /** Null while the episode is open (a pregnancy stays active through its postpartum care). */
+  end: string | null;
+  summary: string | null;
+  /** The episode's next planned visit, in plain words ("Postpartum visit planned 20 Jan 2027"), its date and CSN; only
+   * on the record of the patient whose episode it is. */
+  next_visit?: string | null;
+  next_visit_date?: string | null;
+  next_visit_csn?: string | null;
+  /** This patient's encounters in the episode, in date order. */
+  csns: string[];
+  hars: string[];
+  open_findings: number;
+  critical_findings: number;
+  payment_effect: number | null;
+  /** The other patient of a pregnancy episode: the newborn from the mother's record, the mother from the newborn's. */
+  linked: { pat_id: string; name: string | null; relation: 'mother' | 'newborn'; episode_id: string | null; csns: string[] } | null;
+  /** What is billed for the episode as a whole, apart from any one encounter: Alyssa's global maternity package (59510),
+   * billed once after the postpartum visit. note is sourced (source), or null. */
+  items?: CodingEpisodeItem[];
+};
+
+export type CodingEpisodeItem = {
+  code: string;
+  label: string;
+  claim_id: string | null;
+  status: string;
+  note: string | null;
+  source: { label: string; url: string | null } | null;
+};
+
+export type CodingEncounter = {
+  csn: string;
+  episode_id: string;
+  har: string | null;
+  /** inpatient | ed | observation | clinic | preop | surgery | prenatal | delivery | newborn | postpartum */
+  kind: string;
+  /** Plain words, e.g. "Inpatient stay". */
+  label: string;
+  start: string | null;
+  end: string | null;
+  department: string | null;
+  provider: string | null;
+  patient_class: string | null;
+  seq: number;
+  /** How it is billed, in plain words: "Hospital account 7300000005", or "Billed by the physician group on a
+   * professional claim; no hospital account". Added after the first version: optional. */
+  account_label?: string | null;
+  /** inpatient | outpatient */
+  setting?: string | null;
+  /** completed | planned (a scheduled visit, such as the postpartum follow-up) */
+  status?: string | null;
+};
+
+export type CodingDrg = { drg: string; title: string | null; weight: number | null; price: number | null; severity: string | null };
+
+/** A DRG the account would group to if the record said more, e.g. "If anemia is documented". */
+export type CodingWhatIf = { label: string; drg: string; title: string | null; weight: number | null; price: number | null };
+
+export type CodingClaim = {
+  claim_id: string;
+  /** 837I (institutional) or 837P (professional) */
+  form: string;
+  status: string;
+  billed_on: string | null;
+  total: number | null;
+  /** 1 original, 7 replacement, 8 void */
+  frequency: string | null;
+  original_claim_id: string | null;
+  payer: string | null;
+  csn: string | null;
+  har: string | null;
+  from: string | null;
+  to: string | null;
+  type_of_bill: string | null;
+  note: string | null;
+  /** What happened to it, from E1's claim and remittance tables; null until it happens (show "Not submitted yet",
+   * "Not accepted yet", "No remittance yet"). submitted is billed_on; payer_claim_id is the payer's claim control
+   * number (277CA or 835); rejection_reason is a 277CA rejection and denial_reason an 835 denial, in plain words. */
+  payer_claim_id?: string | null;
+  submitted?: string | null;
+  accepted?: string | null;
+  rejection_reason?: string | null;
+  paid_on?: string | null;
+  paid_amount?: number | null;
+  denial_reason?: string | null;
+  /** Expected payment for this claim as billed and as the record supports. */
+  expected_billed?: number | null;
+  expected_supported?: number | null;
+  /** Every encounter the claim covers (C5-837P-01: the first prenatal visit and the delivery). */
+  csns?: string[];
+  /** Its history: 837 submitted, 999 accepted, 277CA accepted or rejected, 835 paid or denied. */
+  history?: { ts: string | null; event: string; source: string | null; note: string | null }[];
+  /** The 835 remittances posted to it, with the allowed amount and adjustments. */
+  remittances?: CodingRemit[];
+  /** 'episode' for a claim that bills the episode as a whole (the global maternity package), with scope_note. */
+  scope?: string | null;
+  scope_note?: string | null;
+};
+
+export type CodingRemit = {
+  remit_id: string;
+  payer_claim_number: string | null;
+  paid_on: string | null;
+  charged: number | null;
+  allowed: number | null;
+  paid: number | null;
+  patient_responsibility: number | null;
+  /** The adjustments (CARC) and remarks (RARC), in plain words with their codes. */
+  adjustments: string | null;
+  remarks: string | null;
+  denial_category: string | null;
+  note: string | null;
+};
+
+export type CodingAccount = {
+  /** The HAR of a hospital account; the first claim's id of a professional claim; `PB-<CSN>` for an encounter's
+   * professional charges that are not on a claim yet (claims is empty). */
+  account_id: string;
+  har: string | null;
+  episode_id: string | null;
+  kind: 'hospital' | 'professional';
+  label: string;
+  payer: string | null;
+  payer_kind: string | null;
+  csns: string[];
+  claims: CodingClaim[];
+  /** provisional: the DRG can still move (an open query, unsigned documentation), said in plain words in note. */
+  drg: {
+    billed: CodingDrg | null;
+    supported: CodingDrg | null;
+    provisional?: boolean;
+    note?: string | null;
+    what_if?: CodingWhatIf[];
+  } | null;
+  /** recovery: what the payer takes back or adds, after its share (Bret's claim: -$140.09 of the -$175.11 allowed). */
+  payment: {
+    billed: number | null;
+    supported: number | null;
+    effect: number | null;
+    note: string | null;
+    recovery?: number | null;
+    recovery_note?: string | null;
+  } | null;
+  total_charges: number | null;
+  billing_status: string | null;
+  /** 'episode' for an account billed for the episode as a whole (the global maternity package), with scope_note. */
+  scope?: string | null;
+  scope_note?: string | null;
+};
+
+/** One code on one record. assigned && supported: they agree; assigned only: billed without support; supported only: missed. */
+export type CodingCode = {
+  csn: string | null;
+  har: string | null;
+  claim_id: string | null;
+  record: 'hospital' | 'professional';
+  /** icd10cm | icd10pcs | cpt | hcpcs */
+  family: string;
+  /** Display form: A41.9, 0VBN4ZZ, 99285. */
+  code: string;
+  /** Plain words (never the AMA's CPT descriptors). */
+  label: string;
+  /** principal | secondary | procedure | em */
+  role: string | null;
+  line: number | null;
+  poa: string | null;
+  poa_supported: string | null;
+  cc_mcc: string | null;
+  hcc: string | null;
+  assigned: boolean;
+  supported: boolean;
+  finding_id: string | null;
+  modifiers: string | null;
+  units: number | null;
+  date: string | null;
+  /** A professional line that isn't on a claim yet, in plain words: "Pending signature" (the visit's note isn't signed)
+   * or "Pended, not on a claim yet". Show it instead of Yes or No. Null when the line is simply on a claim or not. */
+  claim_state?: string | null;
+  /** The code's part in the DRG or the outpatient claim: principal | first_listed | secondary | cc | mcc | excluded */
+  drg_role?: string | null;
+  /** e.g. "Excluded as an MCC with principal A41.9" */
+  drg_role_note?: string | null;
+  /** A professional service line's diagnoses (its pointers), in display form. */
+  dx?: string[];
+  /** flagged | pending | review (a level the coder decides: show "Coder review", not "Not supported"), with line_note
+   * saying why ("Pending until the postpartum visit"). */
+  line_status?: string | null;
+  line_note?: string | null;
+  /** The Epic charge (ARPB_TRANSACTIONS or HSP_TRANSACTIONS TX_ID) the line is, when there is one. */
+  tx_id?: string | null;
+  /** The line's stable id (k-<csn>-<record>-<code>[-<tx_id>]): the claim builder's add list and a claim line's link back. */
+  code_row_id?: string | null;
+  /** On a claim now, whatever the claim's status, and its place there ("Diagnosis 1 (principal)", "Lines 2 and 3").
+   * A professional diagnosis is on the claims of the service lines that point to it: claim_id lists them comma-separated,
+   * and claim_ids is the same list split. */
+  on_claim?: boolean | null;
+  claim_ids?: string[];
+  claim_ref?: string | null;
+  /** Why the record supports the line, in one plain sentence, and how that was found; null when it doesn't. */
+  support_summary?: string | null;
+  support_found_by?: CodingFoundBy | null;
+  /** The evidence and rules the line rests on (p360_coding_code_citation), in the export's order. */
+  citations?: CodingCitation[];
+  /** For a line not on a claim: whether it can go on one now and, if not, why; blocked_by is the query (finding id)
+   * it waits for. A candidate line (what an open query's answer would add) is neither billed nor supported yet, with
+   * can_add false and blocked_by set. */
+  can_add?: boolean | null;
+  can_add_reason?: string | null;
+  blocked_by?: string | null;
+  /** The line's issues (finding_id is the first) and what accepting each does to the claim, in the same order;
+   * change_kind is the first that changes the claim, else 'none'. */
+  finding_ids?: string[];
+  change_kinds?: CodingChangeKind[];
+  change_kind?: CodingChangeKind | null;
+  /** dx | px | service | revenue, and where Epic holds the line: account_dx:<har>#<line>, account_px:…, account_lines:…,
+   * pro_charge:<charge>[#dx<n>], or finding:<finding_id> for a line only the finding names. A revenue line is an account
+   * charge with no CPT or HCPCS code (family 'revenue', code the revenue code): there is no code to check, so it has no
+   * support or citations, reads as supported, and line_note says what the charge rests on. */
+  kind?: string | null;
+  source_ref?: string | null;
+  /** Its place in the order the record supports (the claim's sequence after the line's changes); line is the billed one. */
+  seq_supported?: number | null;
+  /** An anesthesia service line's minutes (the charge's time, priced as base units plus minutes / 15). */
+  anesthesia_minutes?: number | null;
+  /** A professional service line's place of service (11 office, 21 inpatient, 22 outpatient hospital, 23 emergency). */
+  place_of_service?: string | null;
+  /** A hospital service or revenue line's revenue code. */
+  revenue_code?: string | null;
+  /** A professional service line's diagnoses (their code_row_ids, in pointer order), and a professional diagnosis's
+   * service lines. */
+  dx_row_ids?: string[];
+  service_row_ids?: string[];
+};
+
+export type CodingChangeKind = 'add' | 'remove' | 'replace' | 'poa' | 'resequence' | 'modifier' | 'none';
+
+export type CodingCodeRef = { code: string; label: string; poa?: string | null };
+
+/** What a finding or a code line rests on. Notes: a character span of the note's text; transcripts: a turn (on a code
+ * line a clinical indicator only, never the support); results: a row with its time. */
+export type CodingCitation = {
+  /** guideline | payer_policy | cms_rule | vital_records | quality_measure | note | transcript | lab | vital | med | order |
+   * claim | record | other */
+  kind: string;
+  label: string;
+  detail: string | null;
+  url: string | null;
+  /** A rule's page in the command center's rule library (url is its published source). */
+  library_url?: string | null;
+  rule_id: string | null;
+  rule_version: string | null;
+  note_id: string | null;
+  start: number | null;
+  end: number | null;
+  quote: string | null;
+  transcript_id: string | null;
+  turn: number | null;
+  /** labs `<ORDER_PROC_ID>-<LINE>`, vitals `<FSD_ID>-<LINE>`, meds `<ORDER_MED_ID>-<LINE>`, orders `<ORDER_PROC_ID>` */
+  result_id: string | null;
+  ts: string | null;
+  value: string | null;
+};
+
+export type CodingFinding = {
+  finding_id: string;
+  pat_id: string;
+  episode_id: string | null;
+  csn: string | null;
+  har: string | null;
+  claim_id: string | null;
+  record: string | null;
+  kind: string;
+  kind_label: string;
+  /** One plain line. */
+  summary: string;
+  /** Why the system thinks so, in plain words. */
+  why: string;
+  /** Why it is pressing, kept apart from critical_reasons, e.g. "The claim is set to go out tonight", and its short
+   * label ("Goes out tonight"). */
+  urgency?: string | null;
+  urgency_label?: string | null;
+  is_inpatient?: boolean | null;
+  /** What the payer takes back or adds after its share, with the plain reason. */
+  recovery?: number | null;
+  recovery_note?: string | null;
+  /** The short "what" of a finding not tied to a code line, e.g. "Query: kidney function". */
+  topic?: string | null;
+  /** For a finding about a value rather than a code (the OB history's parity): what the record says and what it should. */
+  value_coded?: string | null;
+  value_supported?: string | null;
+  /** A level the coder decides (kind 'level_review'): the code if the decision making is high, and if moderate. */
+  review?: { if_high: string | null; if_moderate: string | null } | null;
+  /** What accepting it does to the claim ('none' for a question or a record fix). */
+  change_kind?: CodingChangeKind | null;
+  /** For a question raised by the visit's recording: what the signed note says about it, in one plain line ("Former
+   * smoker"), and the signed notes that were read and say nothing about it (note_ids, named from coding.notes). */
+  note_says?: string | null;
+  notes_searched?: string[] | null;
+  coded: CodingCodeRef[];
+  supported: CodingCodeRef[];
+  critical: boolean;
+  /** Plain reasons, e.g. "Changes payment". */
+  critical_reasons: string[];
+  payment_delta: number | null;
+  at_risk: number | null;
+  payment_note: string | null;
+  from_drg: string | null;
+  to_drg: string | null;
+  quality: string | null;
+  deadline: string | null;
+  status: string;
+  status_label: string;
+  is_open: boolean;
+  confidence: string | null;
+  /** The Epic action that resolves it, in plain words. */
+  epic_action: string | null;
+  /** How it was found and what it rests on. */
+  found_by: CodingFoundBy | null;
+  /** The account or claim it is on, in plain words (as the encounter's account_label). */
+  account_label?: string | null;
+  citations: CodingCitation[];
+  action_ids: string[];
+  p360_url: string | null;
+  ccc_url: string | null;
+};
+
+export type CodingFoundBy = {
+  /** rules (structured data, edits, grouping or a payer policy) | ai_reader+rules (the AI reader quoted the provider's
+   * words and the rules engine coded them) | indicator (labs or vitals that only start a query) | curated (a hand-made
+   * link from the curated evidence table, where the linker couldn't find it) */
+  path: string;
+  /** The reader model, when the AI reader was involved. */
+  model: string | null;
+  prompt_version: string | null;
+  /** url is the rule's published source; library_url its page in the command center's rule library. */
+  rules: { rule_id: string; version: string | null; title: string | null; url: string | null; library_url?: string | null }[];
+  /** The checks it passed, e.g. "quote matches the signed note word for word". */
+  checks: string[];
+  /** What matched, e.g. the words the reader found. */
+  matched?: string[];
+  /** One plain line: "How this was found". */
+  text: string | null;
+};
+
+/** A simulated Epic action (work queue item, In Basket query, claim edit, quality or birth-certificate fix). The
+ * snapshot from the export; the command center's API (/ccc-api/actions) has the live state. */
+export type CodingAction = {
+  action_id: string;
+  finding_id: string | null;
+  finding_ids: string[];
+  pat_id: string;
+  episode_id: string | null;
+  csn: string | null;
+  har: string | null;
+  claim_id: string | null;
+  kind: string;
+  kind_label: string;
+  title: string;
+  summary: string | null;
+  target: string | null;
+  state: string;
+  state_label: string;
+  who: string | null;
+  approver_role: string | null;
+  tier: string | null;
+  dollars: number | null;
+  due: string | null;
+  drafted: string | null;
+  submitted: string | null;
+  updated: string | null;
+  ccc_url: string | null;
+  /** A query to a physician, as the command center drafted it; text is the whole query as the physician reads it in
+   * In Basket (To, Subject, the question, the indicators with their sources and times, the options). */
+  query?: {
+    title: string | null;
+    question: string | null;
+    options: string[];
+    indicators: { text: string; source: string | null }[];
+    to: string | null;
+    text: string | null;
+  } | null;
+  simulated?: boolean;
+  /** The due date in plain words and the days left until it, counted to today as the findings count them. */
+  due_label?: string | null;
+  due_days_left?: number | null;
+  /** What happens in Epic, in plain words ("Send an addendum request to the signed document's author through In
+   * Basket"), what comes next, and the actions this one waits for. */
+  epic_step?: string | null;
+  next_step?: string | null;
+  depends_on?: string[];
+  /** A correction that raises expected payment takes two approvals. label is the plain state, shown beside
+   * state_label: "Takes two approvals; a coding supervisor approves second", then "Needs second review" after the first
+   * approval, then "Second review done". Null on every other action. The snapshot's; the command center has it live. */
+  second_review?: CodingSecondReview | null;
+};
+
+export type CodingSecondReview = {
+  required: boolean;
+  reason: string | null;
+  role: string | null;
+  first_approval: { by: string | null; ts: string | null; via: string | null; claim_id: string | null } | null;
+  done: boolean;
+  label: string | null;
+};
+
+export type CodingNote = {
+  note_id: string;
+  /** The same note in the Documents tab (Bronze_ClinicalDocuments). */
+  document_id: string | null;
+  csn: string;
+  title: string;
+  kind: string;
+  author: string | null;
+  author_role: string | null;
+  service_from: string | null;
+  signed: string | null;
+  status: string | null;
+  text: string;
+};
+
+export type CodingTranscript = {
+  transcript_id: string;
+  document_id: string | null;
+  csn: string;
+  title: string;
+  start: string | null;
+  end: string | null;
+  speakers: { id: string; name: string; role: string }[];
+  turns: { turn: number; ts: string | null; speaker: string; role: string; text: string }[];
+};
+
+export type CodingResult = {
+  result_id: string;
+  /** Whose record it is from: the patient's, or the mother's when her newborn's finding cites it. */
+  pat_id?: string | null;
+  csn: string;
+  name: string;
+  ts: string | null;
+  value: number | string | null;
+  unit: string | null;
+  flag: string | null;
+  ref_range: string | null;
+};
+
+export type CodingMed = {
+  result_id: string;
+  pat_id?: string | null;
+  csn: string;
+  ts: string | null;
+  name: string;
+  dose: string | null;
+  route: string | null;
+  action: string | null;
+  reason: string | null;
+};
+
+export type CodingOrder = { result_id: string; pat_id?: string | null; csn: string; ts: string | null; kind: string; name: string; code: string | null };
 
 export type DocumentText = { document: Row; text: string; facts: Row[]; access: FileAccess; provenance: Provenance };
 
@@ -255,6 +759,10 @@ export const HIDDEN_TIMES = {
   ORDER_RESULTS: { silo: 'clarity', key: ['ORDER_PROC_ID', 'LINE'], times: ['RESULT_TIME'] },
   IP_FLWSHT_MEAS: { silo: 'clarity', key: ['FSD_ID', 'LINE', 'FLO_MEAS_ID'], times: ['RECORDED_TIME'] },
   ORDER_PROC: { silo: 'clarity', key: ['ORDER_PROC_ID'], times: ['ORDER_INST', 'PROC_START_TIME'] },
+  // The coding demo's tables (scripts/33_patient360_coding.py)
+  HSP_ACCOUNT: { silo: 'clarity', key: ['HSP_ACCOUNT_ID'], times: ['ADM_DATE_TIME', 'DISCH_DATE_TIME'] },
+  MAR_ADMIN_INFO: { silo: 'clarity', key: ['ORDER_MED_ID', 'LINE'], times: ['TAKEN_TIME'] },
+  HNO_INFO: { silo: 'clarity', key: ['NOTE_ID'], times: ['DATE_OF_SERVIC_DTTM', 'SIGNED_DTTM'] },
   document_index: { silo: 'docs', key: ['DocumentId'], times: ['ServiceDateTime', 'DocumentDateTime'] },
 } as const satisfies Record<string, { silo: 'clarity' | 'docs'; key: readonly string[]; times: readonly string[] }>;
 
@@ -323,7 +831,7 @@ WHERE r.STATUS IN ('APPROVED', 'DELIVERED')
 ORDER BY r.QUERY_MASTER_ID DESC`;
 }
 
-export function searchSql(d: Dialect, n: Names, r: SearchRequest): { where: string; count: string; list: string; params: Record<string, string> } {
+export function searchSql(d: Dialect, n: Names, r: SearchRequest, coding = true): { where: string; count: string; list: string; params: Record<string, string> } {
   const s = sqlNames(n);
   const params: Record<string, string> = {};
   const where: string[] = [];
@@ -383,7 +891,11 @@ SELECT x.patient_id, x.source, COALESCE(p.PAT_MRN_ID, x.mrn) AS mrn,
        x.ct_online, x.nodules, x.largest_nodule_mm, x.mr_online, x.xray_online, x.slides_online, x.online_kinds,
        x.has_genome, x.scanned_documents, x.demo_order, x.demo_title, x.demo_why,
        x.race, x.cancer_type, x.stage, x.vital_status, x.days_from_diagnosis, x.key_alterations, x.tmb, x.msi_status,
-       x.slide_gigapixels, x.scan_series, x.showcase,
+       x.slide_gigapixels, x.scan_series, x.showcase,${coding ? `
+       (SELECT COUNT(*) FROM ${s.p360}.p360_coding_finding f                                              -- coding (Simulated)
+         WHERE f.pat_id = x.patient_id AND CAST(f.is_open AS INT) = 1) AS code_mismatches,
+       (SELECT COUNT(*) FROM ${s.p360}.p360_coding_finding f
+         WHERE f.pat_id = x.patient_id AND CAST(f.is_open AS INT) = 1 AND CAST(f.critical AS INT) = 1) AS critical_mismatches,` : ''}
        CASE WHEN x.source = 'research' THEN x.visits ELSE
          (SELECT COUNT(*) FROM ${s.clarity}.PAT_ENC e WHERE e.PAT_ID = x.patient_id) END AS visits,          -- Epic
        (SELECT COUNT(*) FROM ${s.pacs}.Study st JOIN ${s.pacs}.Patient pp ON pp.PatientKey = st.PatientKey
@@ -404,7 +916,7 @@ ${order}`;
 
 export type QueryDef = { id: string; sources: SourceId[]; tables: string[]; sql: string };
 
-export function epicQueries(d: Dialect, n: Names): QueryDef[] {
+export function epicQueries(d: Dialect, n: Names, coding = true): QueryDef[] {
   const s = sqlNames(n);
   const id = param(d, 'id');
   const mrn = param(d, 'mrn');
@@ -656,6 +1168,408 @@ FROM ${timed(d, n, 'document_index')} di
 WHERE di.PAT_ID = ${id}
 ORDER BY date`,
     },
+    ...(coding ? codingQueries(d, n) : []),
+  ];
+}
+
+/**
+ * The coding story (Simulated): Epic's episodes, hospital accounts, codes, charges and claims (Clarity), the evidence
+ * of the episodes' encounters (notes, ambient transcripts, results, flowsheets, administrations, orders), and the
+ * coding command center's findings and actions on them (Patient360's p360_coding_* tables).
+ * Run these queries only when the coding module is installed.
+ */
+export function codingQueries(d: Dialect, n: Names): QueryDef[] {
+  const s = sqlNames(n);
+  const id = param(d, 'id');
+  // The patient's episodes: their own (the mother's pregnancy) and those their encounters are linked to (the newborn's
+  // birth stay is linked to the mother's pregnancy episode).
+  const episodes = `SELECT e0.EPISODE_ID FROM ${s.clarity}.EPISODE e0 WHERE e0.PAT_LINK_ID = ${id}
+    UNION SELECT l0.EPISODE_ID FROM ${s.clarity}.EPISODE_LINK l0 JOIN ${s.clarity}.PAT_ENC c0 ON c0.PAT_ENC_CSN_ID = l0.PAT_ENC_CSN_ID
+    WHERE c0.PAT_ID = ${id}`;
+  // The encounters the evidence comes from: the episodes' and those of the notes the findings quote.
+  const csns = `SELECT ce.pat_enc_csn_id FROM ${s.p360}.p360_coding_encounter ce WHERE ce.pat_id = ${id}
+    UNION SELECT l.PAT_ENC_CSN_ID FROM ${s.clarity}.EPISODE_LINK l JOIN ${s.clarity}.PAT_ENC e ON e.PAT_ENC_CSN_ID = l.PAT_ENC_CSN_ID
+    WHERE e.PAT_ID = ${id}
+    UNION SELECT h.PAT_ENC_CSN_ID FROM ${s.clarity}.HNO_INFO h WHERE h.PAT_ID = ${id}`;
+  const dx = (alias: string, column: string) =>
+    `LEFT JOIN ${s.clarity}.CLARITY_EDG ${alias} ON ${alias}.DX_ID = t.${column}`;
+  // Evidence a finding cites from elsewhere: an earlier result of the patient's, or the mother's for her newborn.
+  const cited = (kind: string) => `SELECT c.result_id FROM ${s.p360}.p360_coding_citation c
+    JOIN ${s.p360}.p360_coding_finding f ON f.finding_id = c.finding_id WHERE f.pat_id = ${id} AND c.kind = '${kind}'
+    UNION SELECT cc.result_id FROM ${s.p360}.p360_coding_code_citation cc
+    JOIN ${s.p360}.p360_coding_code k ON k.code_row_id = cc.code_row_id WHERE k.pat_id = ${id} AND cc.kind = '${kind}'`;
+  const labId = `CONCAT(CAST(r.ORDER_PROC_ID AS VARCHAR(20)), '-', CAST(r.LINE AS VARCHAR(10)))`;
+  const vitalId = `CONCAT(CAST(m.FSD_ID AS VARCHAR(20)), '-', CAST(m.LINE AS VARCHAR(10)))`;
+  const medId = `CONCAT(CAST(a.ORDER_MED_ID AS VARCHAR(20)), '-', CAST(a.LINE AS VARCHAR(10)))`;
+  return [
+    {
+      id: 'codingEpisodes',
+      sources: ['clarity', 'p360'],
+      tables: ['EPISODE', 'EPISODE_LINK', 'PAT_ENC', 'p360_coding_episode'],
+      sql: `
+SELECT CAST(ep.EPISODE_ID AS VARCHAR(20)) AS episode_id, ep.PAT_LINK_ID AS owner_id, ep.NAME AS epic_name,
+       ep.STATUS_C AS status_c, ep.START_DATE AS start_date, ep.END_DATE AS end_date,
+       ce.name AS title, ce.kind, ce.status, ce.summary, ce.as_of, CAST(ce.parent_episode_id AS VARCHAR(20)) AS parent_episode_id,
+       ce.next_visit, ce.next_visit_date, CAST(ce.next_visit_csn AS VARCHAR(20)) AS next_visit_csn
+FROM ${s.clarity}.EPISODE ep                                           -- Epic episodes
+LEFT JOIN ${s.p360}.p360_coding_episode ce                          -- the coding command center's view
+  ON ce.episode_id = ep.EPISODE_ID AND ce.pat_id = ep.PAT_LINK_ID
+WHERE ep.EPISODE_ID IN (${episodes})
+ORDER BY ep.START_DATE`,
+    },
+    {
+      id: 'codingLinks',
+      sources: ['clarity'],
+      tables: ['EPISODE_LINK', 'PAT_ENC', 'PATIENT'],
+      sql: `
+SELECT CAST(l.EPISODE_ID AS VARCHAR(20)) AS episode_id, l.LINE AS line, CAST(l.PAT_ENC_CSN_ID AS VARCHAR(20)) AS csn,
+       e.PAT_ID AS pat_id, CONCAT(p.PAT_FIRST_NAME, ' ', p.PAT_LAST_NAME) AS name, e.CONTACT_DATE AS date
+FROM ${s.clarity}.EPISODE_LINK l
+JOIN ${s.clarity}.PAT_ENC e ON e.PAT_ENC_CSN_ID = l.PAT_ENC_CSN_ID
+JOIN ${s.clarity}.PATIENT p ON p.PAT_ID = e.PAT_ID
+WHERE l.EPISODE_ID IN (${episodes})
+ORDER BY l.EPISODE_ID, e.CONTACT_DATE, l.LINE`,
+    },
+    {
+      // The other patient's episode of a pair (a newborn's stay under the mother's pregnancy): the parent of one of the
+      // patient's episodes, or a child of one.
+      id: 'codingRelated',
+      sources: ['p360', 'clarity'],
+      tables: ['p360_coding_episode', 'PATIENT'],
+      sql: `
+SELECT CAST(r.episode_id AS VARCHAR(20)) AS episode_id, CAST(r.parent_episode_id AS VARCHAR(20)) AS parent_episode_id,
+       r.pat_id, CONCAT(p.PAT_FIRST_NAME, ' ', p.PAT_LAST_NAME) AS name, r.name AS title, r.kind, r.csns
+FROM ${s.p360}.p360_coding_episode r
+JOIN ${s.clarity}.PATIENT p ON p.PAT_ID = r.pat_id
+WHERE r.pat_id <> ${id}
+  AND (r.parent_episode_id IN (${episodes})
+       OR r.episode_id IN (SELECT m.parent_episode_id FROM ${s.p360}.p360_coding_episode m WHERE m.episode_id IN (${episodes})))`,
+    },
+    {
+      id: 'codingEncounters',
+      sources: ['p360'],
+      tables: ['p360_coding_encounter'],
+      sql: `
+SELECT CAST(ce.pat_enc_csn_id AS VARCHAR(20)) AS csn, CAST(ce.episode_id AS VARCHAR(20)) AS episode_id,
+       CAST(ce.hsp_account_id AS VARCHAR(20)) AS har, ce.kind, ce.label, ce.seq, ce.account_label, ce.setting, ce.status
+FROM ${s.p360}.p360_coding_encounter ce
+WHERE ce.pat_id = ${id}
+ORDER BY ce.seq`,
+    },
+    {
+      id: 'codingHars',
+      sources: ['clarity'],
+      tables: ['HSP_ACCOUNT', 'ZC_ACCT_BASECLS_HA', 'ZC_ACCT_BILLSTS_HA', 'CLARITY_EPM', 'CLARITY_DRG'],
+      sql: `
+SELECT CAST(a.HSP_ACCOUNT_ID AS VARCHAR(20)) AS har, CAST(a.PRIM_ENC_CSN_ID AS VARCHAR(20)) AS csn,
+       bc.NAME AS account_class, a.ADM_DATE_TIME AS admitted, a.DISCH_DATE_TIME AS discharged, a.TOT_CHGS AS total_charges,
+       py.PAYOR_NAME AS payer, py.FINANCIAL_CLASS_NAME AS payer_kind, dg.DRG_NUMBER AS drg, dg.DRG_NAME AS drg_name,
+       a.BILL_DRG_WEIGHT AS drg_weight, a.BILL_DRG_MDC_VAL AS drg_mdc, bs.NAME AS billing_status
+FROM ${timed(d, n, 'HSP_ACCOUNT')} a                                   -- hospital accounts (HARs)
+LEFT JOIN ${s.clarity}.ZC_ACCT_BASECLS_HA bc ON bc.ACCT_BASECLS_HA_C = a.ACCT_BASECLS_HA_C
+LEFT JOIN ${s.clarity}.ZC_ACCT_BILLSTS_HA bs ON bs.ACCT_BILLSTS_HA_C = a.ACCT_BILLSTS_HA_C
+LEFT JOIN ${s.clarity}.CLARITY_EPM py ON py.PAYOR_ID = a.PRIMARY_PAYOR_ID
+LEFT JOIN ${s.clarity}.CLARITY_DRG dg ON dg.DRG_ID = a.FINAL_DRG_ID
+WHERE a.PAT_ID = ${id}
+ORDER BY a.ADM_DATE_TIME`,
+    },
+    {
+      id: 'codingAccounts',
+      sources: ['p360'],
+      tables: ['p360_coding_account'],
+      sql: `
+SELECT CAST(a.hsp_account_id AS VARCHAR(20)) AS har, a.claim_id, CAST(a.episode_id AS VARCHAR(20)) AS episode_id,
+       a.account_kind, a.label, a.payer_name, a.payer_kind, a.drg_billed, a.drg_billed_title, a.drg_billed_weight,
+       a.drg_billed_severity, a.drg_supported, a.drg_supported_title, a.drg_supported_weight, a.drg_supported_severity,
+       a.price_billed, a.price_supported, a.payment_effect, a.payment_note, a.drg_provisional, a.drg_note, a.what_if,
+       a.recovery, a.recovery_note, a.scope, a.scope_note, a.scope_rule_id, a.scope_rule_title
+FROM ${s.p360}.p360_coding_account a
+WHERE a.pat_id = ${id}`,
+    },
+    {
+      id: 'codingClaims',
+      sources: ['clarity'],
+      tables: ['HSP_CLAIM_PRINT', 'CLARITY_EPM', 'CLARITY_SER'],
+      sql: `
+SELECT c.CLAIM_PRINT_ID AS claim_id, c.CLAIM_FORM AS form, c.CLAIM_STATUS AS status, c.SUBMIT_DATE AS billed_on,
+       c.TOT_CHGS AS total, c.CLM_FREQ_CODE AS frequency, c.ORIGINAL_CLAIM_PRINT_ID AS original_claim_id,
+       py.PAYOR_NAME AS payer, CAST(c.PAT_ENC_CSN_ID AS VARCHAR(20)) AS csn, CAST(c.HSP_ACCOUNT_ID AS VARCHAR(20)) AS har,
+       c.FROM_DATE AS from_date, c.TO_DATE AS to_date, c.TYPE_OF_BILL AS type_of_bill, c.NOTE AS note,
+       sv.PROV_NAME AS billing_provider, c.PAYER_CLAIM_NUMBER AS payer_claim_number, c.ACCEPTED_DATE AS accepted_on,
+       c.PAID_DATE AS paid_on, c.PAID_AMT AS paid_amount, c.EXPECTED_PAYMENT AS expected_payment,
+       c.DENIAL_REASON AS denial_reason, c.SCOPE AS scope, c.SCOPE_NOTE AS scope_note, c.SCOPE_RULE_ID AS scope_rule_id,
+       c.SCOPE_RULE_TITLE AS scope_rule_title
+FROM ${s.clarity}.HSP_CLAIM_PRINT c                                     -- claims, institutional and professional
+LEFT JOIN ${s.clarity}.CLARITY_EPM py ON py.PAYOR_ID = c.PAYOR_ID
+LEFT JOIN ${s.clarity}.CLARITY_SER sv ON sv.PROV_ID = c.BILLING_PROV_ID
+WHERE c.PAT_ID = ${id}
+ORDER BY c.FROM_DATE, c.CLAIM_PRINT_ID`,
+    },
+    {
+      id: 'codingRemits',
+      sources: ['clarity'],
+      tables: ['CL_RMT_CLM_INFO', 'HSP_CLAIM_PRINT'],
+      sql: `
+SELECT r.IMAGE_ID AS remit_id, r.CLAIM_PRINT_ID AS claim_id, r.ICN AS payer_claim_number, r.PAYMENT_DATE AS paid_on,
+       r.CLAIM_CHRG_AMT AS charged, r.ALLOWED_AMT AS allowed, r.CLAIM_PAID_AMT AS paid, r.PAT_RESP_AMT AS patient_responsibility,
+       r.CARC_TEXT AS adjustments, r.RARC_TEXT AS remarks, r.DENIAL_CATEGORY AS denial_category, r.NOTE AS note
+FROM ${s.clarity}.CL_RMT_CLM_INFO r                                     -- 835 remittances
+WHERE r.CLAIM_PRINT_ID IN (SELECT c.CLAIM_PRINT_ID FROM ${s.clarity}.HSP_CLAIM_PRINT c WHERE c.PAT_ID = ${id})
+ORDER BY r.PAYMENT_DATE, r.IMAGE_ID`,
+    },
+    {
+      id: 'codingClaimEvents',
+      sources: ['p360', 'clarity'],
+      tables: ['p360_coding_claim_event', 'HSP_CLAIM_PRINT'],
+      sql: `
+SELECT e.claim_id, e.seq, e.ts, e.source, e.status, e.code, e.message
+FROM ${s.p360}.p360_coding_claim_event e                                -- submission, 999, 277CA and 835 history
+WHERE e.claim_id IN (SELECT c.CLAIM_PRINT_ID FROM ${s.clarity}.HSP_CLAIM_PRINT c WHERE c.PAT_ID = ${id})
+ORDER BY e.claim_id, e.seq`,
+    },
+    {
+      id: 'codingAccountDx',
+      sources: ['clarity'],
+      tables: ['HSP_ACCT_DX_LIST', 'HSP_ACCOUNT', 'CLARITY_EDG', 'ZC_DX_POA'],
+      sql: `
+SELECT CAST(x.HSP_ACCOUNT_ID AS VARCHAR(20)) AS har, CAST(a.PRIM_ENC_CSN_ID AS VARCHAR(20)) AS csn, x.LINE AS line,
+       e.CURRENT_ICD10_LIST AS code, e.DX_NAME AS label, COALESCE(z.ABBR, CAST(x.FINAL_DX_POA_C AS VARCHAR(10))) AS poa,
+       z.NAME AS poa_name
+FROM ${s.clarity}.HSP_ACCT_DX_LIST x                                    -- the account's final diagnoses, with POA
+JOIN ${s.clarity}.HSP_ACCOUNT a ON a.HSP_ACCOUNT_ID = x.HSP_ACCOUNT_ID
+JOIN ${s.clarity}.CLARITY_EDG e ON e.DX_ID = x.DX_ID
+LEFT JOIN ${s.clarity}.ZC_DX_POA z ON z.DX_POA_C = x.FINAL_DX_POA_C
+WHERE a.PAT_ID = ${id}
+ORDER BY x.HSP_ACCOUNT_ID, x.LINE`,
+    },
+    {
+      id: 'codingAccountPx',
+      sources: ['clarity'],
+      tables: ['HSP_ACCT_PX_LIST', 'HSP_ACCOUNT', 'CL_ICD_PX'],
+      sql: `
+SELECT CAST(x.HSP_ACCOUNT_ID AS VARCHAR(20)) AS har, CAST(a.PRIM_ENC_CSN_ID AS VARCHAR(20)) AS csn, x.LINE AS line,
+       p.REF_BILL_CODE AS code, p.ICD_PX_NAME AS label, x.PROC_DATE AS date
+FROM ${s.clarity}.HSP_ACCT_PX_LIST x                                    -- ICD-10-PCS procedures
+JOIN ${s.clarity}.HSP_ACCOUNT a ON a.HSP_ACCOUNT_ID = x.HSP_ACCOUNT_ID
+JOIN ${s.clarity}.CL_ICD_PX p ON p.ICD_PX_ID = x.FINAL_ICD_PX_ID
+WHERE a.PAT_ID = ${id}
+ORDER BY x.HSP_ACCOUNT_ID, x.LINE`,
+    },
+    {
+      id: 'codingAccountCpt',
+      sources: ['clarity'],
+      tables: ['HSP_ACCT_CPT_CODES', 'HSP_ACCOUNT'],
+      sql: `
+SELECT CAST(x.HSP_ACCOUNT_ID AS VARCHAR(20)) AS har, CAST(a.PRIM_ENC_CSN_ID AS VARCHAR(20)) AS csn, x.LINE AS line,
+       x.CPT_CODE AS code, x.CPT_CODE_DATE AS date, x.CPT_MODIFIERS AS modifiers, x.CPT_QUANTITY AS units
+FROM ${s.clarity}.HSP_ACCT_CPT_CODES x                                  -- the account's CPT and HCPCS codes
+JOIN ${s.clarity}.HSP_ACCOUNT a ON a.HSP_ACCOUNT_ID = x.HSP_ACCOUNT_ID
+WHERE a.PAT_ID = ${id}
+ORDER BY x.HSP_ACCOUNT_ID, x.LINE`,
+    },
+    {
+      id: 'codingProCharges',
+      sources: ['clarity'],
+      tables: ['ARPB_TRANSACTIONS', 'CLARITY_EDG', 'CLARITY_SER'],
+      sql: `
+SELECT CAST(t.TX_ID AS VARCHAR(30)) AS tx_id, CAST(t.PAT_ENC_CSN_ID AS VARCHAR(20)) AS csn, t.CLAIM_PRINT_ID AS claim_id,
+       t.CHARGE_STATUS AS charge_status, t.SERVICE_DATE AS date, t.CPT_CODE AS code,
+       CONCAT_WS(',', t.MODIFIER_ONE, t.MODIFIER_TWO, t.MODIFIER_THREE, t.MODIFIER_FOUR) AS modifiers,
+       t.PROCEDURE_QUANTITY AS units, t.AMOUNT AS amount, sv.PROV_NAME AS provider,
+       d1.CURRENT_ICD10_LIST AS dx1, d1.DX_NAME AS dx1_name, d2.CURRENT_ICD10_LIST AS dx2, d2.DX_NAME AS dx2_name,
+       d3.CURRENT_ICD10_LIST AS dx3, d3.DX_NAME AS dx3_name, d4.CURRENT_ICD10_LIST AS dx4, d4.DX_NAME AS dx4_name,
+       d5.CURRENT_ICD10_LIST AS dx5, d5.DX_NAME AS dx5_name, d6.CURRENT_ICD10_LIST AS dx6, d6.DX_NAME AS dx6_name
+FROM ${s.clarity}.ARPB_TRANSACTIONS t                                   -- professional charges
+${dx('d1', 'PRIMARY_DX_ID')}
+${dx('d2', 'DX_TWO_ID')}
+${dx('d3', 'DX_THREE_ID')}
+${dx('d4', 'DX_FOUR_ID')}
+${dx('d5', 'DX_FIVE_ID')}
+${dx('d6', 'DX_SIX_ID')}
+LEFT JOIN ${s.clarity}.CLARITY_SER sv ON sv.PROV_ID = t.SERV_PROVIDER_ID
+WHERE t.PATIENT_ID = ${id} AND t.TX_TYPE_C = 1
+ORDER BY t.SERVICE_DATE, t.TX_ID`,
+    },
+    {
+      id: 'codingCodes',
+      sources: ['p360'],
+      tables: ['p360_coding_code'],
+      sql: `
+SELECT CAST(c.pat_enc_csn_id AS VARCHAR(20)) AS csn, CAST(c.hsp_account_id AS VARCHAR(20)) AS har, c.claim_id, c.record,
+       c.family, c.code, c.label, c.role, c.line, c.poa, c.poa_supported, c.cc_mcc, c.hcc, c.assigned, c.supported,
+       c.finding_id, c.drg_role, c.drg_role_note, c.service_date, c.modifiers, c.units, c.tx_id, c.dx_pointers,
+       c.line_status, c.line_note, c.code_row_id, c.on_claim, c.claim_ref, c.support_summary, c.support_found_by,
+       c.can_add, c.can_add_reason, c.change_kind, c.kind, c.source_ref, c.finding_ids, c.blocked_by, c.claim_ids,
+       c.seq_supported, c.anesthesia_minutes, c.place_of_service, c.revenue_code, c.dx_row_ids, c.service_row_ids
+FROM ${s.p360}.p360_coding_code c                                       -- as billed against what the record supports
+WHERE c.pat_id = ${id}
+ORDER BY c.record, CASE WHEN c.hsp_account_id IS NULL THEN 1 ELSE 0 END, c.hsp_account_id,
+         CASE WHEN c.claim_id IS NULL THEN 1 ELSE 0 END, c.claim_id, CASE WHEN c.line IS NULL THEN 1 ELSE 0 END, c.line,
+         c.family, c.code_row_id                                        -- one order in DuckDB and T-SQL (nulls last)`,
+    },
+    {
+      id: 'codingFindings',
+      sources: ['p360'],
+      tables: ['p360_coding_finding'],
+      sql: `
+SELECT f.finding_id, f.pat_id, CAST(f.episode_id AS VARCHAR(20)) AS episode_id, CAST(f.pat_enc_csn_id AS VARCHAR(20)) AS csn,
+       CAST(f.hsp_account_id AS VARCHAR(20)) AS har, f.claim_id, f.record, f.kind, f.kind_label, f.code_coded,
+       f.code_coded_name, f.code_supported, f.code_supported_name, f.poa_coded, f.poa_supported, f.critical,
+       f.critical_reasons, f.critical_reasons_text, f.payment_effect, f.at_risk, f.payment_note, f.from_drg, f.to_drg,
+       f.quality_effect, f.deadline, f.summary, f.why, f.status, f.status_label, f.is_open, f.confidence, f.epic_action,
+       f.action_ids, f.found_by, f.account_label, f.p360_url, f.ccc_url, f.urgency, f.value_coded, f.value_supported,
+       f.review_json, f.urgency_label, f.is_inpatient, f.recovery, f.recovery_note, f.topic, f.change_kind
+FROM ${s.p360}.p360_coding_finding f                                    -- the coding command center's findings
+WHERE f.pat_id = ${id}
+ORDER BY f.finding_id`,
+    },
+    {
+      // Its own query, so a copy of the table without these columns (Fabric before 33 --fabric) still shows the rest.
+      id: 'codingFindingNotes',
+      sources: ['p360'],
+      tables: ['p360_coding_finding'],
+      sql: `
+SELECT f.finding_id, f.note_says, f.notes_searched
+FROM ${s.p360}.p360_coding_finding f                                    -- what the signed notes say about a question
+WHERE f.pat_id = ${id}
+ORDER BY f.finding_id`,
+    },
+    {
+      id: 'codingCitations',
+      sources: ['p360'],
+      tables: ['p360_coding_citation', 'p360_coding_finding'],
+      sql: `
+SELECT c.finding_id, c.seq, c.kind, c.label, c.quote, c.value, c.detail, c.note_id, c.span_start, c.span_end,
+       c.transcript_id, c.turn, c.result_id, c.result_time, c.rule_id, c.rule_version, c.rule_title, c.url, c.library_url
+FROM ${s.p360}.p360_coding_citation c
+JOIN ${s.p360}.p360_coding_finding f ON f.finding_id = c.finding_id
+WHERE f.pat_id = ${id}
+ORDER BY c.finding_id, c.seq`,
+    },
+    {
+      id: 'codingCodeCitations',
+      sources: ['p360'],
+      tables: ['p360_coding_code_citation', 'p360_coding_code'],
+      sql: `
+SELECT c.code_row_id, c.seq, c.kind, c.label, c.quote, c.value, c.detail, c.note_id, c.span_start, c.span_end,
+       c.transcript_id, c.turn, c.result_id, c.result_time, c.rule_id, c.rule_version, c.rule_title, c.url, c.library_url
+FROM ${s.p360}.p360_coding_code_citation c                              -- what each code line rests on
+WHERE c.code_row_id IN (SELECT k.code_row_id FROM ${s.p360}.p360_coding_code k WHERE k.pat_id = ${id})
+ORDER BY c.code_row_id, c.seq`,
+    },
+    {
+      id: 'codingActions',
+      sources: ['p360'],
+      tables: ['p360_coding_action'],
+      sql: `
+SELECT a.action_id, a.finding_id, a.finding_ids, a.pat_id, CAST(a.episode_id AS VARCHAR(20)) AS episode_id,
+       CAST(a.pat_enc_csn_id AS VARCHAR(20)) AS csn, CAST(a.hsp_account_id AS VARCHAR(20)) AS har, a.claim_id, a.kind,
+       a.epic_action, a.epic_target, a.title, a.summary, a.status, a.status_label, a.who_acts, a.approver_role, a.tier,
+       a.dollars, a.due_date, a.drafted_ts, a.submitted_ts, a.updated_ts, a.ccc_url, a.query_json, a.simulated,
+       a.due_label, a.due_days_left, a.epic_step, a.next_step, a.depends_on, a.second_review
+FROM ${s.p360}.p360_coding_action a                                     -- simulated Epic actions
+WHERE a.pat_id = ${id}
+ORDER BY a.action_id`,
+    },
+    {
+      id: 'codingNotes',
+      sources: ['clarity'],
+      tables: ['HNO_INFO', 'HNO_NOTE_TEXT', 'CLARITY_SER'],
+      sql: `
+SELECT CAST(h.NOTE_ID AS VARCHAR(30)) AS note_id, CAST(h.PAT_ENC_CSN_ID AS VARCHAR(20)) AS csn, h.NOTE_TYPE AS kind,
+       h.NOTE_TITLE AS title, h.DATE_OF_SERVIC_DTTM AS service_from, h.SIGNED_DTTM AS signed, h.NOTE_STATUS AS status,
+       sv.PROV_NAME AS author,
+       sv.CLINICIAN_TITLE AS author_title, sv.SPECIALTY AS author_specialty, t.LINE AS line, t.NOTE_TEXT AS text
+FROM ${timed(d, n, 'HNO_INFO')} h                                      -- notes, their text in lines
+JOIN ${s.clarity}.HNO_NOTE_TEXT t ON t.NOTE_ID = h.NOTE_ID
+LEFT JOIN ${s.clarity}.CLARITY_SER sv ON sv.PROV_ID = h.CURRENT_AUTHOR_ID
+WHERE h.PAT_ID = ${id}
+ORDER BY h.DATE_OF_SERVIC_DTTM, h.NOTE_ID, t.LINE`,
+    },
+    {
+      id: 'codingTranscripts',
+      sources: ['documents'],
+      tables: ['ambient_transcript', 'document_index'],
+      sql: `
+SELECT a.TranscriptId AS transcript_id, a.DocumentId AS document_id, CAST(a.PAT_ENC_CSN_ID AS VARCHAR(20)) AS csn,
+       di.Title AS title, a.Turn AS turn, a.TurnTime AS ts, a.Speaker AS speaker, a.Role AS role, a.Text AS text
+FROM ${s.docs}.ambient_transcript a                                     -- ambient recordings, one row per turn
+LEFT JOIN ${s.docs}.document_index di ON di.DocumentId = a.DocumentId
+WHERE a.PAT_ID = ${id}
+ORDER BY a.DocumentId, a.Turn`,
+    },
+    {
+      id: 'codingLabs',
+      sources: ['clarity'],
+      tables: ['ORDER_RESULTS', 'CLARITY_COMPONENT', 'ZC_RESULT_FLAG'],
+      sql: `
+SELECT ${labId} AS result_id, r.PAT_ID AS pat_id,
+       CAST(r.PAT_ENC_CSN_ID AS VARCHAR(20)) AS csn, COALESCE(c.NAME, op.DESCRIPTION) AS epic_name, c.LOINC_CODE AS code,
+       r.RESULT_TIME AS ts, r.ORD_NUM_VALUE AS value, r.ORD_VALUE AS value_text,
+       COALESCE(r.REFERENCE_UNIT, c.DEFAULT_UNIT) AS unit, r.REFERENCE_LOW AS ref_low, r.REFERENCE_HIGH AS ref_high, f.NAME AS flag
+FROM ${timed(d, n, 'ORDER_RESULTS')} r
+LEFT JOIN ${s.clarity}.CLARITY_COMPONENT c ON c.COMPONENT_ID = r.COMPONENT_ID
+LEFT JOIN ${s.clarity}.ORDER_PROC op ON op.ORDER_PROC_ID = r.ORDER_PROC_ID
+LEFT JOIN ${s.clarity}.ZC_RESULT_FLAG f ON f.RESULT_FLAG_C = r.RESULT_FLAG_C
+WHERE (r.PAT_ID = ${id} AND r.PAT_ENC_CSN_ID IN (${csns})) OR ${labId} IN (${cited('lab')})
+ORDER BY ts, result_id`,
+    },
+    {
+      id: 'codingVitals',
+      sources: ['clarity'],
+      tables: ['IP_FLWSHT_REC', 'IP_FLWSHT_MEAS', 'IP_FLO_GP_DATA', 'PAT_ENC'],
+      sql: `
+SELECT ${vitalId} AS result_id, rc.PAT_ID AS pat_id,
+       CAST(e.PAT_ENC_CSN_ID AS VARCHAR(20)) AS csn, COALESCE(g.FLO_MEAS_NAME, m.FLO_MEAS_ID) AS epic_name,
+       g.DISP_NAME AS display_name, g.LOINC_CODE AS code, g.UNITS AS unit, m.RECORDED_TIME AS ts, m.MEAS_VALUE AS value_text
+FROM ${s.clarity}.IP_FLWSHT_REC rc
+JOIN ${timed(d, n, 'IP_FLWSHT_MEAS')} m ON m.FSD_ID = rc.FSD_ID
+LEFT JOIN ${s.clarity}.IP_FLO_GP_DATA g ON g.FLO_MEAS_ID = m.FLO_MEAS_ID
+JOIN ${s.clarity}.PAT_ENC e ON e.INPATIENT_DATA_ID = rc.INPATIENT_DATA_ID
+WHERE (rc.PAT_ID = ${id} AND e.PAT_ENC_CSN_ID IN (${csns})) OR ${vitalId} IN (${cited('vital')})
+ORDER BY ts, result_id`,
+    },
+    {
+      id: 'codingMeds',
+      sources: ['clarity'],
+      tables: ['MAR_ADMIN_INFO', 'ORDER_MED', 'CLARITY_MEDICATION', 'ZC_MAR_RSLT', 'ORDER_DX_MED', 'CLARITY_EDG'],
+      sql: `
+SELECT ${medId} AS result_id, o.PAT_ID AS pat_id,
+       CAST(o.PAT_ENC_CSN_ID AS VARCHAR(20)) AS csn, a.TAKEN_TIME AS ts, COALESCE(m.NAME, o.DESCRIPTION) AS epic_name,
+       m.GENERIC_NAME AS generic_name, a.SIG AS dose, a.DOSE_UNIT AS dose_unit, a.ROUTE AS route, z.NAME AS action,
+       dx.DX_NAME AS reason
+FROM ${timed(d, n, 'MAR_ADMIN_INFO')} a                                -- administrations
+JOIN ${s.clarity}.ORDER_MED o ON o.ORDER_MED_ID = a.ORDER_MED_ID
+LEFT JOIN ${s.clarity}.CLARITY_MEDICATION m ON m.MEDICATION_ID = o.MEDICATION_ID
+LEFT JOIN ${s.clarity}.ZC_MAR_RSLT z ON z.RESULT_C = a.MAR_ACTION_C
+LEFT JOIN ${s.clarity}.ORDER_DX_MED om ON om.ORDER_MED_ID = o.ORDER_MED_ID AND om.LINE = 1
+LEFT JOIN ${s.clarity}.CLARITY_EDG dx ON dx.DX_ID = om.DX_ID
+WHERE o.PAT_ID = ${id} OR ${medId} IN (${cited('med')})
+UNION ALL
+SELECT CAST(o.ORDER_MED_ID AS VARCHAR(20)), o.PAT_ID, CAST(o.PAT_ENC_CSN_ID AS VARCHAR(20)), CAST(o.ORDERING_DATE AS ${datetime(d)}),
+       COALESCE(m.NAME, o.DESCRIPTION), m.GENERIC_NAME, NULL, NULL, NULL, 'Ordered', dx.DX_NAME
+FROM ${s.clarity}.ORDER_MED o                                           -- orders never given in hospital (prescriptions)
+LEFT JOIN ${s.clarity}.CLARITY_MEDICATION m ON m.MEDICATION_ID = o.MEDICATION_ID
+LEFT JOIN ${s.clarity}.ORDER_DX_MED om ON om.ORDER_MED_ID = o.ORDER_MED_ID AND om.LINE = 1
+LEFT JOIN ${s.clarity}.CLARITY_EDG dx ON dx.DX_ID = om.DX_ID
+WHERE ((o.PAT_ID = ${id} AND o.PAT_ENC_CSN_ID IN (${csns})) OR CAST(o.ORDER_MED_ID AS VARCHAR(20)) IN (${cited('med')}))
+  AND NOT EXISTS (SELECT 1 FROM ${s.clarity}.MAR_ADMIN_INFO a2 WHERE a2.ORDER_MED_ID = o.ORDER_MED_ID)
+ORDER BY ts, result_id`,
+    },
+    {
+      id: 'codingOrders',
+      sources: ['clarity'],
+      tables: ['ORDER_PROC', 'CLARITY_EAP', 'ZC_ORDER_TYPE'],
+      sql: `
+SELECT CAST(o.ORDER_PROC_ID AS VARCHAR(20)) AS result_id, o.PAT_ID AS pat_id, CAST(o.PAT_ENC_CSN_ID AS VARCHAR(20)) AS csn,
+       COALESCE(o.PROC_START_TIME, o.ORDER_INST, CAST(o.ORDERING_DATE AS ${datetime(d)})) AS ts, ot.NAME AS kind,
+       o.DESCRIPTION AS name, ap.PROC_CODE AS code
+FROM ${timed(d, n, 'ORDER_PROC')} o
+LEFT JOIN ${s.clarity}.CLARITY_EAP ap ON ap.PROC_ID = o.PROC_ID
+LEFT JOIN ${s.clarity}.ZC_ORDER_TYPE ot ON ot.ORDER_TYPE_C = o.ORDER_TYPE_C
+WHERE (o.PAT_ID = ${id} AND o.PAT_ENC_CSN_ID IN (${csns})) OR CAST(o.ORDER_PROC_ID AS VARCHAR(20)) IN (${cited('order')})
+ORDER BY ts, result_id`,
+    },
   ];
 }
 
@@ -707,7 +1621,8 @@ ORDER BY g.ordinal`,
 }
 
 /** Queries a record can do without: the data requests (cohort apps) and the genomes (genomics silo). */
-export const optional = (queryId: string) => queryId === 'cohorts' || queryId.startsWith('genome') || queryId.startsWith('showcase');
+export const optional = (queryId: string) =>
+  queryId === 'cohorts' || queryId.startsWith('genome') || queryId.startsWith('showcase');
 
 /** The genomes from epicGenomeQueries' rows, in the crosswalk's order. */
 function epicGenomes(rows: Record<string, Row[]>): Genome[] {
@@ -873,12 +1788,21 @@ const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00
  * (encounters, observations, conditions, medications, diagnoses, treatments, ...), so its timeline and tabs work;
  * Epic's own names and codes travel with each row.
  */
-export function assembleEpic(rows: Record<string, Row[]>, access: PatientBundle['access'], provenance: Provenance): PatientBundle {
+export function assembleEpic(
+  rows: Record<string, Row[]>,
+  access: PatientBundle['access'],
+  provenance: Provenance,
+  links: CodingLinks = CODING_LINKS
+): PatientBundle {
   const patient: Row = { ...(rows.patient[0] ?? {}) };
   const index = rows.index[0] ?? null;
 
+  // A scheduled appointment (APPT_STATUS_C 1) or one dated after today hasn't taken place: it reads as planned, and
+  // the patient's last contact leaves it out.
+  const today = new Date().toISOString().slice(0, 10);
   const encounters = rows.encounters.map((e): Row => ({
     ...e,
+    planned: Number(e.appt_status) === 1 || (iso(e.start) ?? '') > today,
     encounter_class: visitClass(str(e.encounter_type), str(e.patient_class)),
     description: str(e.encounter_type) === 'Hospital Encounter' && e.patient_class ? `${str(e.patient_class)} stay` : str(e.encounter_type),
     duration_minutes:
@@ -937,7 +1861,7 @@ export function assembleEpic(rows: Record<string, Row[]>, access: PatientBundle[
   cancers.sort((a, z) => String(a.onset ?? '').localeCompare(String(z.onset ?? '')));
   const dxDate = iso(cancers[0]?.onset);
   const lastContact =
-    [...encounters.map((e) => iso(e.start)), ...rows.studies.map((s) => iso(s.date)), ...rows.documents.map((d) => iso(d.date))]
+    [...encounters.filter((e) => !e.planned).map((e) => iso(e.start)), ...rows.studies.map((s) => iso(s.date)), ...rows.documents.map((d) => iso(d.date))]
       .filter((x): x is string => !!x)
       .sort()
       .pop() ?? null;
@@ -1184,8 +2108,870 @@ export function assembleEpic(rows: Record<string, Row[]>, access: PatientBundle[
         .map((p) => String(p.meta ?? ''))
         .join(''),
     })),
+    coding: assembleCoding(rows, String(patient.patient_id ?? ''), encounters, links),
     access,
     provenance,
+  };
+}
+
+/* ================================================================== assembling the coding story */
+
+/** Where the coding command center answers: its worklist (`?f=<finding_id>`) and its rules and sources (`?rule=`). */
+export type CodingLinks = { worklist: string; library: string };
+export const CODING_LINKS: CodingLinks = { worklist: 'http://127.0.0.1:8774/#/worklist', library: 'http://127.0.0.1:8774/#/library' };
+
+/** The demo's words for the export's critical-reason tokens, when it carries no text of its own. */
+const CRITICAL_REASON: Record<string, string> = {
+  payment: 'Changes payment',
+  unsupported: "A billed code the record doesn't support",
+  quality: 'Moves a quality measure or public report',
+  deadline: 'Filing deadline within 7 days',
+  missed_hcc: 'A missed risk-adjusting (HCC) diagnosis',
+};
+const FINDING_STATUS: Record<string, string> = { open: 'Open', in_progress: 'In progress', resolved: 'Resolved', dismissed: 'Dismissed' };
+
+const truthy = (v: Cell | undefined) => v === true || v === 1 || v === '1' || v === 'true' || v === 'True';
+const CHANGE_KINDS: CodingChangeKind[] = ['add', 'remove', 'replace', 'poa', 'resequence', 'modifier', 'none'];
+/** The claim changes in a comma list ("resequence,poa"), in order; a kind the contract doesn't name is left out. */
+const changeKinds = (v: Cell | undefined) =>
+  items(v).map((k) => CHANGE_KINDS.find((x) => x === k.toLowerCase())).filter((k): k is CodingChangeKind => !!k);
+/** dx, px or service, from the code set, for a line the export doesn't label. */
+const lineKind = (family: string) => (family === 'icd10cm' ? 'dx' : family === 'icd10pcs' ? 'px' : 'service');
+
+/** A list kept in one text column: comma-separated, or a JSON array. */
+function items(v: Cell | undefined, sep: string | RegExp = ','): string[] {
+  const s = str(v);
+  if (!s) return [];
+  if (s.startsWith('[')) {
+    try {
+      const a: unknown = JSON.parse(s);
+      if (Array.isArray(a)) return a.map((x) => String(x).trim()).filter(Boolean);
+    } catch {
+      // plain text after all
+    }
+  }
+  return s.split(sep).map((x) => x.trim()).filter(Boolean);
+}
+const when = (v: Cell | undefined) => {
+  const s = str(v);
+  return s ? s.replace(' ', 'T') : null;
+};
+const codeKey = (v: Cell | undefined) => String(v ?? '').replace(/\./g, '').toUpperCase();
+const uniq = <T,>(xs: (T | null | undefined)[]) => [...new Set(xs.filter((x): x is T => x !== null && x !== undefined))];
+
+function parseJson<T>(v: Cell | undefined, fallback: T): T {
+  const s = str(v);
+  if (!s) return fallback;
+  try {
+    return JSON.parse(s) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+/** "A41.9,R65.20" with names "Sepsis | Severe sepsis" as code references. */
+function codeRefs(codes: Cell | undefined, names: Cell | undefined, poa: Cell | undefined): CodingCodeRef[] {
+  const labels = items(names, ' | ');
+  return items(codes).map((code, i) => ({ code, label: labels[i] ?? labels[0] ?? code, poa: str(poa) }));
+}
+
+function foundBy(v: Cell | undefined): CodingFoundBy | null {
+  const o = parseJson<Record<string, unknown> | null>(v, null);
+  if (!o || typeof o !== 'object') return null;
+  const text = (x: unknown) => (x === null || x === undefined || x === '' ? null : String(x));
+  const model = o.model && typeof o.model === 'object' ? (o.model as Record<string, unknown>) : null;
+  return {
+    path: text(o.path) ?? 'rules',
+    model: model ? text(model.name ?? model.model) : text(o.model),
+    prompt_version: text(o.prompt_version ?? model?.prompt_version),
+    rules: (Array.isArray(o.rules) ? (o.rules as Record<string, unknown>[]) : []).map((r) => ({
+      rule_id: String(r.rule_id ?? r.id ?? ''),
+      version: text(r.version),
+      title: text(r.title),
+      url: text(r.url),
+      library_url: text(r.library_url),
+    })),
+    checks: (Array.isArray(o.checks) ? o.checks : []).map((c) => (typeof c === 'string' ? c : String((c as Record<string, unknown>)?.label ?? c))),
+    matched: (Array.isArray(o.matched) ? o.matched : []).map((m) => (typeof m === 'string' ? m : JSON.stringify(m))),
+    text: text(o.text),
+  };
+}
+
+/** Plain names of flowsheet rows by LOINC code, for the coding evidence (Epic's own display names are terse). */
+const VITAL_NAMES: Record<string, string> = {
+  '8310-5': 'Temperature', '8867-4': 'Heart rate', '9279-1': 'Respiratory rate', '2708-6': 'Oxygen saturation',
+  '59408-5': 'Oxygen saturation', '8480-6/8462-4': 'Blood pressure', '8480-6': 'Systolic blood pressure',
+  '8462-4': 'Diastolic blood pressure', '8478-0': 'Mean arterial pressure', '72514-3': 'Pain score',
+  '9269-2': 'Glasgow Coma Scale', '3151-8': 'Oxygen flow', '9187-6': 'Urine output', '29463-7': 'Weight',
+  '8302-2': 'Height', '39156-5': 'Body mass index', '55284-4': 'Blood pressure', '11367-0': 'Fetal heart rate',
+  '55283-6': 'Fetal heart rate', '8339-4': 'Birth weight', '9843-4': 'Head circumference',
+};
+/** UCUM units as people write them; scores and categories have none. */
+const plainUnit = (u: string | null) =>
+  !u || /^\{.*\}$/.test(u) ? null : ({ Cel: '°C', 'mm[Hg]': 'mmHg', 'kg/m2': 'kg/m²', '[degF]': '°F', 'L/min': 'L/min' } as Record<string, string>)[u] ?? u;
+
+const isEm = (code: string) => /^99[2-4]\d\d$/.test(code);
+
+/** The DRGs an account would group to if the record said more (a JSON array in the export). */
+function whatIf(v: Cell | undefined): CodingWhatIf[] {
+  const list = parseJson<unknown>(v, []);
+  if (!Array.isArray(list)) return [];
+  const n = (x: unknown) => (typeof x === 'number' ? x : x === null || x === undefined || x === '' ? null : Number.isFinite(Number(x)) ? Number(x) : null);
+  return list
+    .filter((x): x is Record<string, unknown> => !!x && typeof x === 'object')
+    .map((x) => ({ label: String(x.label ?? ''), drg: String(x.drg ?? ''), title: x.title ? String(x.title) : null, weight: n(x.weight), price: n(x.price) }));
+}
+
+/** "837 submitted", "999 accepted", "277CA rejected", "835 paid": a claim's event from its source and status. */
+function claimEvent(source: string | null, status: string | null): string {
+  const kind = /835/.test(source ?? '') ? '835' : /277/.test(source ?? '') ? '277CA' : /999/.test(source ?? '') ? '999' : '837';
+  return `${kind} ${status ?? ''}`.trim();
+}
+
+/** The two readings of a level the coder decides (a JSON object in the export). */
+function reviewOf(v: Cell | undefined): CodingFinding['review'] {
+  const o = parseJson<Record<string, unknown> | null>(v, null);
+  if (!o || typeof o !== 'object') return null;
+  const t = (x: unknown) => (x === null || x === undefined || x === '' ? null : String(x));
+  return { if_high: t(o.if_high), if_moderate: t(o.if_moderate) };
+}
+
+/** A physician query as the command center drafted it (a JSON object in the export). */
+function secondReviewOf(v: Cell | undefined): CodingSecondReview | null {
+  const o = parseJson<Record<string, unknown> | null>(v, null);
+  if (!o || typeof o !== 'object') return null;
+  const text = (x: unknown) => (x === null || x === undefined || x === '' ? null : String(x));
+  const first = o.first_approval && typeof o.first_approval === 'object' ? (o.first_approval as Record<string, unknown>) : null;
+  return {
+    required: o.required === true,
+    reason: text(o.reason),
+    role: text(o.role),
+    first_approval: first ? { by: text(first.by), ts: text(first.ts), via: text(first.via), claim_id: text(first.claim_id) } : null,
+    done: o.done === true,
+    label: text(o.label),
+  };
+}
+
+function queryOf(v: Cell | undefined): CodingAction['query'] {
+  const q = parseJson<Record<string, unknown> | null>(v, null);
+  if (!q || typeof q !== 'object') return null;
+  const list = (x: unknown) => (Array.isArray(x) ? x : []);
+  const text = (x: unknown) => (typeof x === 'string' ? x : String((x as Record<string, unknown>)?.text ?? (x as Record<string, unknown>)?.label ?? JSON.stringify(x)));
+  const to = q.to && typeof q.to === 'object' ? (q.to as Record<string, unknown>).name : q.to;
+  return {
+    title: q.title ? String(q.title) : null,
+    question: q.question ? String(q.question) : null,
+    options: list(q.options).map(text),
+    indicators: list(q.indicators).map((i) => ({
+      text: text(i),
+      source: i && typeof i === 'object' && (i as Record<string, unknown>).source ? String((i as Record<string, unknown>).source) : null,
+    })),
+    to: to ? String(to) : null,
+    text: q.text ? String(q.text) : null,
+  };
+}
+const procFamily = (code: string) => (/^[A-Z]/i.test(code) ? 'hcpcs' : 'cpt');
+
+/** Professional claims chain from an original to its replacements; the chain is named by its original. */
+function claimRoot(claims: CodingClaim[], id: string): string {
+  const seen = new Set<string>();
+  let cur = id;
+  for (;;) {
+    const c = claims.find((x) => x.claim_id === cur);
+    if (!c?.original_claim_id || seen.has(c.original_claim_id)) return cur;
+    seen.add(cur);
+    cur = c.original_claim_id;
+  }
+}
+
+/**
+ * The coding story from codingQueries' rows, or null when the patient has none. Episodes are Epic's (EPISODE and
+ * EPISODE_LINK) with the command center's title and summary; codes are the command center's comparison
+ * (p360_coding_code) with every code Epic holds on the patient's accounts and professional charges that the comparison
+ * doesn't list added as agreeing; counts are the patient's own open findings, as the patient list counts them.
+ */
+export function assembleCoding(rows: Record<string, Row[]>, patientId: string, encounters: Row[], links: CodingLinks = CODING_LINKS): CodingBundle | null {
+  const episodeRows = rows.codingEpisodes ?? [];
+  const findingRows = rows.codingFindings ?? [];
+  if (!episodeRows.length && !findingRows.length) return null;
+  const linkRows = rows.codingLinks ?? [];
+  const related = rows.codingRelated ?? [];
+  const encRows = rows.codingEncounters ?? [];
+  const recordEncounter = new Map(encounters.map((e) => [str(e.encounter_id), e]));
+
+  // ---- Findings, with their citations
+  const citationOf = (c: Row): CodingCitation => ({
+    kind: str(c.kind) ?? 'other',
+    label: str(c.label) ?? str(c.rule_title) ?? str(c.rule_id) ?? '',
+    detail: str(c.detail),
+    url: str(c.url),
+    library_url: str(c.library_url),
+    rule_id: str(c.rule_id),
+    rule_version: str(c.rule_version),
+    note_id: str(c.note_id),
+    start: num(c.span_start),
+    end: num(c.span_end),
+    quote: str(c.quote),
+    transcript_id: str(c.transcript_id),
+    turn: num(c.turn),
+    result_id: str(c.result_id),
+    ts: when(c.result_time),
+    value: str(c.value),
+  });
+  const codeCitations = new Map<string, CodingCitation[]>();
+  for (const c of rows.codingCodeCitations ?? []) {
+    const list = codeCitations.get(String(c.code_row_id)) ?? [];
+    codeCitations.set(String(c.code_row_id), list);
+    list.push(citationOf(c));
+  }
+  const citations = new Map<string, CodingCitation[]>();
+  for (const c of rows.codingCitations ?? []) {
+    const list = citations.get(String(c.finding_id)) ?? [];
+    citations.set(String(c.finding_id), list);
+    list.push(citationOf(c));
+  }
+  const notesOf = new Map((rows.codingFindingNotes ?? []).map((r) => [String(r.finding_id), r]));
+  const findings = findingRows.map((f): CodingFinding => {
+    const id = String(f.finding_id);
+    const said = notesOf.get(id);
+    const status = str(f.status) ?? 'open';
+    const reasons = parseJson<unknown>(f.critical_reasons_text, null);
+    return {
+      finding_id: id,
+      pat_id: str(f.pat_id) ?? patientId,
+      episode_id: str(f.episode_id),
+      csn: str(f.csn),
+      har: str(f.har),
+      claim_id: str(f.claim_id),
+      record: str(f.record),
+      kind: str(f.kind) ?? 'other',
+      kind_label: str(f.kind_label) ?? sentence((str(f.kind) ?? 'other').replace(/_/g, ' ')),
+      summary: str(f.summary) ?? '',
+      why: str(f.why) ?? str(f.summary) ?? '',
+      urgency: str(f.urgency),
+      urgency_label: str(f.urgency_label),
+      topic: str(f.topic),
+      is_inpatient: f.is_inpatient === null || f.is_inpatient === undefined ? null : truthy(f.is_inpatient),
+      recovery: num(f.recovery),
+      recovery_note: str(f.recovery_note),
+      value_coded: str(f.value_coded),
+      value_supported: str(f.value_supported),
+      review: reviewOf(f.review_json),
+      change_kind: changeKinds(f.change_kind)[0] ?? null,
+      note_says: str(said?.note_says),
+      notes_searched: said?.notes_searched === null || said?.notes_searched === undefined ? null : items(said.notes_searched),
+      coded: codeRefs(f.code_coded, f.code_coded_name, f.poa_coded),
+      supported: codeRefs(f.code_supported, f.code_supported_name, f.poa_supported),
+      critical: truthy(f.critical),
+      critical_reasons: Array.isArray(reasons) ? reasons.map(String) : items(f.critical_reasons).map((t) => CRITICAL_REASON[t] ?? t),
+      payment_delta: num(f.payment_effect),
+      at_risk: num(f.at_risk),
+      payment_note: str(f.payment_note),
+      from_drg: str(f.from_drg),
+      to_drg: str(f.to_drg),
+      quality: str(f.quality_effect),
+      deadline: iso(f.deadline),
+      status,
+      status_label: str(f.status_label) ?? FINDING_STATUS[status] ?? sentence(status.replace(/_/g, ' ')),
+      is_open: f.is_open === null || f.is_open === undefined ? status === 'open' || status === 'in_progress' : truthy(f.is_open),
+      confidence: str(f.confidence),
+      epic_action: str(f.epic_action),
+      found_by: foundBy(f.found_by),
+      account_label: str(f.account_label),
+      citations: citations.get(id) ?? [],
+      action_ids: items(f.action_ids),
+      p360_url: str(f.p360_url),
+      ccc_url: str(f.ccc_url) ?? `${links.worklist}?f=${encodeURIComponent(id)}`,
+    };
+  });
+  const open = findings.filter((f) => f.is_open);
+
+  // ---- Episodes and their encounters (this patient's), with the other patient of a pregnancy episode
+  const seqOf = (csn: string | null) => num(encRows.find((e) => str(e.csn) === csn)?.seq) ?? 999;
+  const codingEncounters: CodingEncounter[] = [];
+  const episodes = episodeRows.map((ep): CodingEpisode => {
+    const id = String(ep.episode_id);
+    const lk = linkRows.filter((l) => str(l.episode_id) === id);
+    const csns = uniq<string>([
+      ...encRows.filter((e) => str(e.episode_id) === id).map((e) => str(e.csn)),
+      ...lk.filter((l) => l.pat_id === patientId).map((l) => str(l.csn)),
+    ]).sort((a, z) => seqOf(a) - seqOf(z) || String(recordEncounter.get(a)?.start ?? '').localeCompare(String(recordEncounter.get(z)?.start ?? '')));
+    const owner = str(ep.owner_id) ?? patientId;
+    // The pair's other patient: through the episode's own links (one episode for both), or its parent or child episode.
+    const other = lk.find((l) => l.pat_id !== patientId);
+    const parent = related.find((r) => str(r.episode_id) === str(ep.parent_episode_id));
+    const child = related.find((r) => str(r.parent_episode_id) === id);
+    const linked = other
+      ? {
+          pat_id: String(other.pat_id),
+          name: str(other.name),
+          relation: (owner === patientId ? 'newborn' : 'mother') as 'mother' | 'newborn',
+          episode_id: id,
+          csns: lk.filter((l) => l.pat_id === other.pat_id).map((l) => String(l.csn)),
+        }
+      : parent || child
+        ? {
+            pat_id: String((parent ?? child)!.pat_id),
+            name: str((parent ?? child)!.name),
+            relation: (parent ? 'mother' : 'newborn') as 'mother' | 'newborn',
+            episode_id: str((parent ?? child)!.episode_id),
+            csns: items((parent ?? child)!.csns),
+          }
+        : null;
+    csns.forEach((csn, i) => {
+      const c = encRows.find((e) => str(e.csn) === csn);
+      const e = recordEncounter.get(csn);
+      const cls = str(e?.encounter_class);
+      codingEncounters.push({
+        csn,
+        episode_id: id,
+        har: str(c?.har),
+        kind: str(c?.kind) ?? (owner !== patientId ? 'newborn' : cls === 'emergency' ? 'ed' : cls === 'inpatient' ? 'inpatient' : 'clinic'),
+        label: str(c?.label) ?? str(e?.description) ?? 'Encounter',
+        start: when(e?.start),
+        end: when(e?.stop),
+        department: str(e?.department),
+        provider: str(e?.provider),
+        patient_class: str(e?.patient_class),
+        seq: num(c?.seq) ?? i + 1,
+        account_label: str(c?.account_label),
+        setting: str(c?.setting),
+        status: str(c?.status) ?? (Number(e?.appt_status) === 1 ? 'planned' : e ? 'completed' : null),
+      });
+    });
+    const mine = open.filter((f) => f.episode_id === id);
+    const own = codingEncounters.filter((e) => e.episode_id === id);
+    const raw = str(ep.status) ?? (Number(ep.status_c) === 2 ? 'Resolved' : 'Active');
+    const status = raw.charAt(0).toUpperCase() + raw.slice(1).replace(/_/g, ' ');
+    return {
+      episode_id: id,
+      pat_id: owner,
+      title: owner === patientId ? str(ep.title) ?? sentence(str(ep.epic_name)) : uniq<string>(own.map((e) => e.label)).join(', ') || 'Birth stay',
+      kind: owner === patientId ? str(ep.kind) ?? 'inpatient' : 'newborn',
+      status,
+      clinical_status: Number(ep.status_c) === 1 ? 'Active' : Number(ep.status_c) === 2 ? 'Resolved' : null,
+      start: iso(ep.start_date),
+      end: iso(ep.end_date),
+      next_visit: owner === patientId ? str(ep.next_visit) : null,
+      next_visit_date: owner === patientId ? iso(ep.next_visit_date) : null,
+      next_visit_csn: owner === patientId ? str(ep.next_visit_csn) : null,
+      summary:
+        owner === patientId
+          ? str(ep.summary)
+          : `Linked to ${other?.name ? `${String(other.name)}'s` : "the mother's"} ${(str(ep.title) ?? 'pregnancy').toLowerCase()} episode.`,
+      csns,
+      hars: uniq<string>(own.map((e) => e.har)),
+      open_findings: mine.length,
+      critical_findings: mine.filter((f) => f.critical).length,
+      payment_effect: findings.filter((f) => f.episode_id === id).reduce((t, f) => t + (f.payment_delta ?? 0), 0),
+      linked,
+    };
+  });
+  const episodeOfCsn = (csn: string | null) => codingEncounters.find((e) => e.csn === csn)?.episode_id ?? null;
+
+  // ---- Accounts: hospital accounts (HARs) and professional claims, each with its claims
+  const claimRows = rows.codingClaims ?? [];
+  const claims = claimRows.filter((c, i) => claimRows.findIndex((x) => x.claim_id === c.claim_id) === i).map((c): CodingClaim => ({
+    claim_id: String(c.claim_id),
+    form: str(c.form) ?? '',
+    status: str(c.status) ?? '',
+    billed_on: iso(c.billed_on),
+    total: num(c.total),
+    frequency: str(c.frequency),
+    original_claim_id: str(c.original_claim_id),
+    payer: str(c.payer),
+    csn: str(c.csn),
+    har: str(c.har),
+    from: iso(c.from_date),
+    to: iso(c.to_date),
+    type_of_bill: str(c.type_of_bill),
+    note: str(c.note),
+    payer_claim_id: str(c.payer_claim_number),
+    submitted: iso(c.billed_on),
+    accepted: iso(c.accepted_on),
+    rejection_reason: null,
+    paid_on: iso(c.paid_on),
+    paid_amount: num(c.paid_amount),
+    denial_reason: str(c.denial_reason),
+    expected_billed: null,
+    expected_supported: num(c.expected_payment),
+    csns: uniq<string>([
+      ...claimRows.filter((x) => x.claim_id === c.claim_id).map((x) => str(x.csn)),
+      ...(rows.codingProCharges ?? []).filter((x) => str(x.claim_id) === str(c.claim_id)).map((x) => str(x.csn)),
+    ]),
+    remittances: (rows.codingRemits ?? [])
+      .filter((r) => str(r.claim_id) === str(c.claim_id))
+      .map((r): CodingRemit => ({
+        remit_id: String(r.remit_id ?? ''),
+        payer_claim_number: str(r.payer_claim_number),
+        paid_on: iso(r.paid_on),
+        charged: num(r.charged),
+        allowed: num(r.allowed),
+        paid: num(r.paid),
+        patient_responsibility: num(r.patient_responsibility),
+        adjustments: str(r.adjustments),
+        remarks: str(r.remarks),
+        denial_category: str(r.denial_category),
+        note: str(r.note),
+      })),
+    history: (rows.codingClaimEvents ?? [])
+      .filter((e) => str(e.claim_id) === str(c.claim_id))
+      .map((e) => ({ ts: when(e.ts), event: claimEvent(str(e.source), str(e.status)), source: str(e.source), note: [str(e.message), str(e.code)].filter(Boolean).join(' · ') || null })),
+    scope: str(c.scope),
+    scope_note: str(c.scope_note),
+  }));
+  for (const c of claims) {
+    const last = c.remittances?.[c.remittances.length - 1];
+    if (last) {
+      c.payer_claim_id ??= last.payer_claim_number;
+      c.paid_on ??= last.paid_on;
+      c.paid_amount ??= last.paid;
+      if (last.denial_category) c.denial_reason ??= [last.denial_category, last.adjustments].filter(Boolean).join(': ');
+    }
+    const rejected = [...(c.history ?? [])].reverse().find((h) => /rejected/i.test(h.event));
+    const later = rejected && (c.history ?? []).some((h) => (h.ts ?? '') > (rejected.ts ?? '') && /accepted/i.test(h.event));
+    if (rejected && !later) c.rejection_reason = rejected.note;
+    c.accepted ??= [...(c.history ?? [])].reverse().find((h) => /277CA accepted/i.test(h.event))?.ts?.slice(0, 10) ?? null;
+  }
+  const hars = rows.codingHars ?? [];
+  const engine = rows.codingAccounts ?? [];
+  const drg = (n: Cell | undefined, title: Cell | undefined, weight: Cell | undefined, price: Cell | undefined, severity: Cell | undefined): CodingDrg | null =>
+    str(n) ? { drg: String(n), title: str(title), weight: num(weight), price: num(price), severity: str(severity) } : null;
+  const paymentOf = (e: Row): NonNullable<CodingAccount['payment']> => ({
+    billed: num(e.price_billed),
+    supported: num(e.price_supported),
+    effect: num(e.payment_effect),
+    note: str(e.payment_note),
+    recovery: num(e.recovery),
+    recovery_note: str(e.recovery_note),
+  });
+  const accounts: CodingAccount[] = [];
+  for (const har of uniq<string>([...hars.map((h) => str(h.har)), ...engine.filter((a) => str(a.account_kind) !== 'professional').map((a) => str(a.har))])) {
+    const h = hars.find((x) => str(x.har) === har);
+    const e = engine.find((x) => str(x.har) === har && str(x.account_kind) !== 'professional');
+    const csns = uniq<string>([str(h?.csn), ...codingEncounters.filter((x) => x.har === har).map((x) => x.csn)]);
+    const billed = e ? drg(e.drg_billed, e.drg_billed_title, e.drg_billed_weight, e.price_billed, e.drg_billed_severity) : null;
+    accounts.push({
+      account_id: har,
+      har,
+      episode_id: str(e?.episode_id) ?? episodeOfCsn(csns[0] ?? null),
+      kind: 'hospital',
+      label: str(e?.label) ?? `${str(h?.account_class) ?? 'Hospital'} account`,
+      payer: str(e?.payer_name) ?? str(h?.payer),
+      payer_kind: str(e?.payer_kind) ?? str(h?.payer_kind),
+      csns,
+      claims: claims.filter((c) => c.har === har && !/P$/i.test(c.form)),
+      drg:
+        billed || h?.drg
+          ? {
+              billed: billed ?? drg(h?.drg, h?.drg_name, h?.drg_weight, null, null),
+              supported: e ? drg(e.drg_supported, e.drg_supported_title, e.drg_supported_weight, e.price_supported, e.drg_supported_severity) : null,
+              provisional: truthy(e?.drg_provisional),
+              note: str(e?.drg_note),
+              what_if: whatIf(e?.what_if),
+            }
+          : null,
+      payment: e ? paymentOf(e) : null,
+      total_charges: num(h?.total_charges),
+      billing_status: str(h?.billing_status),
+      scope: str(e?.scope),
+      scope_note: str(e?.scope_note),
+    });
+  }
+  const professional = claims.filter((c) => !c.har || /P$/i.test(c.form));
+  for (const root of uniq<string>([
+    ...engine.filter((a) => str(a.account_kind) === 'professional' && str(a.claim_id)).map((a) => claimRoot(claims, String(a.claim_id))),
+    ...professional.map((c) => claimRoot(claims, c.claim_id)),
+  ])) {
+    const chain = claims.filter((c) => claimRoot(claims, c.claim_id) === root);
+    const e = engine.find((a) => str(a.account_kind) === 'professional' && str(a.claim_id) && claimRoot(claims, String(a.claim_id)) === root);
+    const csns = uniq<string>(claimRows.filter((c) => chain.some((x) => x.claim_id === c.claim_id)).map((c) => str(c.csn)));
+    accounts.push({
+      account_id: root,
+      har: null,
+      episode_id: str(e?.episode_id) ?? episodeOfCsn(csns[0] ?? null),
+      kind: 'professional',
+      label: str(e?.label) ?? 'Professional claim',
+      payer: str(e?.payer_name) ?? chain[0]?.payer ?? null,
+      payer_kind: str(e?.payer_kind),
+      csns,
+      claims: chain,
+      drg: null,
+      payment: e ? paymentOf(e) : null,
+      total_charges: chain[chain.length - 1]?.total ?? null,
+      billing_status: chain[chain.length - 1]?.status ?? null,
+      scope: str(e?.scope) ?? chain.map((c) => c.scope).find(Boolean) ?? null,
+      scope_note: str(e?.scope_note) ?? chain.map((c) => c.scope_note).find(Boolean) ?? null,
+    });
+  }
+
+  // A claim's expected payment, as billed and as the record supports: its account's, for the account's latest claim.
+  for (const a of accounts) {
+    const latest = a.claims[a.claims.length - 1];
+    if (!latest || !a.payment) continue;
+    latest.expected_billed ??= a.payment.billed;
+    latest.expected_supported ??= a.payment.supported;
+  }
+
+  // Professional charges not on a claim yet (a pended office visit): one account per encounter, with no claim. A
+  // visit whose note isn't signed waits for the signature.
+  const unclaimed = (rows.codingProCharges ?? []).filter((x) => !str(x.claim_id) && str(x.csn));
+  const unsigned = new Set(
+    (rows.codingNotes ?? []).filter((r) => str(r.status) && !/^signed$/i.test(String(r.status))).map((r) => str(r.csn))
+  );
+  const pendedState = (csn: string) => (unsigned.has(csn) ? 'Pending signature' : 'Pended, not on a claim yet');
+  for (const csn of uniq<string>(unclaimed.map((x) => str(x.csn)))) {
+    if (accounts.some((a) => a.kind === 'professional' && a.csns.includes(csn) && !a.claims.length)) continue;
+    const charges = unclaimed.filter((x) => str(x.csn) === csn);
+    accounts.push({
+      account_id: `PB-${csn}`,
+      har: null,
+      episode_id: episodeOfCsn(csn),
+      kind: 'professional',
+      label: 'Professional charges, not on a claim yet',
+      payer: null,
+      payer_kind: null,
+      csns: [csn],
+      claims: [],
+      drg: null,
+      payment: null,
+      total_charges: charges.reduce((t, x) => t + (num(x.amount) ?? 0), 0) || null,
+      billing_status: pendedState(csn),
+    });
+  }
+
+  // ---- Codes: the comparison, then what Epic holds that it doesn't list (agreeing). A professional service (CPT or
+  // HCPCS) is one row per line of the claim (Stanley's 99232 on two days are two rows); diagnoses are one row per
+  // code on each account or claim.
+  const code = (c: Partial<CodingCode> & Pick<CodingCode, 'record' | 'family' | 'code'>): CodingCode => ({
+    csn: null, har: null, claim_id: null, label: c.code, role: null, line: null, poa: null, poa_supported: null, cc_mcc: null,
+    hcc: null, assigned: true, supported: true, finding_id: null, modifiers: null, units: null, date: null, drg_role: null,
+    drg_role_note: null, dx: [], line_status: null, line_note: null, tx_id: null, code_row_id: null, on_claim: null,
+    claim_ids: items(c.claim_id), claim_ref: null, support_summary: null, support_found_by: null, citations: [], can_add: null,
+    can_add_reason: null, blocked_by: null, finding_ids: c.finding_id ? [c.finding_id] : [], change_kinds: [], change_kind: null,
+    kind: lineKind(c.family), source_ref: null, seq_supported: null, anesthesia_minutes: null, place_of_service: null,
+    revenue_code: null, dx_row_ids: [], service_row_ids: [], ...c,
+  });
+  const flag = (v: Cell | undefined) => (v === null || v === undefined ? null : truthy(v));
+  const compared: CodingCode[] = (rows.codingCodes ?? []).map((c) => {
+    // A professional diagnosis lists every claim it is on; the export's claim_id is the first of them.
+    const claimIds = items(c.claim_ids).length ? items(c.claim_ids) : items(c.claim_id);
+    const rowId = str(c.code_row_id);
+    const findingIds = items(c.finding_ids).length ? items(c.finding_ids) : items(c.finding_id).slice(0, 1);
+    const kinds = changeKinds(c.change_kind);
+    return code({
+      csn: str(c.csn), har: str(c.har), claim_id: claimIds.join(',') || null, claim_ids: claimIds,
+      record: str(c.record) === 'professional' ? 'professional' : 'hospital',
+      family: str(c.family) ?? 'icd10cm', code: str(c.code) ?? '', label: str(c.label) ?? str(c.code) ?? '', role: str(c.role),
+      line: num(c.line), poa: str(c.poa), poa_supported: str(c.poa_supported), cc_mcc: str(c.cc_mcc), hcc: str(c.hcc),
+      // A revenue line (an account charge with no CPT or HCPCS code) has no code to check: the export leaves supported
+      // null, and it reads as agreeing.
+      assigned: truthy(c.assigned), supported: c.supported === null && str(c.kind) === 'revenue' ? true : truthy(c.supported),
+      finding_id: str(c.finding_id) ?? findingIds[0] ?? null,
+      drg_role: str(c.drg_role), drg_role_note: str(c.drg_role_note), date: iso(c.service_date),
+      modifiers: items(c.modifiers).join(',') || null, units: num(c.units), tx_id: str(c.tx_id), dx: items(c.dx_pointers),
+      line_status: str(c.line_status), line_note: str(c.line_note),
+      code_row_id: rowId, on_claim: flag(c.on_claim), claim_ref: str(c.claim_ref), support_summary: str(c.support_summary),
+      support_found_by: foundBy(c.support_found_by), citations: rowId ? codeCitations.get(rowId) ?? [] : [],
+      can_add: flag(c.can_add), can_add_reason: str(c.can_add_reason), blocked_by: str(c.blocked_by), finding_ids: findingIds,
+      change_kinds: kinds, change_kind: kinds.find((k) => k !== 'none') ?? kinds[0] ?? null,
+      kind: str(c.kind) ?? lineKind(str(c.family) ?? 'icd10cm'), source_ref: str(c.source_ref), seq_supported: num(c.seq_supported),
+      anesthesia_minutes: num(c.anesthesia_minutes), place_of_service: str(c.place_of_service), revenue_code: str(c.revenue_code),
+      dx_row_ids: items(c.dx_row_ids), service_row_ids: items(c.service_row_ids),
+    });
+  });
+  const isServiceLine = (c: CodingCode) => c.record === 'professional' && (c.family === 'cpt' || c.family === 'hcpcs');
+  const where = (c: CodingCode) => (c.record === 'hospital' ? c.har : c.claim_id ?? c.csn);
+  // A code the comparison lists twice is merged (billed if either is, supported if either is), keeping the row that
+  // ranks it best (lowest line); service lines merge only when they are the same line (charge, or date).
+  const scope = (c: CodingCode) =>
+    c.code_row_id ??
+    `${c.record}|${where(c)}|${c.family}|${codeKey(c.code)}${isServiceLine(c) ? `|${c.tx_id ?? c.date ?? `l${c.line ?? ''}`}` : ''}`;
+  const codes: CodingCode[] = [];
+  for (const c of [...compared].sort((a, z) => (a.line ?? 999) - (z.line ?? 999))) {
+    const same = codes.find((x) => scope(x) === scope(c));
+    if (!same) {
+      codes.push(c);
+      continue;
+    }
+    same.assigned ||= c.assigned;
+    same.supported ||= c.supported;
+    same.finding_id ??= c.finding_id;
+    same.poa ??= c.poa;
+    same.poa_supported ??= c.poa_supported;
+    same.drg_role ??= c.drg_role;
+    same.drg_role_note ??= c.drg_role_note;
+    if (!same.dx?.length) same.dx = c.dx;
+    same.on_claim ??= c.on_claim;
+    same.claim_ref ??= c.claim_ref;
+    same.support_summary ??= c.support_summary;
+    same.support_found_by ??= c.support_found_by;
+    if (!same.citations?.length) same.citations = c.citations;
+    same.can_add ??= c.can_add;
+    same.can_add_reason ??= c.can_add_reason;
+    same.blocked_by ??= c.blocked_by;
+    same.source_ref ??= c.source_ref;
+    same.anesthesia_minutes ??= c.anesthesia_minutes;
+    same.place_of_service ??= c.place_of_service;
+    same.revenue_code ??= c.revenue_code;
+    if (!same.dx_row_ids?.length) same.dx_row_ids = c.dx_row_ids;
+    if (!same.service_row_ids?.length) same.service_row_ids = c.service_row_ids;
+    if (!same.finding_ids?.length) same.finding_ids = c.finding_ids;
+    if (!same.change_kinds?.length) [same.change_kinds, same.change_kind] = [c.change_kinds, c.change_kind];
+  }
+  codes.sort((a, z) => a.record.localeCompare(z.record) || String(where(a) ?? '').localeCompare(String(where(z) ?? '')) || (a.line ?? 999) - (z.line ?? 999));
+
+  const dxOf = (x: Row) => [1, 2, 3, 4, 5, 6].map((i) => str(x[`dx${i}`])).filter((v): v is string => !!v);
+  const epic: CodingCode[] = [
+    ...(rows.codingAccountDx ?? []).map((x) =>
+      code({ csn: str(x.csn), har: str(x.har), record: 'hospital', family: 'icd10cm', code: str(x.code) ?? '', label: sentence(str(x.label)) || (str(x.code) ?? ''),
+             role: num(x.line) === 1 ? 'principal' : 'secondary', line: num(x.line), poa: str(x.poa), poa_supported: str(x.poa) })),
+    ...(rows.codingAccountPx ?? []).map((x) =>
+      code({ csn: str(x.csn), har: str(x.har), record: 'hospital', family: 'icd10pcs', code: str(x.code) ?? '', label: sentence(str(x.label)) || (str(x.code) ?? ''),
+             role: 'procedure', line: num(x.line), date: iso(x.date) })),
+    ...(rows.codingAccountCpt ?? []).map((x) =>
+      code({ csn: str(x.csn), har: str(x.har), record: 'hospital', family: procFamily(str(x.code) ?? ''), code: str(x.code) ?? '',
+             role: isEm(str(x.code) ?? '') ? 'em' : 'procedure', line: num(x.line), modifiers: str(x.modifiers), units: num(x.units), date: iso(x.date) })),
+    ...(rows.codingProCharges ?? []).flatMap((x, n) => [
+      code({ csn: str(x.csn), claim_id: str(x.claim_id), record: 'professional', family: procFamily(str(x.code) ?? ''), code: str(x.code) ?? '',
+             role: isEm(str(x.code) ?? '') ? 'em' : 'procedure', line: n + 1, modifiers: str(x.modifiers) || null, units: num(x.units),
+             date: iso(x.date), tx_id: str(x.tx_id), dx: dxOf(x) }),
+      ...[1, 2, 3, 4, 5, 6]
+        .filter((i) => str(x[`dx${i}`]))
+        .map((i) =>
+          code({ csn: str(x.csn), claim_id: str(x.claim_id), record: 'professional', family: 'icd10cm', code: String(x[`dx${i}`]),
+                 label: sentence(str(x[`dx${i}_name`])) || String(x[`dx${i}`]), role: i === 1 ? 'principal' : 'secondary', line: i, date: iso(x.date) })
+        ),
+    ]),
+  ];
+  const titles = new Map<string, string>();
+  for (const c of compared) {
+    const key = `${c.family}|${codeKey(c.code)}`;
+    if (c.label && c.label !== c.code && !titles.has(key)) titles.set(key, c.label);
+  }
+  // Epic's lines matched to the comparison: a diagnosis or procedure by its code on the account or claim; a service
+  // line by its charge, else by code and date, else by code to a comparison line that has no date (each line once).
+  const matched = new Set<CodingCode>();
+  const findMatch = (c: CodingCode): CodingCode | undefined => {
+    const same = (x: CodingCode) =>
+      x.record === c.record && x.family === c.family && codeKey(x.code) === codeKey(c.code) &&
+      (c.record === 'hospital'
+        ? x.har === c.har
+        : x.claim_ids?.length && c.claim_id ? x.claim_ids.includes(c.claim_id) : x.csn === c.csn);
+    if (!isServiceLine(c)) return codes.find(same);
+    const open = codes.filter((x) => same(x) && !matched.has(x));
+    return (
+      (c.tx_id ? codes.find((x) => same(x) && x.tx_id === c.tx_id) : undefined) ??
+      open.find((x) => x.date && x.date === c.date) ??
+      open.find((x) => !x.date && !x.tx_id)
+    );
+  };
+  for (const c of epic) {
+    if (!c.code) continue;
+    const match = findMatch(c);
+    if (match) {
+      matched.add(match);
+      match.assigned = true; // Epic carries it on the account or charge, whatever the comparison says
+      if (!match.claim_id && c.claim_id) [match.claim_id, match.claim_ids] = [c.claim_id, [c.claim_id]];
+      match.modifiers ??= c.modifiers;
+      match.units ??= c.units;
+      match.date ??= c.date;
+      match.csn ??= c.csn;
+      match.tx_id ??= c.tx_id;
+      if (!match.dx?.length) match.dx = c.dx;
+      if (!match.label || match.label === match.code) match.label = c.label; // a blank title takes Epic's
+      continue;
+    }
+    if (c.record === 'professional') c.on_claim = !!c.claim_id; // a charge is on a claim once one prints it
+    // The code set's title, as the comparison gives it, over Epic's display name for the diagnosis record (an EDG name
+    // such as "Death due to sepsis" for A41.9).
+    c.label = titles.get(`${c.family}|${codeKey(c.code)}`) ?? c.label;
+    codes.push(c);
+    matched.add(c);
+  }
+
+  // A professional code the charges don't carry (a missed one) is on its finding's claim; a code on charges that
+  // aren't on a claim yet says why.
+  const pendedCsns = new Set(unclaimed.map((x) => String(x.csn)));
+  for (const c of codes) {
+    if (c.record === 'professional' && !c.claim_id && c.finding_id && c.on_claim === null) {
+      c.claim_id = findings.find((f) => f.finding_id === c.finding_id)?.claim_id ?? null;
+      c.claim_ids = items(c.claim_id);
+    }
+    c.claim_state = c.record === 'professional' && !c.claim_id && c.csn && pendedCsns.has(c.csn) ? pendedState(c.csn) : null;
+  }
+
+  // ---- What is billed for an episode as a whole: a professional claim the export marks as the episode's, or one that
+  // covers more than one of the episode's encounters (the global maternity package: prenatal visits and the delivery).
+  for (const ep of episodes) {
+    const items: CodingEpisodeItem[] = [];
+    for (const a of accounts.filter((x) => x.kind === 'professional' && x.claims.length)) {
+      const claim = a.claims[0];
+      const covered = (claim.csns ?? a.csns).filter((csn) => ep.csns.includes(csn));
+      const marked = (claim.scope ?? a.scope) === 'episode';
+      if (!(marked && covered.length) && covered.length < 2) continue;
+      const lines = codes.filter((x) => isServiceLine(x) && a.claims.some((cl) => x.claim_ids?.includes(cl.claim_id)));
+      const main = lines.find((x) => !/^\d{4}F$/.test(x.code)) ?? lines[0];
+      const e = engine.find((x) => str(x.claim_id) === claim.claim_id);
+      const own = claimRows.filter((x) => str(x.claim_id) === claim.claim_id);
+      const note = claim.scope_note ?? a.scope_note ?? null;
+      // The rule the note rests on: its own column, else the "(rule CPT2027-LABOR)" the note names.
+      const named = /\(rule ([A-Z0-9][A-Z0-9.-]+)\)/.exec(note ?? '')?.[1] ?? null;
+      const ruleId = str(e?.scope_rule_id) ?? own.map((x) => str(x.scope_rule_id)).find(Boolean) ?? named;
+      const ruleTitle = str(e?.scope_rule_title) ?? own.map((x) => str(x.scope_rule_title)).find(Boolean) ?? (ruleId ? `Rule ${ruleId}` : null);
+      items.push({
+        code: main?.code ?? '',
+        label: main?.label ?? a.label,
+        claim_id: claim.claim_id,
+        status: main?.line_status ?? claim.status,
+        note: note ?? main?.line_note ?? null,
+        source: ruleId ? { label: ruleTitle ?? ruleId, url: `${links.library}?rule=${encodeURIComponent(ruleId)}` } : null,
+      });
+    }
+    ep.items = items;
+  }
+
+  // ---- Actions (the export's snapshot; the command center has the live state)
+  const actions = (rows.codingActions ?? []).map((a): CodingAction => {
+    const ids = items(a.finding_ids);
+    const first = str(a.finding_id) ?? ids[0] ?? null;
+    return {
+      action_id: String(a.action_id),
+      finding_id: first,
+      finding_ids: ids.length ? ids : first ? [first] : [],
+      pat_id: str(a.pat_id) ?? patientId,
+      episode_id: str(a.episode_id),
+      csn: str(a.csn),
+      har: str(a.har),
+      claim_id: str(a.claim_id),
+      kind: str(a.kind) ?? '',
+      kind_label: str(a.epic_action) ?? sentence((str(a.kind) ?? '').replace(/_/g, ' ')),
+      title: str(a.title) ?? str(a.summary) ?? '',
+      summary: str(a.summary),
+      target: str(a.epic_target),
+      state: str(a.status) ?? 'drafted',
+      state_label: str(a.status_label) ?? sentence(str(a.status) ?? 'drafted'),
+      who: str(a.who_acts),
+      approver_role: str(a.approver_role),
+      tier: str(a.tier),
+      dollars: num(a.dollars),
+      due: iso(a.due_date),
+      drafted: when(a.drafted_ts),
+      submitted: when(a.submitted_ts),
+      updated: when(a.updated_ts),
+      ccc_url: str(a.ccc_url) ?? (first ? `${links.worklist}?f=${encodeURIComponent(first)}` : null),
+      query: queryOf(a.query_json),
+      simulated: a.simulated === null || a.simulated === undefined ? true : truthy(a.simulated),
+      due_label: str(a.due_label),
+      due_days_left: num(a.due_days_left),
+      epic_step: str(a.epic_step),
+      next_step: str(a.next_step),
+      depends_on: items(a.depends_on),
+      second_review: secondReviewOf(a.second_review),
+    };
+  });
+
+  // ---- Evidence
+  const notes: CodingNote[] = [];
+  for (const r of rows.codingNotes ?? []) {
+    const id = String(r.note_id);
+    const last = notes[notes.length - 1];
+    if (last?.note_id === id) {
+      last.text += str(r.text) ?? '';
+      continue;
+    }
+    notes.push({
+      note_id: id,
+      document_id: `NOTE-${id}`,
+      csn: str(r.csn) ?? '',
+      title: str(r.title) ?? sentence(str(r.kind)) ?? 'Note',
+      kind: str(r.kind) ?? 'Note',
+      author: properName(str(r.author), 'person'),
+      author_role: str(r.author_title) ?? str(r.author_specialty),
+      service_from: when(r.service_from),
+      signed: when(r.signed),
+      status: str(r.status),
+      text: str(r.text) ?? '',
+    });
+  }
+  const transcripts: CodingTranscript[] = [];
+  for (const r of rows.codingTranscripts ?? []) {
+    const id = String(r.transcript_id);
+    let t = transcripts.find((x) => x.transcript_id === id);
+    if (!t) {
+      t = { transcript_id: id, document_id: str(r.document_id), csn: str(r.csn) ?? '', title: str(r.title) ?? 'Ambient recording', start: null, end: null, speakers: [], turns: [] };
+      transcripts.push(t);
+    }
+    const speaker = str(r.speaker) ?? 'Speaker';
+    const role = str(r.role) ?? '';
+    if (!t.speakers.some((x) => x.id === speaker)) t.speakers.push({ id: speaker, name: speaker, role });
+    const ts = when(r.ts);
+    t.turns.push({ turn: num(r.turn) ?? t.turns.length + 1, ts, speaker, role, text: str(r.text) ?? '' });
+    if (ts && (!t.start || ts < t.start)) t.start = ts;
+    if (ts && (!t.end || ts > t.end)) t.end = ts;
+  }
+  const value = (n: Cell | undefined, text: Cell | undefined) => num(n) ?? (str(text) && /^-?\d+(\.\d+)?$/.test(String(text)) ? Number(text) : str(text));
+  const labs = (rows.codingLabs ?? []).map((r): CodingResult => ({
+    result_id: String(r.result_id),
+    pat_id: str(r.pat_id),
+    csn: str(r.csn) ?? '',
+    name: sentence(str(r.epic_name)) || (str(r.code) ?? 'Result'),
+    ts: when(r.ts),
+    value: value(r.value, r.value_text),
+    unit: str(r.unit),
+    flag: str(r.flag),
+    ref_range: str(r.ref_low) || str(r.ref_high) ? `${str(r.ref_low) ?? ''}–${str(r.ref_high) ?? ''}` : null,
+  }));
+  const vitals = (rows.codingVitals ?? []).map((r): CodingResult => ({
+    result_id: String(r.result_id),
+    pat_id: str(r.pat_id),
+    csn: str(r.csn) ?? '',
+    name: VITAL_NAMES[str(r.code) ?? ''] ?? (sentence(str(r.epic_name)) || str(r.display_name) || 'Measurement'),
+    ts: when(r.ts),
+    value: value(null, r.value_text),
+    unit: plainUnit(str(r.unit)),
+    flag: null,
+    ref_range: null,
+  }));
+  const meds = (rows.codingMeds ?? []).map((r): CodingMed => ({
+    result_id: String(r.result_id),
+    pat_id: str(r.pat_id),
+    csn: str(r.csn) ?? '',
+    ts: when(r.ts),
+    name: sentence(str(r.epic_name)) || (str(r.generic_name) ?? 'Medicine'),
+    dose: [str(r.dose), str(r.dose_unit)].filter(Boolean).join(' ') || null,
+    route: str(r.route),
+    action: str(r.action),
+    reason: sentence(str(r.reason)) || null,
+  }));
+  const orders = (rows.codingOrders ?? []).map((r): CodingOrder => ({
+    result_id: String(r.result_id),
+    pat_id: str(r.pat_id),
+    csn: str(r.csn) ?? '',
+    ts: when(r.ts),
+    kind: str(r.kind) ?? 'Order',
+    name: sentence(str(r.name)) || 'Order',
+    code: str(r.code),
+  }));
+
+  return {
+    simulated: true,
+    asOf: uniq<string>(episodeRows.map((e) => when(e.as_of))).sort().pop() ?? null,
+    worklistBase: links.worklist,
+    libraryBase: links.library,
+    episodes,
+    encounters: codingEncounters,
+    accounts,
+    codes,
+    findings,
+    actions,
+    notes,
+    transcripts,
+    labs,
+    vitals,
+    meds,
+    orders,
+    counts: { open: open.length, critical: open.filter((f) => f.critical).length },
   };
 }
 
@@ -1354,6 +3140,7 @@ export function assembleResearch(rows: Record<string, Row[]>, access: PatientBun
     visitDiagnoses: [],
     cohorts: [],
     showcase: [],
+    coding: null,
     access,
     provenance,
   };

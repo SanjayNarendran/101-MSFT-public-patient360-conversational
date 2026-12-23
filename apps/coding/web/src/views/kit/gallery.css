@@ -1,0 +1,49 @@
+/* The kit gallery (#/kit): every component in Dark and Light, side by side, row by row. */
+
+.kit-sheet { position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: thin; border: 1px solid var(--border); border-radius: var(--radius); }
+.kit-row { display: grid; grid-template-columns: 1fr 1fr; }
+.kit-cell { background: var(--bg); color: var(--text); padding: 20px 26px 24px; border-top: 1px solid var(--border); min-width: 0; }
+.kit-row:first-child .kit-cell { border-top: 0; }
+.kit-cell + .kit-cell { border-left: 1px solid var(--border-strong); }
+.kit-h { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-4); }
+.kit-h .n { width: 1.4rem; height: 1.4rem; display: inline-grid; place-items: center; font-family: var(--font-mono); font-size: var(--fs-label); border: 1px solid var(--border-strong); color: var(--text-2); border-radius: var(--radius-sm); }
+.kit-h .t { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-title); }
+.kit-h .api { margin-left: auto; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); }
+.kit-h .th { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); letter-spacing: .04em; text-transform: uppercase; margin-left: var(--sp-2); }
+
+.kit-swatches { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-2); }
+.kit-sw .chip { height: 30px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.kit-sw .nm { font-size: var(--fs-small); margin-top: .35rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kit-sw .hx { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); }
+
+.kit-type { display: grid; grid-template-columns: 6.6rem 1fr; gap: .5rem var(--sp-4); align-items: baseline; }
+.kit-type .sz { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); white-space: nowrap; }
+.kit-type .s7 { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-figure); line-height: 1; }
+.kit-type .s6 { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-headline); line-height: var(--lh-tight); }
+.kit-type .s5 { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-panel); line-height: 1.1; }
+.kit-type .s4 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-title); }
+.kit-type .s3 { font-size: var(--fs-body); color: var(--text-2); }
+.kit-type .s2 { font-size: var(--fs-small); color: var(--text-2); }
+.kit-type .s1 { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); letter-spacing: .04em; text-transform: uppercase; }
+
+.kit-stack { display: flex; flex-direction: column; gap: var(--sp-3); }
+.kit-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.kit-cap { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); letter-spacing: .02em; }
+.kit-cell .hl { font-size: var(--fs-headline); }
+
+.kit-float { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); align-items: start; }
+.kit-float .tip, .kit-float .pop { position: static; opacity: 1; transform: none; pointer-events: auto; max-width: none; min-width: 0; }
+
+.kit-hatch { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+.kit-hatch figure { margin: 0; }
+.kit-hatch .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.kit-hatch svg, .kit-hatch canvas { display: block; width: 100%; height: 46px; }
+.kit-hatch figcaption { font-size: var(--fs-small); color: var(--text-2); margin-top: .35rem; }
+.kit-hatch figcaption span { display: block; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); }
+
+.kit-axis { height: 132px; border: 1px solid var(--border); border-radius: var(--radius); padding: 0 4px 4px; margin-top: var(--sp-2); }
+
+.kit-motion { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--sp-5); align-items: end; }
+.kit-motion .fig { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-figure); line-height: 1; color: var(--blue); display: inline-block; }
+.kit-motion svg.ease { width: 100%; height: 96px; display: block; overflow: visible; }
+.kit-motion .dotbox { height: 64px; display: grid; place-items: center; }

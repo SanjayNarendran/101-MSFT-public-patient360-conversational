@@ -1,0 +1,41 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+DISCHARGE SUMMARY - OBSTETRICS
+
+Patient: MORETZ, ALYSSA N      MRN: 88551098      DOB: 04/03/1999      CSN: 9100000005
+Admission: 12/08/2026      Delivery: 12/09/2026 10:55      Discharge: 12/12/2026
+Attending: Lauren Castellano, MD, Obstetrics and Gynecology
+Disposition: Home with infant
+
+DIAGNOSES
+1. Preeclampsia with severe features
+2. Primary low transverse cesarean delivery for arrest of dilation
+3. Term pregnancy at 37 weeks 3 days, delivered of a live female infant
+
+HOSPITAL COURSE
+Ms. Moretz, G1, came to L&D triage at 37 weeks 2 days with headache and severe-range blood pressures confirmed within
+15 minutes, treated with IV labetalol within 15 minutes of confirmation. She was diagnosed with preeclampsia with severe
+features, started on magnesium sulfate and induced with a transcervical balloon and oxytocin. Labor progressed to 6 cm
+and then stopped despite adequate contractions, and she had a primary low transverse cesarean delivery for arrest of
+dilation on 12/09/2026. The surgery was complicated by uterine atony treated with uterotonic medicines, and the
+quantitative blood loss was 1,250 mL. On postpartum day 1 her hemoglobin was 8.4 with tachycardia and lightheadedness,
+and she received 1 unit of packed red blood cells with a good response (hemoglobin 9.3, then 9.1 and 9.2). Magnesium was
+continued for 24 hours after delivery. Nifedipine ER was started on postpartum day 1 and her blood pressures have been
+in the 130s/80s. Labs never showed HELLP syndrome. She is ambulating, tolerating a regular diet and breastfeeding.
+
+CONDITION AT DISCHARGE
+Stable. BP 136/88, HR 84. Incision healing well.
+
+DISCHARGE MEDICATIONS
+- Nifedipine ER 30 mg PO daily (new)
+- Ferrous sulfate 325 mg PO daily (new)
+- Ibuprofen 600 mg PO every 6 hours as needed (new)
+- Oxycodone 5 mg PO every 6 hours as needed for severe pain, 8 tablets (new)
+- Prenatal vitamin daily (continue)
+
+FOLLOW-UP
+Blood pressure check in clinic on 12/15/2026. Incision check and postpartum visit at 2 weeks, comprehensive postpartum
+visit at 6 weeks. Return precautions for headache, visual changes, blood pressure of 160/110 or higher, shortness of
+breath, heavy bleeding or fever.
+
+Electronically signed by Lauren Castellano, MD on 12/12/2026 at 14:10

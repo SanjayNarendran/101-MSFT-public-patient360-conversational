@@ -1,0 +1,110 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH PINECREST MEDICAL CENTER
+HOSPITALIST HISTORY AND PHYSICAL
+
+Patient: BERNHARD, STANLEY      MRN: 24245484      DOB: 11/07/1953 (73 y)      Sex: M
+CSN: 9100000001      Admitted: 11/23/2026      Level of care: Progressive care, inpatient
+Attending: Meera Raghavan, MD, Hospital Medicine      PCP: Catherine Abernethy, MD, since 09/2026
+Date of service: 11/23/2026 18:40
+
+CHIEF COMPLAINT
+Cough and fever for 4 days, confusion since yesterday.
+
+HISTORY OF PRESENT ILLNESS
+Mr. Bernhard is a 73-year-old man with insulin-treated type 2 diabetes with diabetic kidney disease, chronic kidney
+disease stage 4, coronary artery disease and a history of lung cancer who presents with 4 days of cough productive of
+rust-colored sputum, fevers to 102 F at home, rigors and right pleuritic chest pain. His wife reports that since
+yesterday he has been confused, repeating questions and at one point did not recognize their kitchen. He has eaten and
+drunk very little for 2 days. He denies headache and neck stiffness. No recent antibiotics or hospital stays. In the ED
+he met sepsis criteria with T 39.2, HR 121, RR 26, BP 96/58, WBC 19.4 with 14% bands and lactate 3.6. Chest x-ray shows
+right lower lobe consolidation. Creatinine 7.40 against a baseline of 4.8 (eGFR 20.6) on 07/04/2026 at Contoso Medical
+Center, reviewed in Care Everywhere. He received blood cultures, ceftriaxone, azithromycin and 30 mL/kg of lactated
+Ringer's, with blood pressure up to 108/64 and repeat lactate 2.3. No vasopressors were needed.
+
+PAST MEDICAL HISTORY
+Type 2 diabetes mellitus on insulin 70/30 since 2021, with diabetic kidney disease; A1c 4.5% on 07/04/2026.
+Chronic kidney disease stage 4, eGFR 18 to 26 over the last 2 years. Albuminuria (urine albumin-creatinine ratio 237).
+Coronary artery disease, on clopidogrel. Hypertriglyceridemia. Chronic anemia.
+Stage I non-small cell lung cancer of the right upper lobe, diagnosed 12/2021 and treated with cisplatin and paclitaxel.
+A 39.6 mm left lower lobe nodule found 01/2023 was treated with further chemotherapy, last cycle 06/19/2026 in Boston.
+PET-CT in 08/2026 showed no evidence of active disease; he is due to establish with oncology here.
+
+PAST SURGICAL HISTORY
+Bronchoscopy with biopsy, 2021.
+
+MEDICATIONS PRIOR TO ADMISSION
+Insulin 70/30 (NPH and regular) 18 units subcutaneously twice daily. Clopidogrel 75 mg PO daily. Amlodipine 5 mg PO
+daily. Simvastatin 20 mg PO daily. Nitroglycerin 0.4 mg spray as needed.
+
+ALLERGIES
+NKDA.
+
+SOCIAL HISTORY
+Retired machinist. Moved from Sharon, Massachusetts to Winston-Salem in 07/2026 with his wife to be near their daughter.
+Former smoker, about 40 pack-years, quit in 12/2021. No alcohol. Remote opioid misuse in his twenties, none since.
+
+FAMILY HISTORY
+Father with coronary artery disease. Mother with type 2 diabetes.
+
+REVIEW OF SYSTEMS
+Positive as in HPI. Negative for headache, neck stiffness, vomiting, diarrhea, dysuria, leg swelling and rash. Limited
+by his mental status; wife contributed.
+
+PHYSICAL EXAM
+Vitals: T 38.9 C, HR 104, RR 22, BP 108/64, SpO2 94% on 2 L nasal cannula. Weight 88 kg.
+General: Ill-appearing man, drowsy but arousable.
+HEENT: Dry mucous membranes. No scleral icterus.
+Neck: Supple, no meningismus.
+Lungs: Bronchial breath sounds and coarse crackles over the right lower lobe. Normal work of breathing on 2 L.
+Cardiovascular: Tachycardic, regular. No murmur, rub or gallop.
+Abdomen: Soft, nontender, nondistended.
+Extremities: No edema.
+Neuro: Oriented to self only, inattentive, follows simple commands. Moves all extremities symmetrically. No focal
+deficit. No asterixis.
+Skin: No rash.
+
+DATA
+WBC 19.4, bands 14%, Hgb 10.8, platelets 182. Na 134, K 5.0, BUN 96, creatinine 7.40, glucose 248, bilirubin 0.9,
+AST 32, ALT 28, albumin 3.6. INR 1.1. Lactate 3.6, then 2.3. Urinalysis without pyuria or nitrites.
+Chest x-ray: right lower lobe airspace consolidation, no effusion.
+Blood cultures x2 pending. Sputum culture sent from the ED.
+
+ASSESSMENT AND PLAN
+73-year-old man admitted with sepsis from right lower lobe community-acquired pneumonia.
+
+1. Sepsis due to right lower lobe community-acquired pneumonia. Meets SIRS criteria (T 39.2, HR 121, RR 26,
+WBC 19.4) with lactate 3.6 and new organ dysfunction (kidney injury and confusion). Hypotension responded to 30 mL/kg
+crystalloid; no vasopressors, not in septic shock. Continue ceftriaxone 2 g IV daily and azithromycin 500 mg daily.
+Follow blood and sputum cultures. Repeat lactate in the morning.
+
+2. Acute kidney injury on chronic kidney disease stage 4. Creatinine 7.40 from a baseline of 4.8, prerenal from sepsis
+and poor oral intake, on diabetic kidney disease. Potassium 5.0. Lactated Ringer's at 75 mL/hr after the bolus with
+lung exam and weights. Spoke with nephrology on call: no indication for dialysis now. Hold amlodipine. Avoid
+nephrotoxins and IV contrast; renally dose all medicines. Strict intake and output, BMP in the morning.
+
+3. Acute encephalopathy, likely metabolic from sepsis, with uremia contributing. No focal findings and no meningismus,
+so no head imaging or lumbar puncture for now. Delirium precautions, CAM-ICU every shift, avoid benzodiazepines and
+other sedating drugs.
+
+4. Hypoxemia, mild, from the pneumonia. SpO2 90% on room air with normal work of breathing on 2 L. Not in respiratory
+failure. Wean oxygen to keep SpO2 at or above 92%.
+
+5. Type 2 diabetes mellitus with hyperglycemia and diabetic kidney disease, on insulin. Glucose 248 with the
+infection; A1c 4.5% in July, so his home insulin is likely too much for his kidney function. Hold insulin 70/30. Insulin
+lispro sliding scale with meals and at bedtime, low-dose scale.
+
+6. Anemia of chronic kidney disease. Hemoglobin 10.8, his usual range. No bleeding. Follow.
+
+7. Coronary artery disease, no chest pain beyond the pleuritic pain. Continue clopidogrel and simvastatin. Holding
+amlodipine while blood pressure is soft.
+
+8. Hypertriglyceridemia. Continue simvastatin.
+
+9. History of lung cancer, no active disease on PET-CT in 08/2026. Oncology follow-up after discharge.
+
+VTE prophylaxis: heparin 5,000 units subcutaneously every 12 hours (creatinine clearance under 30).
+Code status: Full code, confirmed with patient and wife.
+Disposition: Expect at least 3 to 4 nights in the hospital for IV antibiotics and recovery of kidney function and
+mental status.
+
+Electronically signed by Meera Raghavan, MD on 11/23/2026 at 20:05

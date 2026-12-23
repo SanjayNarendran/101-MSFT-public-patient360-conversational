@@ -134,7 +134,7 @@ function PatientsCard({
               <th>Patient</th>
               <th>Cancers or why in the demo</th>
               <th>Online</th>
-              <th className="text-right">Visits</th>
+              <th className="text-right">Encounters</th>
               <th className="text-right">Studies</th>
               <th className="text-right">Documents</th>
             </tr>
@@ -228,7 +228,7 @@ const KIND_STYLE: Record<
   study: { colour: 'var(--c-rad)', shape: 'square', label: 'Imaging' },
   slide: { colour: 'var(--c-path)', shape: 'square', label: 'Slide' },
   document: { colour: 'var(--ink-3)', shape: 'tick', label: 'Report' },
-  visit: { colour: 'var(--ink-3)', shape: 'tick', label: 'Visit' },
+  visit: { colour: 'var(--ink-3)', shape: 'tick', label: 'Encounter' },
   condition: { colour: 'var(--sys-other)', shape: 'dot', label: 'Condition' },
   medication: { colour: 'var(--sys-meta)', shape: 'dot', label: 'Medication' },
   procedure: { colour: 'var(--ink-2)', shape: 'tick', label: 'Procedure' },
@@ -924,7 +924,7 @@ function ChartCard({ card }: { card: Extract<Card, { kind: 'chart' }> }) {
 
 const TAB_NAME: Record<string, string> = {
   summary: 'Summary',
-  visits: 'Visits',
+  visits: 'Encounters',
   measurements: 'Measurements',
   conditions: 'Conditions',
   medicines: 'Medications',

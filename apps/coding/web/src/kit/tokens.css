@@ -1,0 +1,151 @@
+/* Coding command center: design tokens.
+   Derived from the hospital command center (docs/mockups/shared/base.css): warm neutrals, one orange for pressure and
+   errors, one blue for capacity and corrections, hairline rules, Fira Sans. Dark is the default (the big screen); Light is
+   paper and ink. Status colours (ok, warn, fail, info, idle) are kept apart from the accent so an orange mark always means
+   pressure, never a state.
+   Contrast (WCAG 2.2): every text token is at least 4.5:1 on --bg, --surface-2 (hover and selected rows) and --field in
+   both themes; --text and --text-2 also over the hatches. Light --blue is #2B6299 (5.6:1 on --bg), dark enough for small
+   labels from across a room.
+   Units: the root is 15 px at 1920 px wide and scales with the screen, so a 2560 px wall gets the same layout. */
+
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 400; font-display: block; src: url("./fonts/fira-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: italic; font-weight: 400; font-display: block; src: url("./fonts/fira-sans-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 500; font-display: block; src: url("./fonts/fira-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 600; font-display: block; src: url("./fonts/fira-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans Condensed"; font-style: normal; font-weight: 500; font-display: block; src: url("./fonts/fira-sans-condensed-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans Condensed"; font-style: normal; font-weight: 600; font-display: block; src: url("./fonts/fira-sans-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Mono"; font-style: normal; font-weight: 400; font-display: block; src: url("./fonts/fira-mono-latin-400-normal.woff2") format("woff2"); }
+
+:root {
+  --font: "Fira Sans", system-ui, sans-serif;
+  --font-display: "Fira Sans Condensed", "Fira Sans", system-ui, sans-serif;
+  --font-mono: "Fira Mono", ui-monospace, monospace;
+
+  /* Type scale for 1920 x 1080 (px at the 15 px root) */
+  --fs-label: 0.7334rem;    /* 11: mono labels, tags, axis ticks, eyebrows */
+  --fs-small: 0.8667rem;    /* 13: secondary labels, legends, buttons, table heads */
+  --fs-body: 1rem;          /* 15: body, ledes, table cells */
+  --fs-title: 1.2rem;       /* 18: section heads, strip and panel subheads */
+  --fs-panel: 1.6rem;       /* 24: panel titles, stage titles */
+  --fs-headline: 2.0667rem; /* 31: the rail's headline sentence, KPI figures */
+  --fs-figure: 3rem;        /* 45: key figures on the stage */
+  --lh-tight: 1.08;
+  --lh-label: 1.3;
+  --lh-body: 1.5;
+
+  /* Spacing on a 4 px grid */
+  --u: calc(1rem * 4 / 15);
+  --sp-1: var(--u);              /* 4 */
+  --sp-2: calc(2 * var(--u));    /* 8 */
+  --sp-3: calc(3 * var(--u));    /* 12 */
+  --sp-4: calc(4 * var(--u));    /* 16 */
+  --sp-5: calc(6 * var(--u));    /* 24 */
+  --sp-6: calc(8 * var(--u));    /* 32 */
+  --sp-7: calc(12 * var(--u));   /* 48 */
+  --sp-8: calc(16 * var(--u));   /* 64 */
+
+  --radius: 4px;
+  --radius-sm: 3px;
+  --hair: 1px;
+
+  /* The frame */
+  --bar-h: 3.7334rem;  /* 56 */
+  --gut: var(--sp-4);
+  --rail-w: 30rem;     /* 450 */
+  --side-w: 36rem;     /* 540 */
+  --strip-h: 11.2rem;  /* 168 */
+
+  --ease: cubic-bezier(.32, .72, 0, 1);
+  --dur-quick: 180ms;
+  --dur: 450ms;
+  --dur-slow: 600ms;
+}
+
+/* Dark: the default */
+:root, [data-theme="dark"] {
+  --bg: #1D1C1A;
+  --surface: #1D1C1A;
+  --surface-2: #262522;
+  --surface-3: #34332F;
+  --field: #262522;
+  --text: #F1EFE8;
+  --text-2: #B9B6AC;
+  --muted: #9A978D;
+  --faint: #918E85;
+  --border: #34332F;
+  --border-strong: #4A4843;
+  --grid: #2B2A27;
+
+  --accent: #F26419;
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, var(--bg));
+  --on-accent: #1D1C1A;
+  --blue: #7FAEDD;
+  --blue-soft: color-mix(in srgb, var(--blue) 18%, var(--bg));
+  --on-blue: #1D1C1A;
+  --neutral: #6E6C66;
+  --neutral-mid: #4A4945;
+
+  --st-ok: #93B880;
+  --st-warn: #D9B45A;
+  --st-fail: #E8707F;
+  --st-info: #A99BD6;
+  --st-idle: #918E85;
+
+  --panel: #1D1C1A;
+  --float: 0 2px 12px rgba(0, 0, 0, 0.42);
+  color-scheme: dark;
+}
+
+/* Light: paper and ink */
+[data-theme="light"] {
+  --bg: #F3F1EA;
+  --surface: #F3F1EA;
+  --surface-2: #E9E6DD;
+  --surface-3: #DEDACE;
+  --field: #FBFAF6;
+  --text: #1E1C19;
+  --text-2: #514E46;
+  --muted: #5E5A51;
+  --faint: #69655C;
+  --border: #D8D4C8;
+  --border-strong: #BFB9AA;
+  --grid: #E4E0D5;
+
+  --accent: #B0450A;
+  --accent-soft: color-mix(in srgb, var(--accent) 13%, var(--bg));
+  --on-accent: #FFFFFF;
+  --blue: #2B6299;
+  --blue-soft: color-mix(in srgb, var(--blue) 14%, var(--bg));
+  --on-blue: #FFFFFF;
+  --neutral: #B3AEA2;
+  --neutral-mid: #DCD8CC;
+
+  --st-ok: #3F6A30;
+  --st-warn: #7A5A0F;
+  --st-fail: #B3364A;
+  --st-info: #6B57A8;
+  --st-idle: #69655C;
+
+  --panel: #F3F1EA;
+  --float: 0 2px 10px rgba(30, 28, 25, 0.10);
+  color-scheme: light;
+}
+
+html { font-size: clamp(14px, 0.78125vw, 22px); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--font); font-size: var(--fs-body); line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; overflow: hidden;
+}
+[data-theme] { color: var(--text); }
+::selection { background: var(--accent-soft); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 1.5px solid var(--text-2); outline-offset: 2px; }
+canvas:focus-visible { outline-offset: -2px; }
+a { color: inherit; }
+b, strong { font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

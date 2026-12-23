@@ -1,0 +1,53 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH OAKFIELD MEDICAL CENTER
+OPERATIVE NOTE
+
+Patient: COLLIER, BRET      MRN: 37050507      DOB: 02/18/1959      CSN: 9100000003
+Date of surgery: 11/12/2026
+Surgeon: Gregory Lindqvist, MD      Assistant: None
+Anesthesia: General with laryngeal mask airway (Ravi Bhatt, MD), plus intra-articular bupivacaine
+
+PREOPERATIVE DIAGNOSIS
+Right knee medial meniscus tear.
+
+POSTOPERATIVE DIAGNOSES
+1. Right knee complex tear of the posterior horn of the medial meniscus.
+2. Grade 3 chondromalacia of the medial femoral condyle, right knee.
+
+PROCEDURE
+Right knee arthroscopy with partial medial meniscectomy and chondroplasty of the medial femoral condyle.
+
+INDICATIONS
+67-year-old man with medial-sided right knee pain and mechanical catching since a twisting injury playing pickleball
+in August 2026. MRI showed a complex tear of the posterior horn of the medial meniscus. Conservative treatment failed.
+Risks and benefits were reviewed and informed consent was obtained.
+
+FINDINGS
+Patellofemoral compartment: grade 1 softening of the patellar cartilage, no fissuring, left alone. Trochlea normal.
+Medial compartment: complex tear of the posterior horn of the medial meniscus with horizontal and radial components,
+unstable to probing. Grade 3 chondromalacia of the weight-bearing medial femoral condyle, about 1.5 by 1.0 cm, with
+unstable cartilage flaps.
+Intercondylar notch: ACL and PCL intact.
+Lateral compartment: lateral meniscus intact, articular cartilage normal.
+
+DESCRIPTION OF PROCEDURE
+The patient was identified in the holding area and the right knee was confirmed as the operative site. After general
+anesthesia was induced and cefazolin given, he was positioned supine with the right leg in a leg holder; no tourniquet
+was used. The leg was prepped and draped in the usual sterile fashion and a timeout was completed at 07:39.
+Standard anterolateral and anteromedial portals were established at 07:41 and a diagnostic arthroscopy was performed
+with the findings above. The unstable posterior horn of the medial meniscus was resected with biters and a 4.5 mm
+shaver back to a stable, smooth rim, removing about 30% of the posterior horn. Attention was then turned to the
+medial femoral condyle, where the unstable chondral flaps were debrided with the shaver to a stable border; no
+microfracture was done. The chondroplasty was performed in the medial compartment, the same compartment as the
+meniscectomy. The knee was lavaged and the instruments removed. The portals were closed with 3-0 nylon and 20 mL of
+0.5% bupivacaine was injected into the joint. A sterile dressing and a compression wrap were applied.
+
+Estimated blood loss: minimal. Specimens: none. Implants: none. Drains: none.
+Complications: none. Sponge and needle counts correct.
+Procedure end: 08:22. The patient went to the PACU awake and stable.
+
+PLAN
+Weight bearing as tolerated with crutches for comfort. Ice and elevation. Begin home exercises tomorrow. Follow up in
+the office in 10 to 14 days for suture removal and to start physical therapy.
+
+Electronically signed by Gregory Lindqvist, MD on 11/12/2026 at 09:10

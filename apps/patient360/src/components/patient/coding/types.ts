@@ -1,0 +1,21 @@
+/** The coding review's types live with the bundle (rayfin/functions/src/record.ts, "coding (Simulated)"). */
+export type {
+  CodingAccount,
+  CodingAction,
+  CodingBundle,
+  CodingCitation,
+  CodingClaim,
+  CodingCode,
+  CodingCodeRef,
+  CodingDrg,
+  CodingEncounter,
+  CodingEpisode,
+  CodingFinding,
+  CodingFoundBy,
+  CodingMed,
+  CodingNote,
+  CodingOrder,
+  CodingResult,
+  CodingSecondReview,
+  CodingTranscript,
+} from '@/lib/api';

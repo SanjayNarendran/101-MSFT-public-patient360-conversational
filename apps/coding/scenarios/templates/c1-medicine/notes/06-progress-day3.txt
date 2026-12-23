@@ -1,0 +1,38 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH PINECREST MEDICAL CENTER
+HOSPITALIST PROGRESS NOTE
+
+Patient: BERNHARD, STANLEY      MRN: 24245484      CSN: 9100000001
+Hospital day 3      Date of service: 11/25/2026 08:50
+Attending: Meera Raghavan, MD, Hospital Medicine
+
+SUBJECTIVE
+Slept well, no confusion overnight per nursing. Cough is looser, less sputum. Eating about half of his meals. Asking
+when he can go home.
+
+OBJECTIVE
+Vitals: T 36.9 C, HR 84, RR 18, BP 124/76, SpO2 93% on 1 L. Urine output 1,600 mL over 24 hours.
+Lungs: Scattered crackles at the right base. No accessory muscle use.
+Neuro: Alert and oriented x3, CAM-ICU negative.
+Labs: WBC 11.8, Na 137, K 4.6, BUN 74, creatinine 5.71, glucose 152.
+Micro: Blood cultures no growth at 42 hours. Sputum culture pending.
+
+ASSESSMENT AND PLAN
+Sepsis due to right lower lobe pneumonia, improving. Afebrile more than 24 hours, WBC trending down. Ceftriaxone
+day 3; azithromycin today completes 3 days. Will follow up the sputum culture.
+
+Acute metabolic encephalopathy, resolved. Back to his baseline mental status per his wife.
+
+Acute kidney injury, resolving, on chronic kidney disease stage 4. Creatinine 5.71. IV fluids stopped last night and he
+is drinking well. Recheck tomorrow.
+
+Mild hypoxemia, wean to room air today.
+
+Type 2 diabetes mellitus with hyperglycemia, better controlled, fasting glucose 152 on the sliding scale.
+
+Coronary artery disease and hypertriglyceridemia, stable on clopidogrel and simvastatin. Anemia of chronic kidney
+disease, stable.
+
+Nutrition consult for poor appetite. Ambulate with physical therapy today.
+
+Electronically signed by Meera Raghavan, MD on 11/25/2026 at 11:30

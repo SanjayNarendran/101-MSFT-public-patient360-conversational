@@ -1,0 +1,10 @@
+node_modules/
+dist/
+rayfin/.env*
+rayfin/rayfin.yml
+rayfin/.project.json
+rayfin/.lockfile.json
+rayfin/.deployments.json
+snapshot.json
+rayfin/.temp/
+rayfin/.*.tmp

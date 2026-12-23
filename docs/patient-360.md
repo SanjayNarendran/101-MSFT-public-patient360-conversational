@@ -30,7 +30,7 @@ Status: ☐ to do · ◐ in progress · ☑ done · ⏸ deferred until the app w
 | What the record reads | The **Bronze** sources: Epic Clarity and Caboodle (`Bronze_Clarity`, `Bronze_Caboodle`), `Bronze_PACS`, `Bronze_ImagingArchive`, `Bronze_ClinicalDocuments`. Not OMOP or i2b2 |
 | Demo patients | (a) About 12 of our own patients picked to show every modality, pinned as *Demo patients*. (b) The reference app's 15 TCGA patients imported as well, with their genomics, AI segmentations and lymphocyte maps |
 | Import route | The fastest copy available: local to local (APFS clone of the reference app's `work/`), Fabric to Fabric (OneLake to OneLake, server side). No re-download, no re-processing |
-| Image viewers | First, full viewers built ahead for the demo patients; any other patient's images open from what's available. **The full build for every online study runs after the app works, in parallel with the user's testing** (see [Data work that runs during testing](#data-work-that-runs-during-testing)) |
+| Image viewers | First, full viewers built ahead for the demo patients; any other patient's images open from what's available. **The full build for every online study runs after the app works, in parallel with the user's testing** (see [Data work that runs during testing](#e-data-work-that-runs-during-testing)) |
 | Hosted chat | Container App `patient360-chat` in `cohort-discovery-env`, on each viewer's own GitHub Copilot plan, with a **new GitHub OAuth App** "Patient 360 (Fabric)" |
 | Follow-up data | All five: TCGA genomics from cBioPortal for the 792 slide patients; TCGA registry details for them; Coherent immunisations, allergies, care plans and devices; Coherent germline DNA panel; AI lymphocyte (TIL) maps for the TCGA slides. Built after the app, not blocking it |
 | Look and words | The cohort apps' theme (`apps/shared/theme.css`, the CMS dashboard look) and voice. No AI-slop styling or phrasing (see [Style](#style)) |
@@ -100,7 +100,7 @@ Browser (React) ──/local-api──▶ Vite plugin: DuckDB over data/generate
 
                       Fabric: Fabric App patient-360 (static site + Rayfin Functions + Rayfin Data)
 Browser ──Rayfin Functions──▶ searchPatients, getPatient, getDocument, queryRecords, getDataMap, chatTicket
-   │                          (as the signed-in user)
+   │                          (external SQL and storage as the application identity)
    │                             └─ T-SQL on the Patient360 lakehouse's SQL endpoint, three-part names to
    │                                Bronze_Clarity, Bronze_PACS, Bronze_ClinicalDocuments and the oncology silos
    │──signed read-only links──▶ OneLake (viewer files, scanned documents, slides, volumes, reports), into the viewers
@@ -290,7 +290,7 @@ on the day; both are the same files.
 - ☑ C3. The 15 patients Fabric to Fabric (OneLake to OneLake from the reference app's workspace): tables, reports, 229,561 slide
   tiles (28.7 GB in 7 minutes) and the volumes, server side; the source capacity ran only for the copy.
 - ☑ C4. Rayfin Functions (`searchPatients`, `getPatient`, `getDocument`, `queryRecords`, `getDataMap`, `chatTicket`),
-  as the signed-in user; deploy `patient-360` (`27_patient360_app.py`) into the folder *Patient 360*. Tumour board
+  using the application identity for SQL and storage; deploy `patient-360` (`27_patient360_app.py`) into the folder *Patient 360*. Tumour board
   notes and Ask's history (`AskFolder`, `AskChat`, `AskTurn`, private to each user) use the app's Rayfin Data.
 - ☑ C5. Ask relay: Container App `patient360-chat` in the Discovery relay's environment and registry, GitHub OAuth App
   *Patient 360 (Fabric)*, client secret stored from the person's clipboard, ticket key, CORS, deploy

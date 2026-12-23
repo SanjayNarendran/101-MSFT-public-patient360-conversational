@@ -1,0 +1,15 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+NURSING NOTE - MOTHER-BABY UNIT
+
+Patient: MORETZ, ALYSSA N      MRN: 88551098      CSN: 9100000005
+Date/time: 12/10/2026 06:45
+Author: Brianna Ellison, RN
+
+At 0630 patient dangled at the bedside before first walk and reported feeling lightheaded and "like I'm going to pass
+out." Lowered back to bed. Lying BP 136/88, HR 104; sitting BP 128/84, HR 118. Skin pale, fundus firm at the umbilicus,
+lochia rubra moderate, no clots. Magnesium at 2 g/hr until 1055. Reflexes 2+, RR 16, urine output 55 mL/hr. Morning
+hemoglobin 8.4 resulted at 0510. Dr. Castellano paged at 0640 and is coming to the bedside. Bed alarm on, fall
+precautions reviewed. Baby breastfeeding every 2 to 3 hours.
+
+Electronically signed by Brianna Ellison, RN on 12/10/2026 at 06:52

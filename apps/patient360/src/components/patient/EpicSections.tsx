@@ -120,7 +120,7 @@ export function EpicOverview({ b, onProvenance, loadMs }: { b: PatientBundle; on
       </div>
       <div className="hair mt-5 grid grid-cols-2 gap-x-8 gap-y-3 border-t pt-4 md:grid-cols-3 xl:grid-cols-6">
         <Modality swatch="clinical" label="Epic Clarity">
-          {fmtInt(b.encounters.length)} visits · {fmtInt(b.observations.length)} results
+          {fmtInt(b.encounters.length)} encounters · {fmtInt(b.observations.length)} results
         </Modality>
         <Modality swatch="clinical" label="Problems and orders">
           {b.conditions.length} problems · {fmtInt(b.medications.length)} prescriptions

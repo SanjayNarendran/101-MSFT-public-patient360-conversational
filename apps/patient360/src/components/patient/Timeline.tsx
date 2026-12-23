@@ -50,6 +50,8 @@ export interface Mark {
   band?: boolean;
   /** A medicine inside its condition's band: a thin solid bar. */
   inset?: boolean;
+  /** A visit that hasn't taken place yet (scheduled): a dashed, faded tick. */
+  planned?: boolean;
   /** Written on the chart at the start of the mark. */
   label?: string;
   title: string;
@@ -124,9 +126,11 @@ export function buildModel(b: PatientBundle) {
   for (const e of b.encounters) {
     const d = parseDate(str(e.start));
     if (!d) continue;
-    const cls = VISIT_CLASS[str(e.encounter_class) ?? ''] ?? { label: 'Visit', row: 1 };
+    const cls = VISIT_CLASS[str(e.encounter_class) ?? ''] ?? { label: 'Encounter', row: 1 };
     const stop = parseDate(str(e.stop));
-    const long = stop && stop.getTime() - d.getTime() >= 2 * DAY;
+    // A visit that hasn't taken place (scheduled, or dated after today) is a dashed, faded tick that says so.
+    const planned = !!e.planned;
+    const long = !planned && stop && stop.getTime() - d.getTime() >= 2 * DAY;
     marks.push({
       id: `v:${str(e.encounter_id)}`,
       kind: 'visit',
@@ -135,10 +139,18 @@ export function buildModel(b: PatientBundle) {
       start: d,
       end: long ? stop! : undefined,
       shape: long ? 'bar' : 'tick',
+      faded: planned || undefined,
+      planned: planned || undefined,
       colour: VISIT_COLOUR[cls.row] ?? 'var(--ink-2)',
       synthetic: true,
-      title: epic ? `${cls.label}${str(e.department) ? `, ${str(e.department)}` : ''}` : `${cls.label}: ${term(str(e.description))}`,
-      lines: [dayLine(d), term(str(e.reason)), epic ? [str(e.provider), str(e.organization)].filter(Boolean).join(' · ') : str(e.organization) ?? ''].filter(Boolean),
+      title: `${epic ? `${cls.label}${str(e.department) ? `, ${str(e.department)}` : ''}` : `${cls.label}: ${term(str(e.description))}`}${planned ? ' (planned)' : ''}`,
+      lines: [
+        dayLine(d),
+        planned ? 'Planned, not seen yet' : '',
+        term(str(e.reason)),
+        epic ? [str(e.provider), str(e.organization)].filter(Boolean).join(' · ') : str(e.organization) ?? '',
+        epic ? `CSN ${str(e.encounter_id)}` : '',
+      ].filter(Boolean),
       rows: [e],
     });
   }
@@ -662,7 +674,7 @@ export function buildModel(b: PatientBundle) {
   }
 
   const allLanes: Lane[] = [
-    { id: 'visits', label: 'Visits', note: epic ? 'Epic, synthetic' : 'synthetic', sizes: [9, 9, 9, 10], rowNames: ['wellness', 'office', 'emergency, inpatient', 'immunisations'], synthetic: true },
+    { id: 'visits', label: 'Encounters', note: epic ? 'Epic, synthetic' : 'synthetic', sizes: [9, 9, 9, 10], rowNames: ['wellness', 'office', 'emergency, inpatient', 'immunisations'], synthetic: true },
     {
       id: 'problems',
       label: 'Conditions and medications',
@@ -743,7 +755,7 @@ export type Orientation = 'left' | 'top';
 const ANIM_MS = 320;
 /** Lane names in the collapsed strip. */
 const STRIP_NAME: Record<LaneId, string> = {
-  visits: 'Visits',
+  visits: 'Encounters',
   problems: 'Conditions, meds',
   cancer: 'Cancer',
   diagnostics: 'Pathology/radiology',
@@ -1395,10 +1407,11 @@ export function LifeTimeline({
     switch (m.shape) {
       case 'tick': {
         const hw = Math.max(3.5, Math.min(cs * 0.45, 10));
+        const dash = m.planned ? '2.5 2' : undefined;
         return vertical ? (
-          <line key={key} x1={cc - hw} x2={cc + hw} y1={t1} y2={t1} stroke={m.colour} strokeWidth={2.3} opacity={op} />
+          <line key={key} x1={cc - hw} x2={cc + hw} y1={t1} y2={t1} stroke={m.colour} strokeWidth={2.3} strokeDasharray={dash} opacity={op} />
         ) : (
-          <line key={key} x1={t1} x2={t1} y1={cc - hw} y2={cc + hw} stroke={m.colour} strokeWidth={2.3} opacity={op} />
+          <line key={key} x1={t1} x2={t1} y1={cc - hw} y2={cc + hw} stroke={m.colour} strokeWidth={2.3} strokeDasharray={dash} opacity={op} />
         );
       }
       case 'dot':
@@ -2200,6 +2213,11 @@ function TimelineKey({ onClose }: { onClose: () => void }) {
         </KeyItem>
         <KeyItem label="Emergency or inpatient">
           <span className="swatch" style={{ background: VISIT_COLOUR[2], width: 3, height: 12 }} />
+        </KeyItem>
+        <KeyItem label="Planned visit, not seen yet">
+          <svg width="4" height="12">
+            <line x1="2" x2="2" y1="0" y2="12" stroke={VISIT_COLOUR[1]} strokeWidth="2.3" strokeDasharray="2.5 2" opacity="0.55" />
+          </svg>
         </KeyItem>
         <KeyItem label="Immunisation">
           <span className="swatch" style={{ background: 'var(--c-vax)', borderRadius: 5 }} />

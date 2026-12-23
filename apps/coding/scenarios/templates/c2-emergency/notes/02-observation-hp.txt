@@ -1,0 +1,60 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+HOSPITALIST OBSERVATION HISTORY AND PHYSICAL
+
+Patient: LAKIN, KARLY      MRN: 34516427      DOB: 09/07/1953 (73 y)      Sex: F
+CSN: 9100000002      Status: Outpatient observation, ordered 12/02/2026 10:15
+Attending: Victor Hsu, MD, Hospital Medicine
+Date of service: 12/02/2026 10:40
+
+REASON FOR OBSERVATION
+Hypoxemia with exertion, fever and cough from suspected community-acquired pneumonia, for IV antibiotics and oxygen
+weaning.
+
+HISTORY OF PRESENT ILLNESS
+Ms. Lakin is a 73-year-old woman with hypertension, hyperlipidemia and a memory deficit since an ischemic stroke in
+1992 who developed a cough with yellow sputum 3 days ago, then fever to 101.4 F, fatigue and breathlessness walking to
+her mailbox. Her daughter, at the bedside, adds the history. In the ED: T 38.4, HR 104, RR 22, SpO2 91% on room air,
+88% when walking. WBC 12.8, lactate 1.4, creatinine 0.94, troponin and BNP normal. Chest x-ray read as a patchy
+opacity at the right base, early pneumonia versus atelectasis. She received ceftriaxone and azithromycin in the ED and
+feels a little better on 2 L of oxygen. She denies chest pain, leg swelling and hemoptysis.
+
+PAST MEDICAL HISTORY
+Hypertension. Hyperlipidemia. Ischemic stroke in 1992 with a residual memory deficit. Breast cancer in 2004, treated,
+no recurrence. Multiple small pulmonary nodules on CT in 2021, followed in Massachusetts. Pneumonia about 15 years ago,
+treated as an outpatient.
+
+MEDICATIONS
+Lisinopril 10 mg daily. Hydrochlorothiazide 25 mg daily. Simvastatin 10 mg daily.
+
+ALLERGIES
+No known drug allergies.
+
+SOCIAL HISTORY
+Moved from Framingham, Massachusetts in May 2026. Lives alone in an apartment in Charlotte; her daughter lives 10
+minutes away, fills her weekly pill box and checks on her every day. Never smoker. Rare wine.
+
+PHYSICAL EXAM
+T 37.9 C, HR 96, RR 20, BP 138/80, SpO2 94% on 2 L.
+General: Comfortable at rest.
+Lungs: Crackles at the right base, no wheezing, normal work of breathing.
+Cardiovascular: Regular rhythm, no murmur. No JVD. No edema.
+Neuro: Alert, oriented to person and place, at her baseline per her daughter. No focal deficit.
+
+ASSESSMENT AND PLAN
+1. Suspected community-acquired pneumonia, right base. Mild illness by severity scores (CURB-65 of 1 for age), not
+septic. Continue ceftriaxone 1 g IV daily and azithromycin. Follow blood cultures. Encourage incentive spirometry.
+2. Hypoxemia with exertion. Oxygen to keep SpO2 at 92% or higher, wean as tolerated, ambulatory oximetry before
+discharge.
+3. Fever and cough, symptomatic treatment with acetaminophen and guaifenesin.
+4. Hypertension, continue lisinopril and hydrochlorothiazide.
+5. Hyperlipidemia, continue simvastatin.
+6. Memory deficit after her 1992 ischemic stroke. Delirium precautions; discharge teaching and the medicine list go to
+her daughter, who manages her pill box.
+
+Status: Observation is appropriate. I expect she will need less than two midnights of hospital care; likely discharge
+in 24 to 36 hours once she is off oxygen with exertion.
+VTE prophylaxis: ambulating, low risk; enoxaparin not indicated for this short stay.
+Code status: Full code.
+
+Electronically signed by Victor Hsu, MD on 12/02/2026 at 12:15

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+rayfin/.deployments.json
+rayfin/.project.json
+.env*
+rayfin/rayfin.yml
+rayfin/.temp/
+rayfin/.lockfile.json
+rayfin/functions/src/config.generated.ts
+rayfin/functions/src/types.ts
+.DS_Store

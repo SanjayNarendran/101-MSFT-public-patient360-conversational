@@ -1,0 +1,24 @@
+# Only for builds that use apps/ as the context (the shared Copilot relay in apps/rcm/copilot/Dockerfile).
+*
+!rcm/
+rcm/*
+!rcm/copilot/
+rcm/copilot/*
+!rcm/copilot/Dockerfile
+!rcm/copilot/requirements.txt
+!rcm/copilot/server.py
+!rcm/copilot/tools.py
+!rcm/copilot/rules.py
+!rcm/copilot/explore_api.py
+!rcm/data/
+rcm/data/*
+!rcm/data/rcm.duckdb
+!dqm/
+dqm/*
+!dqm/copilot/
+dqm/copilot/*
+!dqm/copilot/tools.py
+!dqm/copilot/rules.py
+!dqm/data/
+dqm/data/*
+!dqm/data/dqm.duckdb

@@ -1,0 +1,122 @@
+/* The Worklist: a work queue in Patient 360's look (plain.css). */
+
+.pl-page.wl-wide { max-width: 1920px; }
+.wl-eyebrow { display: flex; align-items: center; gap: 8px; }
+.wl-body { margin-top: 26px; }
+
+.wl-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 22px; padding-bottom: 14px; }
+.wl-filter { display: flex; flex-direction: column; gap: 4px; }
+.wl-patient { min-width: 300px; }
+.wl-count { margin-left: auto; align-self: flex-end; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.wl-count b { color: var(--ink); font-weight: 600; }
+
+.wl-tbl { table-layout: fixed; }
+.wl-tbl col.c-encounter { width: 10.5%; }
+.wl-tbl col.c-claim { width: 8%; }
+.wl-tbl col.c-wrong { width: 25%; }
+.wl-tbl col.c-critical { width: 12.5%; }
+.wl-tbl col.c-pay { width: 9%; }
+.wl-tbl col.c-status { width: 11.5%; }
+.wl-tbl col.c-who { width: 9%; }
+.wl-tbl col.c-epic { width: 14.5%; }
+.wl-tbl td { overflow-wrap: anywhere; }
+.wl-tbl td.r { white-space: normal; }
+.wl-tbl td:first-child, .wl-tbl th:first-child { padding-left: 10px; }
+.wl-row { cursor: pointer; }
+.wl-row > td { transition: background-color 120ms linear; }
+.wl-row:hover > td, .wl-row.on > td { background: var(--surface); }
+.wl-row[aria-current='true'] > td { background: var(--surface); }
+.wl-row[aria-current='true'] .wl-sum { font-weight: 500; }
+/* The header stays on top while the queue scrolls. */
+.wl-tbl thead th { position: sticky; top: 0; z-index: 2; background: var(--bg); }
+/* A critical row: the Critical column says so, over a light tint, as in Patient 360's Coding tab. */
+.wl-row.crit > td { background: color-mix(in srgb, var(--c-alert) 4%, var(--bg)); }
+.wl-row.crit:hover > td, .wl-row.crit.on > td { background: color-mix(in srgb, var(--c-alert) 7%, var(--surface)); }
+
+/* Groups: a patient's shaded header, its episodes under it, indented, and space between patients. No cards. */
+:root.plain { --wl-bar: #ebe8de; --wl-band: #f2f0e9; }
+:root.plain[data-theme='dark'] { --wl-bar: #302f2b; --wl-band: #2a2926; }
+.wl-tbl tr.wl-gap > td { height: 18px; padding: 0; border: 0; background: transparent; }
+.wl-tbl tr.wl-pat > td { padding: 10px 10px 9px; background: var(--wl-bar); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); }
+.wl-tbl tr.wl-ep > td { padding: 7px 10px 7px 28px; background: var(--wl-band); border-bottom: 1px solid var(--line); }
+.wl-pat-in, .wl-ep-in { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
+.wl-pat-name { font-family: var(--font-display); font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; }
+.wl-ep-name { font-size: 13.5px; font-weight: 500; color: var(--ink); text-decoration: none; }
+a.wl-pat-name:hover, a.wl-ep-name:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.wl-ext { color: var(--ink-3); font-size: .85em; }
+.wl-ids { font-size: 12px; color: var(--ink-2); }
+.wl-ep-dates { font-size: 12.5px; color: var(--ink-2); }
+.wl-gcounts { font-size: 12.5px; color: var(--ink-2); }
+.wl-gcounts b { color: var(--ink); font-weight: 600; }
+.wl-gcounts b.wl-crit { color: var(--c-alert); }
+.wl-gcounts b.wl-urgent-n { color: var(--accent-ink); }
+.wl-gpay { margin-left: auto; font-size: 13px; }
+.wl-csn, .wl-claim { font-size: 12.5px; }
+.wl-saved { margin: 0 0 12px; padding: 8px 12px; border-left: 2px solid var(--accent); background: var(--well); font-size: 13px; }
+.wl-saved[hidden] { display: none; }
+.wl-acct { color: var(--ink-2); font-size: 12.5px; }
+.wl-crit { color: var(--c-alert); font-weight: 500; }
+.wl-soon { color: var(--c-alert) !important; }
+.wl-note { color: var(--c-alert) !important; }
+
+.wl-sum {
+  display: inline; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.wl-sum:hover { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.wl-caret { display: inline-block; width: 14px; color: var(--ink-3); }
+.wl-verbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.wl-verbs:empty { display: none; }
+/* An opened row lists every action with its buttons below, so the row's own buttons step aside. */
+.wl-row.on .wl-verbs { display: none; }
+.wl-reason + .wl-reason { margin-top: 2px; }
+
+/* The opened row: why, the references, the actions. */
+.wl-detail > td { background: var(--surface); padding: 4px 14px 18px 28px; border-bottom: 1px solid var(--line-strong); }
+.wl-d { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, .85fr); gap: 28px; }
+.wl-d-h { margin: 10px 0 6px; font-family: var(--font-display); font-size: 16px; font-weight: 500; }
+.wl-d p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.55; max-width: 72ch; }
+.wl-d-codes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+.wl-d-codes h4 { margin: 0 0 4px; font-weight: 500; }
+.wl-codes { margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.wl-codes li { padding: 2px 0; }
+.wl-codes-empty { font-size: 13px; }
+.wl-cites { margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.wl-cites li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); }
+.wl-cites li:first-child { border-top: 0; }
+.wl-cite-kind { font-size: 11.5px; color: var(--ink-3); padding-top: 1px; }
+.wl-quote { display: block; margin-top: 3px; color: var(--ink-2); font-style: italic; }
+.wl-cite-value { font-weight: 500; font-variant-numeric: tabular-nums; }
+.wl-cite-detail { display: block; margin-top: 2px; color: var(--ink-2); }
+.wl-src { font-size: 12px; color: var(--ink-3); }
+.wl-act { padding: 6px 0 10px; border-top: 1px solid var(--line); font-size: 13px; }
+.wl-act:first-of-type { border-top: 0; }
+.wl-p360 { margin-top: 10px; }
+
+.wl-foot { margin-top: 4px; }
+.wl-foot .pl-terms { margin-top: 10px; }
+
+/* Urgent: to do soon though not critical (the claim goes out tonight), in the accent, apart from critical's red. */
+.wl-urgent { color: var(--accent-ink) !important; }
+.wl-urgent b { font-weight: 600; }
+.wl-act-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+/* The query as the physician reads it: read before Approve. */
+.wl-query { margin: 8px 0 4px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); }
+.wl-query > summary { padding: 6px 10px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; }
+.wl-query-body { padding: 2px 12px 10px; font-size: 13px; line-height: 1.5; }
+.wl-query-body p { margin: 6px 0; }
+.wl-query-text { white-space: pre-wrap; }
+.wl-q-list { margin: 2px 0 6px; padding-left: 18px; }
+/* Technical details: closed under the plain story. */
+.wl-tech { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 8px; }
+.wl-tech > summary { font-size: 12.5px; color: var(--ink-2); cursor: pointer; }
+.wl-tech-kv { grid-template-columns: 170px 1fr; margin-top: 8px; font-size: 12px; }
+.wl-tech-kv dd { overflow-wrap: anywhere; }
+.wl-urgent-p { color: var(--accent-ink); }
+.wl-value { font-size: 13px; }
+
+/* Two approvals (a correction that raises payment): who approves next, in the accent, apart from critical's red. */
+.wl-second { margin: 4px 0 2px; padding: 6px 8px; border-left: 2px solid var(--accent); background: var(--well); color: var(--ink); font-size: 12.5px; }
+.wl-second-sub { color: var(--accent-ink) !important; }
+
+/* The findings sit under their episode's name; the header's first column lines up with them. */
+.wl-tbl tr.wl-row > td:first-child, .wl-tbl thead th:first-child { padding-left: 28px; }

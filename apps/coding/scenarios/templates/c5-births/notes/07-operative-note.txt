@@ -1,0 +1,61 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+OPERATIVE NOTE
+
+Patient: MORETZ, ALYSSA N      MRN: 88551098      DOB: 04/03/1999      CSN: 9100000005
+Date of surgery: 12/09/2026
+Surgeon: Lauren Castellano, MD      Assistant: Surgical first assistant, CST
+Anesthesia: Epidural extended for surgery (Owen Fairley, MD)
+
+PREOPERATIVE DIAGNOSES
+1. Intrauterine pregnancy at 37 weeks 3 days.
+2. Arrest of dilation.
+3. Preeclampsia with severe features.
+
+POSTOPERATIVE DIAGNOSES
+1. Same.
+2. Uterine atony with postpartum hemorrhage.
+
+PROCEDURE
+Primary low transverse cesarean delivery through a Pfannenstiel incision, two-layer hysterotomy closure.
+
+FINDINGS
+Live female infant from left occiput transverse position at 10:55, Apgars 8 and 9, weight 3,180 g, to the warmer with
+pediatrics. Clear amniotic fluid. Normal-appearing placenta, delivered intact with gentle traction at 10:58, three-vessel
+cord. Normal tubes and ovaries. Boggy uterus after delivery of the placenta.
+
+ESTIMATED BLOOD LOSS
+Quantitative blood loss 1,250 mL.
+
+DESCRIPTION OF PROCEDURE
+The patient was taken to the operating room at 10:30, where her epidural was dosed to a T4 level. She was placed supine
+with left uterine displacement and prepped and draped in the usual sterile fashion. Cefazolin 2 g and azithromycin 500 mg
+IV were given at 10:40. A timeout was completed. A Pfannenstiel skin incision was made at 10:48 and carried down to the
+fascia, which was incised transversely. The rectus muscles were separated in the midline and the peritoneum entered
+bluntly. A bladder blade was placed. A low transverse hysterotomy was made and extended bluntly. The fetal head was
+delivered atraumatically, followed by the body, at 10:55. The cord was clamped after 60 seconds and cut, and the infant
+was handed to pediatrics. Cord blood was collected.
+
+The placenta was delivered at 10:58. The uterus was then noted to be boggy with brisk bleeding from the lower segment
+and the hysterotomy despite oxytocin 30 units/500 mL running wide open. The uterus was exteriorized and bimanual
+massage started. Carboprost 250 mcg IM was given at 11:02, misoprostol 800 mcg per rectum at 11:12, and tranexamic acid
+1 g IV at 11:08. Methylergonovine was not given because of preeclampsia. Tone improved after a second dose of
+carboprost 250 mcg IM at 11:18, and by 11:25 the uterus was firm with minimal bleeding. No intrauterine balloon was
+needed. The hysterotomy was closed in two layers with 0 Vicryl and was hemostatic. The uterus was returned to the
+abdomen and the gutters were irrigated. The fascia was closed with 0 PDS and the skin with 4-0 Monocryl subcuticular
+suture at 11:48. Sponge, lap and needle counts were correct twice.
+
+Fibrinogen 298, platelets 132 and INR 1.0 at 11:10; no evidence of coagulopathy. Lowest blood pressure 104/62 with a
+heart rate of 118 at 11:10, recovered without vasopressors after 1,500 mL of lactated Ringer's.
+
+Uterine atony with postpartum hemorrhage, quantitative blood loss 1,250 mL, treated with uterine massage, oxytocin,
+carboprost x2, misoprostol and tranexamic acid. No blood products were given in the operating room.
+
+COMPLICATIONS
+Postpartum hemorrhage from uterine atony as above.
+
+DISPOSITION
+To PACU in stable condition at 11:52 with magnesium continuing. Hemoglobin in PACU. Infant to the mother-baby unit with
+skin-to-skin in recovery.
+
+Electronically signed by Lauren Castellano, MD on 12/09/2026 at 12:35

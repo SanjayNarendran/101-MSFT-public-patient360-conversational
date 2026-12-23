@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Quality Measures · Healthcare dQM on Microsoft Fabric</title>
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#FAF9F5" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/chat.css" />
+</head>
+<body>
+  <div class="page" id="page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#overview" aria-label="Digital Quality Measures, overview">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">Digital Quality Measures</span>
+          <span class="brand-sub">on Microsoft Fabric</span>
+        </a>
+        <div class="view-tabs" role="tablist" aria-label="Dashboard">
+          <a class="view-tab" role="tab" id="tab-overview" href="#overview" data-view="overview" aria-controls="view-overview">Overview</a>
+          <a class="view-tab" role="tab" id="tab-measures" href="#measures" data-view="measures" aria-controls="view-measures">Quality<span class="vt-more">&nbsp;measures</span></a>
+          <a class="view-tab" role="tab" id="tab-insights" href="#insights" data-view="insights" aria-controls="view-insights">Insights<span class="vt-more">&nbsp;and takeaways</span></a>
+          <a class="view-tab" role="tab" id="tab-ask" href="#ask" data-view="ask" aria-controls="view-ask">Ask<span class="vt-more">&nbsp;your data</span></a>
+          <span class="view-tab-ink" aria-hidden="true"></span>
+        </div>
+        <div class="actions">
+          <span class="source-id mono" id="sourceId" title="Illustrative quality measures built from synthetic records">Contoso Health · Synthetic</span>
+          <button type="button" class="qc-launch" id="qcLaunch" aria-controls="sideChat" aria-expanded="false" title="Quick chat: ask Copilot beside the dashboard">
+            <svg class="cp-mark" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M1 2h14v10H8l-5 3v-3H1zM3 4v6h2v1.5L7.5 10H13V4z" fill-rule="evenodd"/></svg>
+            <span>Quick chat</span>
+          </button>
+          <div class="seg" id="themeSeg" role="group" aria-label="Colour theme">
+            <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
+            <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+      </div>
+      <div class="section-bar" id="sectionBar">
+        <div class="section-bar-inner">
+          <nav class="chapter-pills" id="sectionBarPills" aria-label="Sections"></nav>
+          <a class="section-bar-name" id="sectionBarName" href="#measures"></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: OVERVIEW -->
+    <main id="view-overview" class="view ov" role="tabpanel" aria-labelledby="tab-overview" hidden>
+      <section class="hero ov-hero">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <h1 class="headline">Digital Quality Measures across seven Massachusetts hospitals</h1>
+            <p class="lede">Compare claims, structured records and notes across the seven fictional hospitals of <b>Contoso Health</b>. Review scores for 2019–2025 and open care gaps in 2026. Patients, evidence tiers (including NLP), equity differences and targets are simulated. These examples are not certified measures or clinical advice.</p>
+            <div class="ov-cta">
+              <a class="btn btn-ink btn-lg" href="#measures">Open the dashboard</a>
+              <a class="btn btn-lg" href="#insights">Read the insights</a>
+              <a class="btn btn-lg" href="#ask">Ask your data</a>
+            </div>
+          </div>
+          <dl class="hero-facts" id="ovFacts"></dl>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="ov-what-is-dqm">
+        <div class="doc-head">
+          <h2>What is a Digital Quality Measure (dQM)?</h2>
+          <p>A plain-English explanation of what this demo tracks and why hospitals care deeply about it.</p>
+        </div>
+        <div class="doc-body">
+          <div class="primer-grid">
+            <div class="primer-col">
+              <div class="primer-num">01 · THE OLD WAY</div>
+              <h3>Billing claims miss real clinical care</h3>
+              <p>Traditional quality report cards rely on insurance billing codes. A claim shows a patient saw a doctor, but rarely records their blood pressure number, an outside lab test, or a mammogram done at another clinic. Every spring, hospitals pay nurses to manually open thousands of charts to prove care was delivered.</p>
+            </div>
+            <div class="primer-col">
+              <div class="primer-num">02 · THE DIGITAL WAY (dQM)</div>
+              <h3>Automated rules read the full chart</h3>
+              <p>Digital Quality Measures (<b>CMS eCQMs</b> and <b>NCQA HEDIS ECDS</b>) run standardized computer logic (<b>FHIR / CQL</b>) directly over EHR vitals, lab feeds, imaging, and doctor notes (via <b>NLP</b> text reading). Scores update continuously instead of once after December 31.</p>
+            </div>
+            <div class="primer-col">
+              <div class="primer-num">03 · WHY IT MATTERS FOR PROVIDERS</div>
+              <h3>Revenue, safety, equity, and staff time</h3>
+              <p>Quality scores directly affect Medicare payments and hospital penalties (<b>CMS MIPS</b> and <b>CY 2026 Hospital IQR</b>), unlock Massachusetts health-equity incentives (<b>MassHealth AQEIP</b>), eliminate manual chart-review work, and identify overdue patients while clinics can still reach them.</p>
+            </div>
+          </div>
+          <div class="info-bar" style="margin-top:18px;margin-bottom:0">
+            <button type="button" class="info-toggle" data-info-toggle aria-expanded="false" aria-controls="ovGlossaryDrawer">
+              <span>More info · Plain-English glossary of all acronyms &amp; terms (12)</span>
+              <svg class="info-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </button>
+          </div>
+          <div class="info-drawer" id="ovGlossaryDrawer"><div>
+            <div class="info-panel" id="ovGlossaryBody"></div>
+          </div></div>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="ov-contents">
+        <div class="doc-head">
+          <h2>What is in the dashboard</h2>
+          <p>Four views sharing one isolated DQM database—from high-level hospital scores down to individual overdue patients and conversational AI.</p>
+        </div>
+        <div class="doc-body">
+          <div class="ov-tab">
+            <div class="ov-tab-head">
+              <h3><a href="#measures">Quality measures</a></h3>
+              <p>Eight numbered sections comparing how seven Massachusetts hospitals perform over time, how reading clinical notes closes care gaps without manual chart review, where hospital safety or health-equity gaps remain, and which 2026 patients need outreach now. Each section includes an expandable <b>More info</b> guide.</p>
+            </div>
+            <ol class="ov-sections" id="ovSections"></ol>
+          </div>
+          <div class="ov-tab">
+            <div class="ov-tab-head">
+              <h3><a href="#insights">Insights and takeaways</a></h3>
+              <p>A prioritized hospital action plan plus nine plain-English findings showing exactly which campuses and patient groups to focus on, which clinical owner should act, what steps to take next, and the expected measurable impact.</p>
+            </div>
+          </div>
+          <div class="ov-tab">
+            <div class="ov-tab-head">
+              <h3><a href="#ask">Ask your data</a></h3>
+              <p>Ask questions in plain English—or pick from 30 sample questions grouped by hospital leadership role—and GitHub Copilot queries the DQM database directly, draws inline charts, and answers beside any chart via right-click Quick chat.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="ov-data">
+        <div class="doc-head">
+          <h2>Where the data comes from</h2>
+          <p>Every patient in this demo is synthetic (Massachusetts EHR data with no real patient records). All DQM tables live in an isolated folder so existing apps stay untouched.</p>
+        </div>
+        <div class="doc-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Layer</th><th>Source</th><th>What it provides in plain terms</th><th>Sections</th></tr></thead>
+              <tbody>
+                <tr><td><b>Epic Clarity-style EHR</b><span class="ds-full">Synthetic patient records</span></td><td>Generated CSVs used for the <span class="mono">Bronze_Clarity</span> Delta tables</td><td>Visits, hospital stays, diagnoses, lab results, blood pressures and prescriptions (2019–2026)</td><td class="ov-secs">01–08</td></tr>
+                <tr><td><b>Clinical documents</b></td><td>Generated <span class="mono">Bronze_ClinicalDocuments</span> index and facts</td><td>Facts linked to synthetic notes, reports and scanned PDFs; simulated NLP results, not an extraction service</td><td class="ov-secs">02, 06, 07</td></tr>
+                <tr><td><b>Silver OMOP CDM v5.4</b></td><td>Local <span class="mono">Silver_OMOP</span> Parquet output</td><td>Checks how often clinical records have a mapped concept identifier</td><td class="ov-secs">06</td></tr>
+                <tr><td><b>Demo targets</b></td><td>Illustrative comparisons inspired by CMS, NCQA and MassHealth programs</td><td>Sample cutpoints, simplified CQL and FHIR examples. Not official specifications, benchmarks or submissions.</td><td class="ov-secs">01–08</td></tr>
+                <tr><td><b>Isolated DQM supplement</b><span class="ds-full">Separate layer in <span class="mono">apps/dqm/data/</span></span></td><td>Deterministic evaluation layer inside <span class="mono">apps/dqm/data/dqm.duckdb</span></td><td>Adds realistic evaluation coverage for sparse synthetic areas (mandatory 2026 inpatient safety <span class="mono">CMS506</span>, <span class="mono">CMS871</span>, <span class="mono">PC-07</span>; outside mammograms <span class="mono">CMS125</span>; depression screening <span class="mono">CMS2</span>; discharge-note med checks <span class="mono">HEDIS-MRP</span>) linked to real synthetic encounters without changing any base table</td><td class="ov-secs">02, 04, 07, 08</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="ov-fabric">
+        <div class="doc-head">
+          <h2>How it runs on Microsoft Fabric</h2>
+          <p>The quality dashboard reads the local build outputs of the same data pipeline as Patient 360.</p>
+        </div>
+        <div class="doc-body">
+          <dl class="ov-spec">
+            <div><dt>OneLake</dt><dd>The project writes the synthetic Epic-style tables directly to OneLake as Delta, alongside clinical documents and the standardized Silver OMOP tables.</dd></div>
+            <div><dt>Dashboard build</dt><dd><span class="mono">apps/dqm/build_dqm_data.py</span> reads local CSVs and Parquet files, then writes the quality evaluations to <span class="mono">apps/dqm/data/dqm.duckdb</span> and a dashboard snapshot to <span class="mono">apps/dqm/assets/data.js</span>.</dd></div>
+            <div><dt>Hosting</dt><dd>Run locally or publish the snapshot to Microsoft Fabric via Rayfin protected static hosting. Rebuild and republish to refresh the results.</dd></div>
+            <div><dt>Ask your data</dt><dd>GitHub Copilot uses read-only DuckDB tools on the local server or the optional Azure Container App relay shared with Revenue Cycle.</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: DIGITAL QUALITY MEASURES -->
+    <main id="view-measures" class="view" role="tabpanel" aria-labelledby="tab-measures" hidden>
+      <section id="measures" class="hero q-hero">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <h1 class="headline" id="headline">Compare the simulated quality measures</h1>
+            <p class="lede" id="lede"></p>
+            <div class="info-bar">
+              <button type="button" class="info-toggle" data-info-toggle aria-expanded="false" aria-controls="measGuideDrawer">
+                <span>More info · How to read this dashboard (Plain-English guide)</span>
+                <svg class="info-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+              </button>
+              <button type="button" class="info-toggle" data-info-toggle aria-expanded="false" aria-controls="measGlossaryDrawer">
+                <span>Acronyms &amp; terms (12)</span>
+                <svg class="info-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+              </button>
+            </div>
+            <div class="info-drawer" id="measGuideDrawer"><div>
+              <div class="info-panel">
+                <div class="info-cols">
+                  <div>
+                    <span class="info-col-label">Four key ideas to read every chart</span>
+                    <p><b>Care gap:</b> A recommended check, test, or medication a patient still needs—or that happened outside the hospital and wasn't captured on a billing claim.</p>
+                    <p><b>CMS p75 (75th percentile):</b> An illustrative target, not an official CMS cutpoint. Blue means a hospital meets it; orange means it trails.</p>
+                  </div>
+                  <div>
+                    <span class="info-col-label">Why scores jump &amp; why 4 measures say "lower is better"</span>
+                    <p><b>Three data tiers:</b> Moving from insurance claims alone → structured EHR labs &amp; vitals → automated text reading (NLP) of doctor notes and outside PDFs proves care already delivered without manual nurse chart review.</p>
+                    <p><b>Inverse measures:</b> Four metrics count unwanted harm (poor diabetes control <b>CMS122</b>, risky opioid combinations <b>CMS506</b>, severe hospital high blood sugar <b>CMS871</b>, childbirth complications <b>PC-07</b>), so a lower percentage is better.</p>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+            <div class="info-drawer" id="measGlossaryDrawer"><div>
+              <div class="info-panel" id="measGlossaryBody"></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="kpis" id="kpiStrip"></div>
+      </section>
+
+      <div class="q-layout">
+        <aside class="q-rail" aria-label="Filters and sections">
+          <div class="q-rail-inner">
+            <div class="q-rail-filters">
+              <div class="filter-pick" id="campusPickWrap">
+                <label for="campusSelect">Hospital</label>
+                <select id="campusSelect"></select>
+              </div>
+              <div class="filter-pick" id="yearPickWrap">
+                <label for="yearSelect">Period</label>
+                <select id="yearSelect"></select>
+              </div>
+            </div>
+            <span class="q-rail-label">Sections</span>
+            <ol class="q-toc" id="qToc"></ol>
+          </div>
+        </aside>
+
+        <div class="q-sections" id="qSections">
+          <!-- 01: Seven-year trends -->
+          <section class="chapter" id="sec-01" data-num="01" data-short="Seven-year trends" data-title="How do the twelve measures compare with the demo targets?" data-desc="Hover a chart to line up the same year across measures. Dashed grey curves show claims-only scores; blue (meets p75) or orange (trails p75) lines show full digital scores. The hollow 2026 dot represents the partial year." data-caveat="Right-click any measure panel to ask Copilot, or expand More info above the charts.">
+            <div class="chapter-head">
+              <div class="chapter-stick">
+                <div class="chapter-tag"><span class="chapter-tag-num">01</span><span>Seven-year trends</span></div>
+                <button type="button" class="chapter-act" aria-expanded="true"><span class="chapter-act-lbl">Hide</span><svg class="chapter-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+                <h2 class="chapter-title">How do the twelve measures compare with the demo targets?</h2>
+                <div class="chapter-lede"><div><p>Hover any chart to compare full multi-source dQM performance against legacy claims-only scoring and CMS 75th-percentile benchmarks from 2019 through 2026 YTD.</p></div></div>
+              </div>
+            </div>
+            <div class="chapter-body"><div class="chapter-inner">
+              <div class="fig">
+                <div class="card-head">
+                  <div>
+                    <div class="eyebrow">Fig 1 · 12 CMS eCQM &amp; NCQA HEDIS ECDS measures, 2019–2026 YTD</div>
+                    <h3 id="fig1Title">Annual performance across all seven Contoso Health campuses</h3>
+                    <p class="sub">Inverse measures (CMS122, CMS506, CMS871, PC-07) are labeled <i>lower is better</i>. Dashed horizontal rule marks CMS 75th percentile.</p>
+                  </div>
+                  <div class="legend-inline">
+                    <span><i class="sw line good"></i> Full dQM (meets p75)</span>
+                    <span><i class="sw line bad"></i> Full dQM (trails p75)</span>
+                    <span><i class="sw dash"></i> Claims-only baseline (dotted)</span>
+                    <span><i class="sw lift-band"></i> Shaded = multi-source lift</span>
+                    <span><i class="sw target"></i> CMS p75 target (horizontal)</span>
+                  </div>
+                </div>
+                <div class="sec-more-wrap">
+                  <button type="button" class="info-toggle" data-info-toggle aria-expanded="false" aria-controls="more-sec-01">
+                    <span>More info · Plain-English guide &amp; provider impact</span>
+                    <svg class="info-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                  </button>
+                  <div class="info-drawer" id="more-sec-01"><div><div class="info-panel"><div class="info-cols">
+                    <div><span class="info-col-label">In plain English</span><p>Each small chart tracks one standard healthcare quality check (such as blood pressure control <b>CMS165</b> or colorectal screening <b>CMS130</b>) from 2019 through 2026. The dashed grey line shows what the hospital's score looked like using only insurance billing claims; the solid blue or orange line shows the real score once full EHR data and doctor notes are read. The hollow 2026 dot is year-to-date progress before December 31.</p></div>
+                    <div><span class="info-col-label">Why it matters for the hospital</span><p>Medicare (<b>CMS</b>) and health plans (<b>NCQA HEDIS</b>) tie bonus payments and penalties to whether a hospital beats the 75th-percentile benchmark (<b>p75</b>, dashed horizontal line). Seeing all 12 measures side by side immediately highlights the three orange measures trailing target before the year closes.</p></div>
+                  </div></div></div></div>
+                </div>
+                <div class="multiples" id="chartTrends"></div>
+                <p class="fig-note" id="fig1Note"></p>
+              </div>
+            </div></div>
+          </section>
+
+          <!-- 02: Multi-source & NLP lift -->
+          <section class="chapter" id="sec-02" data-num="02" data-short="Multi-source &amp; NLP lift" data-title="Clinical notes, scanned PDFs, and ECDS feeds close gaps that claims and structured orders miss" data-desc="Compare claims, structured records and simulated note or outside evidence." data-caveat="Switch between rate lift (percentage points) and care gaps closed (measure evaluations).">
+            <div class="chapter-head">
+              <div class="chapter-stick">
+                <div class="chapter-tag"><span class="chapter-tag-num">02</span><span>Multi-source &amp; NLP lift</span></div>
+                <button type="button" class="chapter-act" aria-expanded="true"><span class="chapter-act-lbl">Hide</span><svg class="chapter-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+                <h2 class="chapter-title">Clinical notes, scanned PDFs, and ECDS feeds close gaps that claims and structured orders miss</h2>
+                <div class="chapter-lede"><div><p>Compare Claims-only, Structured EHR/Labs, and Full Multi-Source dQM (+ Unstructured Note/PDF NLP &amp; ECDS) side by side.</p></div></div>
+              </div>
+            </div>
+            <div class="chapter-body"><div class="chapter-inner">
+              <div class="fig">
+                <div class="card-head">
+                  <div>
+                    <div class="eyebrow">Fig 2 · Attribution by data source tier</div>
+                    <h3 id="fig2Title">How EHR feeds and unstructured note NLP lift measured quality</h3>
+                    <p class="sub">Each track moves from legacy claims (open circle) through structured EHR/labs (grey marker) to full multi-source dQM including NLP &amp; ECDS (solid marker).</p>
+                  </div>
+                  <div class="seg" id="liftModeSeg" role="group" aria-label="Lift metric">
+                    <button type="button" data-lift-mode="rate" aria-pressed="true">Rate (%)</button>
+                    <button type="button" data-lift-mode="patients" aria-pressed="false">Patients closed</button>
+                  </div>
+                </div>
+                <div class="legend-inline" style="margin-bottom:10px">
+                  <span><i class="sw neutral"></i> Tier 1: Claims / CPT-II only</span>
+                  <span><i class="sw ink"></i> Tier 2: + Structured EHR &amp; Labs</span>
+                  <span><i class="sw good"></i> Tier 3: + Unstructured Notes, PDFs &amp; ECDS (NLP)</span>
+                </div>
+                <div class="sec-more-wrap">
+                  <button type="button" class="info-toggle" data-info-toggle aria-expanded="false" aria-controls="more-sec-02">
+                    <span>More info · Plain-English guide &amp; provider impact</span>
+                    <svg class="info-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                  </button>
+                  <div class="info-drawer" id="more-sec-02"><div><div class="info-panel"><div class="info-cols">
+                    <div><span class="info-col-label">In plain English</span><p>Each horizontal track shows how a hospital's score improves when software looks beyond billing claims (open circle) into structured EHR labs and vitals (dark dot), and finally into free-text doctor notes, discharge summaries, scanned PDFs, and outside clinic records via <b>NLP</b> and <b>ECDS</b> (blue dot). Switch to <b>Patients closed</b> to see the exact headcount recovered.</p></div>
+                    <div><span class="info-col-label">Why it matters for the hospital</span><p>Comparing evidence tiers shows where review of clinical notes or outside records could change a measurement. The additional evidence is simulated; the demo does not perform NLP on clinical text.</p></div>
+                  </div></div></div></div>
+                </div>
+                <div class="chart" id="chartLift"></div>
+                <p class="fig-note" id="fig2Note"></p>
+              </div>
+            </div></div>
+          </section>
+
+          <!-- 03: Massachusetts Hospital Benchmarking -->
+          <section class="chapter" id="sec-03" data-num="03" data-short="Hospital benchmarking" data-title="Compare Contoso Health campuses with the same target" data-desc="Pick a measure to compare campuses. Click a campus row to filter the dashboard to that hospital." data-caveat="The shaded band spans the illustrative 50th to 75th percentile; the solid vertical line marks the target.">
+            <div class="chapter-head">
+              <div class="chapter-stick">
+                <div class="chapter-tag"><span class="chapter-tag-num">03</span><span>Hospital benchmarking</span></div>
+                <button type="button" class="chapter-act" aria-expanded="true"><span class="chapter-act-lbl">Hide</span><svg class="chapter-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+                <h2 class="chapter-title">Compare Contoso Health campuses with the same target</h2>
+                <div class="chapter-lede"><div><p>Compare all seven Massachusetts campuses against national CMS 50th, 75th, and 90th percentile benchmarks.</p></div></div>
+              </div>
+            </div>
+            <div class="chapter-body"><div class="chapter-inner">
+              <div class="fig">
+                <div class="card-head">
+                  <div>
+                    <div class="eyebrow">Fig 3 · Seven Contoso Health campuses vs. CMS / NCQA percentiles</div>
+                    <h3 id="fig3Title">Campus ranking and CMS benchmark bands</h3>
+                    <p class="sub">Select a measure below. Click any hospital bar to focus the dashboard on that campus.</p>
+                  </div>
+                  <div class="legend-inline">
+                    <span><i class="sw band"></i> CMS 50th–75th pct band</span>
+                    <span><i class="sw good"></i> Meets p75</span>
+                    <span><i class="sw bad"></i> Trails p75</span>
+                  </div>
+                </div>
+                <div class="sec-more-wrap">
+                  <button type="button" class="info-toggle" data-info-toggle aria-expanded="false" aria-controls="more-sec-03">
+                    <span>More info · Plain-English guide &amp; provider impact</span>
+                    <svg class="info-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                  </button>
+                  <div class="info-drawer" id="more-sec-03"><div><div class="info-panel"><div class="info-cols">
+                    <div><span class="info-col-label">In plain English</span><p>This compares all seven Massachusetts hospitals against national U.S. benchmarks (<b>p50</b> is the national average; <b>p75</b> is the top 25%; <b>p90</b> is the top 10%). Blue dots meet or beat the top-25% target; orange dots fall short. Click any hospital row to filter the entire dashboard to that campus.</p></div>
+                    <div><span class="info-col-label">Why it matters for the hospital</span><p>Large health systems combine flagship academic hospitals in Boston with smaller regional and rural hospitals. Pinpointing which specific campuses lag—and on which exact measures—lets leadership share workflows and resources where they make the biggest difference.</p></div>
+                  </div></div></div></div>
+                </div>
+                <div class="chips" id="benchChips"></div>
+                <div class="chart" id="chartBench"></div>
+                <p class="fig-note" id="fig3Note"></p>
+              </div>
+            </div></div>
+          </section>
+
+          <!-- 04: CY 2026 Hospital IQR & Care Transitions -->
+          <section class="chapter" id="sec-04" data-num="04" data-short="CY 2026 Hospital IQR" data-title="Inpatient safety and post-discharge checks" data-desc="Compare three simulated safety measures with 30-day post-discharge medication checks." data-caveat="CMS506, CMS871, and PC-07 track harms, so lower percentages are better.">
+            <div class="chapter-head">
+              <div class="chapter-stick">
+                <div class="chapter-tag"><span class="chapter-tag-num">04</span><span>CY 2026 Hospital IQR</span></div>
+                <button type="button" class="chapter-act" aria-expanded="true"><span class="chapter-act-lbl">Hide</span><svg class="chapter-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+                <h2 class="chapter-title">Inpatient safety and post-discharge checks</h2>
+                <div class="chapter-lede"><div><p>Inpatient safety and care-transition digital measures across seven Massachusetts hospitals.</p></div></div>
+              </div>
+            </div>
+            <div class="chapter-body"><div class="chapter-inner">
+              <div class="fig">
+                <div class="card-head">
+                  <div>
+                    <div class="eyebrow">Fig 4 · Mandatory CY 2026 Hospital IQR eCQMs &amp; 30-day transitions</div>
+                    <h3 id="fig4Title">Inpatient safety matrix across seven campuses</h3>
+                    <p class="sub">Each cell shows the campus rate and comparison against the CMS 75th-percentile benchmark. Orange highlights campuses needing immediate inpatient stewardship.</p>
+                  </div>
+                </div>
+                <div class="sec-more-wrap">
+                  <button type="button" class="info-toggle" data-info-toggle aria-expanded="false" aria-controls="more-sec-04">
+                    <span>More info · Plain-English guide &amp; provider impact</span>
+                    <svg class="info-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                  </button>
+                  <div class="info-drawer" id="more-sec-04"><div><div class="info-panel"><div class="info-cols">
+                    <div><span class="info-col-label">In plain English</span><p><b>Hospital IQR</b> is Medicare's mandatory hospital safety report card. The first three columns count hospital safety risks (so <b>lower is better</b>): <b>CMS506</b> tracks patients sent home with risky overlapping opioid/sedative prescriptions; <b>CMS871</b> tracks dangerous blood-sugar spikes (>300) during a hospital stay; <b>PC-07</b> tracks serious childbirth complications. The fourth column (<b>HEDIS-MRP</b>, higher is better) tracks whether a clinician checked a patient's home vs. hospital medications within 30 days of going home.</p></div>
+                    <div><span class="info-col-label">Why it matters for the hospital</span><p>Starting in 2026, Medicare expands mandatory electronic reporting to eight hospital safety measures—failing compliance cuts a hospital's annual Medicare inpatient payment rate. Tracking these continuously lets inpatient pharmacists and safety teams intervene before a patient is discharged.</p></div>
+                  </div></div></div></div>
+                </div>
+                <div class="table-wrap" id="iqrMatrixWrap"></div>
+                <p class="fig-note" id="fig4Note"></p>
+              </div>
+            </div></div>
+          </section>
+
+          <!-- 05: Health Equity & MassHealth AQEIP -->
+          <section class="chapter" id="sec-05" data-num="05" data-short="Health equity &amp; AQEIP" data-title="Compare simulated differences between groups" data-desc="These synthetic scenarios illustrate how system averages can hide differences between groups. They do not describe real populations." data-caveat="Groups with fewer than 10 denominator patients in the selected filter are suppressed to avoid small-cell distortion.">
+            <div class="chapter-head">
+              <div class="chapter-stick">
+                <div class="chapter-tag"><span class="chapter-tag-num">05</span><span>Health equity &amp; AQEIP</span></div>
+                <button type="button" class="chapter-act" aria-expanded="true"><span class="chapter-act-lbl">Hide</span><svg class="chapter-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+                <h2 class="chapter-title">Compare simulated differences between groups</h2>
+                <div class="chapter-lede"><div><p>Disparity dot-plot across Race &amp; Ethnicity cohorts aligned with MassHealth AQEIP Domain 2 reporting.</p></div></div>
+              </div>
+            </div>
+            <div class="chapter-body"><div class="chapter-inner">
+              <div class="fig">
+                <div class="card-head">
+                  <div>
+                    <div class="eyebrow">Fig 5 · MassHealth AQEIP equity stratification (Race &amp; Ethnicity)</div>
+                    <h3 id="fig5Title">Percentage-point disparity spread across priority measures</h3>
+                    <p class="sub">Each horizontal track spans from the lowest-performing to highest-performing demographic group; hover any dot for denominator size and rate.</p>
+                  </div>
+                  <div class="legend-inline">
+                    <span><i class="sw good"></i> White (Non-Hispanic)</span>
+                    <span><i class="sw bad"></i> Black</span>
+                    <span><i class="sw fig"></i> Hispanic or Latino</span>
+                    <span><i class="sw olive"></i> Asian</span>
+                  </div>
+                </div>
+                <div class="sec-more-wrap">
+                  <button type="button" class="info-toggle" data-info-toggle aria-expanded="false" aria-controls="more-sec-05">
+                    <span>More info · Plain-English guide &amp; provider impact</span>
+                    <svg class="info-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                  </button>
+                  <div class="info-drawer" id="more-sec-05"><div><div class="info-panel"><div class="info-cols">
+                    <div><span class="info-col-label">In plain English</span><p>Instead of showing one overall average for all patients, each row splits the measure score by patient race and ethnicity. A wider horizontal line means a bigger gap between the highest-performing group and the lowest-performing group (measured in percentage points, <b>pp</b>).</p></div>
+                    <div><span class="info-col-label">Why it matters for the hospital</span><p>Massachusetts Medicaid's <b>MassHealth AQEIP</b> program (and Joint Commission accreditation) ties significant hospital and ACO funding directly to measuring and narrowing racial and ethnic disparities in care—making equity tracking both a clinical mission and a major financial priority.</p></div>
+                  </div></div></div></div>
+                </div>
+                <div class="chart" id="chartEquity"></div>
+                <p class="fig-note" id="fig5Note"></p>
+              </div>
+            </div></div>
+          </section>
+
+          <!-- 06: FHIR / CQL Logic & Data Readiness -->
+          <section class="chapter" id="sec-06" data-num="06" data-short="FHIR/CQL &amp; readiness" data-title="FHIR and CQL examples with data-readiness checks" data-desc="Read a simplified rule and check how often the input records have mapped identifiers in Silver OMOP." data-caveat="Python computes the measures. The CQL is illustrative and is not executed.">
+            <div class="chapter-head">
+              <div class="chapter-stick">
+                <div class="chapter-tag"><span class="chapter-tag-num">06</span><span>FHIR/CQL &amp; readiness</span></div>
+                <button type="button" class="chapter-act" aria-expanded="true"><span class="chapter-act-lbl">Hide</span><svg class="chapter-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+                <h2 class="chapter-title">FHIR and CQL examples with data-readiness checks</h2>
+                <div class="chapter-lede"><div><p>Inspect computable CQL &amp; FHIR MeasureReport output beside live OMOP/AQEIP data quality checks.</p></div></div>
+              </div>
+            </div>
+            <div class="chapter-body"><div class="chapter-inner">
+              <div class="sec-more-wrap">
+                <button type="button" class="info-toggle" data-info-toggle aria-expanded="false" aria-controls="more-sec-06">
+                  <span>More info · Plain-English guide to FHIR, CQL, OMOP &amp; NCQA DAV</span>
+                  <svg class="info-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                </button>
+                <div class="info-drawer" id="more-sec-06"><div><div class="info-panel"><div class="info-cols">
+                  <div><span class="info-col-label">In plain English</span><p><b>Left side (Fig 6A):</b> Shows the exact automated rule (<b>CQL</b>) and standardized output file (<b>FHIR MeasureReport</b>) that calculates each measure, plus a funnel tracing how many patients qualify, get excluded, and pass at each data tier.<br/><b>Right side (Fig 6B):</b> A pre-flight data health check (<b>NCQA DAV</b> over the <b>OMOP</b> clinical model) verifying that hospital codes, demographics, and lab values are clean enough for auditors to trust.</p></div>
+                  <div><span class="info-col-label">Why it matters for the hospital</span><p>Historically, every hospital IT team hand-coded quality rules from 100-page PDF manuals—leading to errors and audit disputes. Standardized <b>FHIR / CQL</b> rules run identically across systems, and passing <b>NCQA DAV</b> data validation lets payers accept a health system's electronic records without manual chart audits.</p></div>
+                </div></div></div></div>
+              </div>
+              <div class="bento">
+                <div class="fig span-6">
+                  <div class="card-head">
+                    <div>
+                      <div class="eyebrow">Fig 6A · Computable specification &amp; live population funnel</div>
+                      <h3 id="cqlTitle">FHIR QI-Core 6.0 / CQL Inspector</h3>
+                      <p class="sub" id="cqlSub">Select a measure to inspect its population funnel and computable definition.</p>
+                    </div>
+                    <div class="seg" id="specViewSeg" role="group" aria-label="Specification view">
+                      <button type="button" data-spec-view="cql" aria-pressed="true">CQL Logic</button>
+                      <button type="button" data-spec-view="fhir" aria-pressed="false">FHIR MeasureReport</button>
+                    </div>
+                  </div>
+                  <div class="filter-pick" style="margin-bottom:10px">
+                    <label for="cqlMeasureSelect">Measure</label>
+                    <select id="cqlMeasureSelect"></select>
+                  </div>
+                  <div class="funnel-steps" id="cqlFunnel"></div>
+                  <pre class="cql-box" id="cqlCode"></pre>
+                </div>
+
+                <div class="fig span-6">
+                  <div class="card-head">
+                    <div>
+                      <div class="eyebrow">Fig 6B · NCQA DAV &amp; OHDSI OMOP Data Readiness</div>
+                      <h3>Conformance, completeness, and plausibility checks</h3>
+                      <p class="sub" id="readinessSub">Live validation gates across Silver OMOP, Clarity EHR, and clinical documents.</p>
+                    </div>
+                  </div>
+                  <div class="table-wrap" id="readinessTableWrap"></div>
+                </div>
+              </div>
+            </div></div>
+          </section>
+
+          <!-- 07: Prospective 2026 YTD Care-Gap Worklist -->
+          <section class="chapter" id="sec-07" data-num="07" data-short="2026 care-gap worklist" data-title="2026 patients with open care gaps" data-desc="Review the priority sample and see which gaps may already be documented in a note." data-caveat="All patient names and MRNs are synthetic.">
+            <div class="chapter-head">
+              <div class="chapter-stick">
+                <div class="chapter-tag"><span class="chapter-tag-num">07</span><span>2026 care-gap worklist</span></div>
+                <button type="button" class="chapter-act" aria-expanded="true"><span class="chapter-act-lbl">Hide</span><svg class="chapter-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+                <h2 class="chapter-title">2026 patients with open care gaps</h2>
+                <div class="chapter-lede"><div><p>Actionable patient-level worklist for primary care outreach and automated NLP chart review.</p></div></div>
+              </div>
+            </div>
+            <div class="chapter-body"><div class="chapter-inner">
+              <div class="sec-more-wrap">
+                <button type="button" class="info-toggle" data-info-toggle aria-expanded="false" aria-controls="more-sec-07">
+                  <span>More info · Plain-English guide &amp; provider impact</span>
+                  <svg class="info-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                </button>
+                <div class="info-drawer" id="more-sec-07"><div><div class="info-panel"><div class="info-cols">
+                  <div><span class="info-col-label">In plain English</span><p>Instead of waiting until next year to look backward, this live <b>2026 Year-to-Date (YTD)</b> worklist names specific synthetic patients who are currently overdue for screenings, labs, or follow-up visits right now. Blue badges mark patients who already have an uncoded note or PDF on file that <b>NLP</b> review may close without an extra clinic visit; orange badges need patient outreach. Click any row to open the patient's chart summary.</p></div>
+                  <div><span class="info-col-label">Why it matters for the hospital</span><p>Turns quality measurement from a rear-view compliance chore into daily patient care. Care navigators can prioritize high-need patients with 5–7 open gaps at once, improving patient outcomes and lifting the hospital's 2026 scores before the December 31 cutoff.</p></div>
+                </div></div></div></div>
+              </div>
+              <div class="card explorer-card">
+                <div class="explorer-controls">
+                  <div class="search">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.2 3.2"/></svg>
+                    <input type="search" id="gapSearch" placeholder="Search patient, MRN, PCP, or campus…" />
+                  </div>
+                  <div class="filter-pick">
+                    <label for="gapMeasureFilter" style="min-width:auto">Measure</label>
+                    <select id="gapMeasureFilter"></select>
+                  </div>
+                  <label class="check-label"><input type="checkbox" class="check" id="gapNlpOnly" /> NLP-reviewable note on file</label>
+                  <span class="ex-count" id="gapCount"></span>
+                </div>
+                <div class="table-wrap">
+                  <table class="ex-table" id="gapTable">
+                    <thead>
+                      <tr>
+                        <th>Patient &amp; MRN</th>
+                        <th>Campus &amp; PCP</th>
+                        <th>Demographics</th>
+                        <th class="c">Open gaps</th>
+                        <th>Measures due (2026 YTD)</th>
+                        <th class="c">NLP note</th>
+                      </tr>
+                    </thead>
+                    <tbody id="gapTbody"></tbody>
+                  </table>
+                </div>
+                <div class="pager">
+                  <span id="gapPageInfo"></span>
+                  <button type="button" class="btn" id="gapPrev">Previous</button>
+                  <button type="button" class="btn" id="gapNext">Next</button>
+                </div>
+              </div>
+            </div></div>
+          </section>
+
+          <!-- 08: Measure Directory & Crosswalk -->
+          <section class="chapter" id="sec-08" data-num="08" data-short="Measure directory" data-title="Full directory mapping all 12 measures across Medicare (CMS eCQM), health plans (HEDIS ECDS), and MassHealth AQEIP" data-desc="Search and filter every quality measure with its official regulatory codes, eligible patient count (Denom), Claims vs. Full dQM scores, national top-25% benchmark (CMS p75), and data provenance." data-caveat="Right-click any measure row to ask Copilot for a deeper campus, equity, or year-over-year breakdown.">
+            <div class="chapter-head">
+              <div class="chapter-stick">
+                <div class="chapter-tag"><span class="chapter-tag-num">08</span><span>Measure directory</span></div>
+                <button type="button" class="chapter-act" aria-expanded="true"><span class="chapter-act-lbl">Hide</span><svg class="chapter-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+                <h2 class="chapter-title">Complete regulatory crosswalk across CMS eCQMs, NCQA HEDIS ECDS, and MassHealth AQEIP</h2>
+                <div class="chapter-lede"><div><p>Full measure specification, multi-source lift, and benchmark directory.</p></div></div>
+              </div>
+            </div>
+            <div class="chapter-body"><div class="chapter-inner">
+              <div class="sec-more-wrap">
+                <button type="button" class="info-toggle" data-info-toggle aria-expanded="false" aria-controls="more-sec-08">
+                  <span>More info · Plain-English guide &amp; regulatory crosswalk</span>
+                  <svg class="info-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                </button>
+                <div class="info-drawer" id="more-sec-08"><div><div class="info-panel"><div class="info-cols">
+                  <div><span class="info-col-label">In plain English</span><p>A searchable reference directory of all 12 quality measures in this demo—showing each measure's plain name, its Medicare (<b>CMS</b>) and health-plan (<b>HEDIS</b>) codes, how many patients qualify (<b>Denom</b>), the Claims vs. Full dQM score, the gain (<b>Lift</b>), the national top-25% goal (<b>CMS p75</b>), and where the data comes from.</p></div>
+                  <div><span class="info-col-label">Why it matters for the hospital</span><p>A single patient visit often has to be reported to Medicare, commercial insurers, and MassHealth under different program names. One unified digital quality layer calculates each clinical measure once and feeds every regulatory program consistently.</p></div>
+                </div></div></div></div>
+              </div>
+              <div class="card explorer-card">
+                <div class="explorer-controls">
+                  <div class="search">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.2 3.2"/></svg>
+                    <input type="search" id="dirSearch" placeholder="Filter by CMS ID, HEDIS, domain, program…" />
+                  </div>
+                  <div class="chips" id="dirDomainChips"></div>
+                  <span class="ex-count" id="dirCount"></span>
+                </div>
+                <div class="table-wrap">
+                  <table class="ex-table" id="dirTable">
+                    <thead>
+                      <tr>
+                        <th>Measure &amp; ID</th>
+                        <th>Programs</th>
+                        <th class="r">Denom</th>
+                        <th class="r">Claims</th>
+                        <th class="r">Full dQM</th>
+                        <th class="r">Lift</th>
+                        <th class="r">CMS p75</th>
+                        <th>Data provenance</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dirTbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 3: INSIGHTS AND TAKEAWAYS -->
+    <main id="view-insights" class="view" role="tabpanel" aria-labelledby="tab-insights" hidden>
+      <section class="hero ins-hero">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <h1 class="headline">Nine findings and a concrete action plan for hospital leadership</h1>
+            <p class="lede">Explore four possible priorities, then review each finding with its owner and next steps. The cases, evidence and targets are simulated. Expand <b>More info</b> under any finding for background.</p>
+            <div class="info-bar" style="margin-bottom:0">
+              <button type="button" class="info-toggle" data-info-toggle aria-expanded="false" aria-controls="insGlossaryDrawer">
+                <span>More info · Plain-English glossary of acronyms &amp; terms (12)</span>
+                <svg class="info-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+              </button>
+            </div>
+            <div class="info-drawer" id="insGlossaryDrawer"><div>
+              <div class="info-panel" id="insGlossaryBody"></div>
+            </div></div>
+          </div>
+        </div>
+      </section>
+      <section class="ins-plan" id="insPlan" aria-label="Hospital priority action summary"></section>
+      <div class="ins-body">
+        <aside class="ins-toc" aria-label="Findings">
+          <span class="ins-toc-label">Findings</span>
+          <ol id="insToc"></ol>
+        </aside>
+        <div class="ins-findings" id="insFindings"></div>
+      </div>
+    </main>
+
+    <!-- TAB 4: ASK YOUR DATA (COPILOT SDK) -->
+    <main id="view-ask" class="view ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+      <div class="ask-hero">
+        <div class="ask-band">
+          <div class="ask-band-top">
+            <h1 class="headline">Ask your data</h1>
+            <div class="ask-cta">
+              <div class="ask-account" id="askAccount"></div>
+            </div>
+          </div>
+          <div class="ask-roles" id="askRoles" role="tablist" aria-label="Role"></div>
+        </div>
+      </div>
+
+      <div id="askOfflineBanner" class="ask-unavailable" hidden>
+        <b>Copilot server is not connected.</b> Start the local Copilot server to ask questions and draw live D3 figures:
+        <code>.venv/bin/python apps/dqm/copilot/server.py</code> then open <code>http://127.0.0.1:8772/#ask</code>.
+      </div>
+
+      <div class="ask-shell" id="askShell">
+        <aside class="ask-side" id="askSide" aria-label="Saved chats">
+          <div class="hs-in">
+            <div class="hs-head">
+              <span class="hs-label">Saved chats</span>
+              <div class="hs-tools">
+                <button type="button" class="sc-icon" id="hsHideBtn" title="Hide chat list" aria-label="Hide chat list">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M6 2.5v11"/></svg>
+                </button>
+              </div>
+            </div>
+            <button type="button" class="hs-new" id="hsNewBtn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg>
+              <span>New chat</span>
+            </button>
+            <div class="hs-search">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3 3"/></svg>
+              <input type="search" id="hsSearch" placeholder="Filter chats…" />
+            </div>
+            <div class="hs-tree" id="hsTree"></div>
+          </div>
+        </aside>
+
+        <div class="hs-rail" id="hsRail">
+          <button type="button" class="sc-icon" id="hsShowBtn" title="Show saved chats" aria-label="Show saved chats">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M6 2.5v11"/></svg>
+          </button>
+          <button type="button" class="sc-icon" id="hsRailNewBtn" title="New chat" aria-label="New chat">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg>
+          </button>
+        </div>
+
+        <div class="ask-main">
+          <div class="ask-body">
+            <div class="ask-fold" id="askStart">
+              <div class="ask-fold-in">
+                <p class="ask-start-label" id="askStartLabel">Sample questions for Chief Quality Officer</p>
+                <div class="q-chips is-right" id="askSamples"></div>
+              </div>
+            </div>
+            <div class="ask-log" id="askLog"></div>
+          </div>
+
+          <div class="ask-dock" id="askDock">
+            <div class="ask-gate" id="askGate" hidden></div>
+            <div class="chat-models" id="askModels"></div>
+            <div class="chat-box" id="askComposer">
+              <textarea id="askInput" rows="1" placeholder="Ask about digital quality measures, NLP gap closure, hospital benchmarks, equity spreads, or 2026 care gaps…"></textarea>
+              <div class="chat-box-foot">
+                <button type="button" class="btn btn-ink" id="askSendBtn">Ask</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <h4>About this demonstration</h4>
+          <p>All clinical records are synthetic Massachusetts EHR data (Synthea Coherent Data Set reshaped into Epic Clarity, Silver OMOP CDM v5.4, PACS imaging, and clinical documents). No real patient health information appears anywhere in this application.</p>
+        </div>
+        <div>
+          <h4>Illustrative results only</h4>
+          <p>The cutpoints, scenarios, CQL and FHIR examples are for education. They do not reproduce official measure specifications. Do not use them for care decisions, payment, accreditation or reporting.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DOCKED QUICK CHAT SIDE PANEL -->
+  <aside class="side-chat" id="sideChat" aria-label="Quick chat" tabindex="-1">
+    <div class="sc-resize" id="scResize" title="Drag to resize; double-click to reset"></div>
+    <div class="sc-head">
+      <span class="sc-title">
+        <svg class="cp-mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1 2h14v10H8l-5 3v-3H1zM3 4v6h2v1.5L7.5 10H13V4z" fill-rule="evenodd"/></svg>
+        Quick chat
+      </span>
+      <div class="sc-actions">
+        <button type="button" class="sc-icon" id="scNewBtn" title="New quick chat" aria-label="New quick chat">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg>
+        </button>
+        <button type="button" class="sc-icon" id="scExpandBtn" title="Open in full Ask your data tab" aria-label="Open in Ask your data">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9.5 2.5h4v4M13.5 2.5 8.5 7.5M6.5 13.5h-4v-4M2.5 13.5l5-5"/></svg>
+        </button>
+        <button type="button" class="sc-icon" id="scCloseBtn" title="Hide Quick chat" aria-label="Hide Quick chat">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sc-meta" id="scMeta"></div>
+    <div class="sc-body" id="scBody">
+      <div class="sc-ctx" id="scCtx" hidden></div>
+      <div class="sc-log" id="scLog"></div>
+      <div id="scSuggestions" style="margin-top:12px"></div>
+    </div>
+    <div class="sc-dock">
+      <div class="chat-models" id="scModels"></div>
+      <div class="chat-box" id="scComposer">
+        <textarea id="scInput" rows="1" placeholder="Ask about what is on screen…"></textarea>
+        <div class="chat-box-foot">
+          <button type="button" class="btn btn-ink" id="scSendBtn">Ask</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT-CLICK ASK COPILOT POPUP -->
+  <div class="qc-pop" id="qcPop" hidden role="dialog" aria-label="Ask Copilot">
+    <div class="qc-pop-head">
+      <span class="qc-title">
+        <svg class="cp-mark" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M1 2h14v10H8l-5 3v-3H1zM3 4v6h2v1.5L7.5 10H13V4z" fill-rule="evenodd"/></svg>
+        Ask Copilot
+      </span>
+      <button type="button" class="sc-icon" id="qcPopClose" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+    <div class="qc-pop-body">
+      <div class="sc-ctx" id="qcPopCtx" style="padding-top:0;border-bottom:0;margin-bottom:10px"></div>
+      <div class="q-chips" id="qcPopChips" style="margin-bottom:0"></div>
+    </div>
+    <div class="qc-pop-dock">
+      <div class="chat-box">
+        <textarea id="qcPopInput" rows="1" placeholder="Ask your own question…"></textarea>
+        <div class="chat-box-foot">
+          <button type="button" class="btn btn-ink" id="qcPopSend">Ask</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <script src="assets/vendor/d3.min.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/overview.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/insights.js"></script>
+  <script src="assets/js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH PINECREST MEDICAL CENTER
+HOSPITALIST PROGRESS NOTE
+
+Patient: BERNHARD, STANLEY      MRN: 24245484      CSN: 9100000001
+Hospital day 2      Date of service: 11/24/2026 09:20
+Attending: Meera Raghavan, MD, Hospital Medicine
+
+SUBJECTIVE
+Seen at the bedside with his wife this morning. He does not remember coming to the ED yesterday. He feels "beat up"
+but less short of breath. Cough still productive. Right-sided chest pain is better. Ate a few bites of breakfast.
+Overnight he was restless and disoriented, CAM-ICU positive at 2000 and 0200 per nursing. Febrile to 38.6 at
+midnight, none since.
+
+OBJECTIVE
+Vitals: T 37.6 C (Tmax 38.6), HR 92, RR 20, BP 118/70, SpO2 95% on 2 L. Urine output 1,150 mL over 12 hours.
+General: Awake, alert, conversant, much clearer than yesterday.
+Lungs: Crackles at the right base, improved air entry. Normal work of breathing.
+Cardiovascular: Regular, no murmur.
+Abdomen: Soft, nontender.
+Extremities: No edema.
+Neuro: Oriented to person, place and date. Attentive, follows commands. CAM-ICU negative this morning. No focal deficit.
+
+Labs this morning: WBC 16.2, Hgb 10.1, platelets 171. Na 136, K 4.8, BUN 88, creatinine 6.62, glucose 186.
+Lactate 1.4.
+Micro: Blood cultures no growth at 18 hours. Sputum Gram stain: many PMNs, moderate gram-positive diplococci.
+Sputum culture pending.
+
+ASSESSMENT AND PLAN
+73-year-old man with sepsis from right lower lobe community-acquired pneumonia, improving on day 2 of antibiotics.
+
+Sepsis due to right lower lobe pneumonia, improving. Lactate cleared. Continue ceftriaxone 2 g IV daily and
+azithromycin 500 mg daily (switch azithromycin to oral today). Follow blood and sputum cultures.
+
+Acute metabolic encephalopathy due to sepsis. CAM-ICU positive overnight per nursing, CAM negative this morning and
+oriented x3. Continue delirium precautions, keep the room lit during the day, avoid sedating medications.
+
+Acute kidney injury, improving, on chronic kidney disease stage 4. Creatinine 7.40 to 6.62 with IV fluids, good urine
+output, lungs clear of fluid. Continue lactated Ringer's at 75 mL/hr for another 12 hours, then saline lock if eating
+and drinking. Hold amlodipine. Renally dose medications.
+
+Mild hypoxemia from pneumonia. Down to 2 L, wean as tolerated.
+
+Type 2 diabetes mellitus with hyperglycemia, on insulin at home. Glucose 140s to 180s on the low-dose sliding scale.
+Keep holding insulin 70/30.
+
+Anemia of chronic kidney disease, hemoglobin 10.1 with hemodilution. No bleeding.
+
+Coronary artery disease, stable. Continue clopidogrel and simvastatin.
+
+VTE prophylaxis: heparin. Diet: renal, carbohydrate-consistent. Disposition: home with wife when off oxygen, tolerating
+oral antibiotics and creatinine back near his baseline, likely 2 to 3 more days.
+
+Electronically signed by Meera Raghavan, MD on 11/24/2026 at 12:10

@@ -1,0 +1,130 @@
+/* Account list on Operations (assets/js/worklist.js), under the Pipeline and Agent actions tabs and shared by both. */
+.ops-wl-band { margin-top: 30px; }
+.ops-worklist { min-height: 120px; }
+.wl-wait { margin: 0; color: var(--muted); font-size: 13px; }
+
+.wl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+.wl-head-t { flex: 1 1 360px; min-width: 0; }
+.wl-title { margin: 0; font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.wl-sub { margin: 3px 0 0; color: var(--text-2); font-size: 12.5px; line-height: 1.45; }
+.wl-tools { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
+.wl-pick label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.wl-pick select { min-width: 0; max-width: 250px; }
+
+/* Steps: a checklist of the twelve steps, grouped by phase */
+.wl-pop { position: relative; }
+.wl-pop > summary { list-style: none; user-select: none; }
+.wl-pop > summary::-webkit-details-marker { display: none; }
+.wl-pop > summary.has-value { border-color: var(--text); font-weight: 500; }
+.wl-pop > summary .ic:last-child { width: 12px; height: 12px; transition: transform .15s; }
+.wl-pop[open] > summary .ic:last-child { transform: rotate(180deg); }
+.wl-pop-body {
+  position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; width: 310px; max-height: 440px; overflow: auto; padding: 8px 12px 10px;
+  border: 1px solid var(--border-strong); border-radius: 4px; background: var(--bg);
+}
+.wl-pop-h { margin: 10px 0 2px; color: var(--accent-strong); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.wl-pop-h:first-child { margin-top: 2px; }
+.wl-pop-i { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 4px 0; color: var(--text); font-size: 13px; cursor: pointer; }
+.wl-pop-i small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.wl-pop-i input, .wl-c-sel input { width: 14px; height: 14px; margin: 0; accent-color: var(--text); cursor: pointer; }
+.wl-pop-foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+
+/* The filters in force, each removable */
+.wl-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.wl-chips.is-empty { color: var(--muted); font-size: 12.5px; }
+.wl-chip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 440px; height: 26px; padding: 0 8px; border: 1px solid var(--text); border-radius: 3px;
+  background: var(--bg); color: var(--text); font: 400 12.5px var(--font); cursor: pointer;
+}
+.wl-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wl-chip .ic { flex: none; width: 12px; height: 12px; }
+.wl-chip .ic:last-child { color: var(--muted); }
+.wl-chip:hover .ic:last-child { color: var(--text); }
+.wl-chip.is-act { border-color: var(--accent); color: var(--accent-strong); }
+.wl-chip.is-act .ic:first-child { color: var(--accent-strong); }
+.wl-clear { padding: 0 4px; border: 0; background: none; color: var(--text-2); font: 400 12.5px var(--font); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.wl-clear:hover { color: var(--text); }
+
+/* One step selected: its flag, ages and the queue line */
+.wl-step { margin-top: 10px; }
+.wl-step .pl-drill-flag { margin-top: 0; }
+.wl-lists { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.wl-lists .q-chip { margin: 0; }
+.wl-lists .q-chip.on { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+/* Selection bar */
+.wl-selwrap { margin-top: 12px; }
+.wl-selwrap:empty { display: none; }
+.wl-selbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 8px 10px 8px 12px; border: 1px solid var(--text); border-radius: 4px; background: var(--surface-2); font-size: 13px; }
+.wl-sel-n { white-space: nowrap; }
+.wl-sel-n b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.wl-sel-what { flex: 1 1 300px; color: var(--text-2); line-height: 1.4; }
+.wl-sel-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.wl-reject { margin-top: 8px; }
+.wl-msg { display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 10px; border-left: 2px solid var(--text); color: var(--text); font-size: 13px; line-height: 1.4; }
+.wl-msg .ic { flex: none; width: 14px; height: 14px; }
+
+/* The list: a table that scrolls both ways, its header held at the top, the selection and the account held at the left
+   and the suggested action at the right. Long text ends in an ellipsis and shows in full on hover. */
+.wl-scroll { margin-top: 12px; max-height: max(480px, calc(100dvh - var(--bar-h) - 110px)); overflow: auto; border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border); scrollbar-width: thin; }
+.wl-table { width: 100%; min-width: 1840px; table-layout: fixed; }
+.wl-table th.wl-c-sel { width: 30px; }
+.wl-table th[data-col="id"] { width: 118px; }
+.wl-table th[data-col="mrn"] { width: 92px; }
+.wl-table th[data-col="patient"] { width: 150px; }
+.wl-table th[data-col="csn"] { width: 108px; }
+.wl-table th[data-col="claim"] { width: 168px; }
+.wl-table th[data-col="hospital"] { width: 150px; }
+.wl-table th[data-col="payer"] { width: 120px; }
+.wl-table th[data-col="where"] { width: 250px; }
+.wl-table th[data-col="days"] { width: 56px; }
+.wl-table th[data-col="amount"] { width: 112px; }
+.wl-table th[data-col="act"] { width: 300px; }
+.data-table.compact.wl-table td { overflow: hidden; text-overflow: ellipsis; }
+.wl-table thead th { position: sticky; top: 0; z-index: 2; background: var(--bg); box-shadow: inset 0 -1px 0 var(--border-strong); }
+.wl-table th.wl-c-sel, .wl-table td.wl-c-sel { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+.wl-table th[data-col="id"], .wl-table td.wl-c-id { position: sticky; left: 30px; z-index: 1; background: var(--bg); box-shadow: inset -1px 0 0 var(--border); }
+.wl-table thead th.wl-c-sel, .wl-table thead th[data-col="id"] { z-index: 3; }
+.wl-link { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.wl-link:hover, .wl-link:focus-visible { color: var(--accent-strong); text-decoration-color: currentColor; }
+.wl-dim { margin-left: 6px; color: var(--muted); font-family: var(--font); font-size: 11px; }
+.data-table.compact.wl-table th.wl-c-sel, .data-table.compact.wl-table td.wl-c-sel { width: 30px; padding: 0 0 0 6px; }
+.wl-c-sel label { display: flex; align-items: center; justify-content: center; min-height: 26px; cursor: pointer; }
+.wl-table tbody tr[data-k] { cursor: pointer; }
+.wl-table tbody tr[data-k]:hover td, .wl-table tbody tr[data-k]:focus-visible td { background: var(--surface-2); }
+.wl-table tbody tr.is-sel td { background: color-mix(in srgb, var(--text) 7%, var(--bg)); }
+.wl-table tbody tr[data-k]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.data-table.compact.wl-table th, .data-table.compact.wl-table td { padding-left: 8px; padding-right: 8px; }
+.wl-table td.wl-wide { color: var(--text-2); }
+.wl-stepname { margin-right: 6px; color: var(--text); }
+.wl-table td.mono { font-family: var(--font-mono); font-size: 12px; }
+
+/* Suggested action: what the agent prepared for the account and where it stands, held at the right edge */
+.wl-table th:last-child, .wl-table td.wl-c-act { position: sticky; right: 0; box-shadow: inset 1px 0 0 var(--border); }
+.wl-table tbody td.wl-c-act { z-index: 1; background: var(--bg); }
+.wl-table thead th:last-child { z-index: 3; }
+.data-table.compact.wl-table td.wl-c-act { padding-top: 3px; padding-bottom: 3px; }
+.wl-act { display: inline-flex; align-items: center; gap: 5px; padding: 0 6px 0 5px; border: 1px solid var(--border-strong); border-radius: 3px; color: var(--text); font-size: 12px; line-height: 1.45; }
+.wl-act .ic { flex: none; width: 12px; height: 12px; color: var(--accent-strong); }
+.wl-act.is-running { border-color: var(--accent); color: var(--accent-strong); }
+.wl-act.is-sent { border-color: var(--text); }
+.wl-act.is-sent .ic { color: var(--text); }
+.wl-act.is-rejected { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.wl-act.is-rejected .ic { color: var(--muted); }
+.wl-due { margin-left: 6px; color: var(--muted); font-size: 11.5px; }
+.wl-due.is-soon { color: var(--accent-strong); font-weight: 600; }
+.wl-acts { display: grid; gap: 3px; }
+.wl-act-line { display: flex; align-items: center; min-width: 0; white-space: nowrap; }
+.wl-none { color: var(--faint); font-size: 12px; }
+
+.wl-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 30px; margin-top: 8px; color: var(--text-2); font-size: 12.5px; }
+.wl-count { margin-right: auto; font-variant-numeric: tabular-nums; }
+.wl-cap { flex-basis: 100%; color: var(--muted); }
+
+/* Agent actions: the group whose accounts the list shows */
+.ac-gbtns { display: flex; gap: 8px; margin-left: auto; align-self: center; }
+.ac-gbtns .ac-gall { margin-left: 0; }
+.ac-gshow.is-on { border-color: var(--accent); color: var(--accent-strong); }
+.ac-group.is-listed .ac-gname { color: var(--accent-strong); }
+.ac-subj .ac-part { font-weight: 600; color: var(--text); }
+.ac-acct [data-ac="show"] { display: none; }

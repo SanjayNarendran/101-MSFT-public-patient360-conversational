@@ -1,0 +1,31 @@
+id: healthcare-dqm
+name: healthcare-dqm
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+    password:
+      enabled: false
+    allowedRedirectUris:
+      - http://localhost:5179
+      - http://127.0.0.1:5179
+  data:
+    enabled: false
+  staticHosting:
+    enabled: true
+    folder: dist
+    buildCommand: npm run build
+    indexDocument: index.html
+    assetAccess: protected
+  storage:
+    enabled: false
+  functions:
+    enabled: true
+    buildCommand: npm run build
+    auth:
+      type: application
+secrets:
+  - name: CHAT_TICKET_KEY
+    description: Signs short-lived tickets for the shared Copilot relay

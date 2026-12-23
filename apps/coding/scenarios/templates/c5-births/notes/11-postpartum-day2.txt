@@ -1,0 +1,25 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+POSTPARTUM PROGRESS NOTE
+
+Patient: MORETZ, ALYSSA N      MRN: 88551098      CSN: 9100000005
+Date of service: 12/11/2026 08:00
+Provider: Lauren Castellano, MD, Obstetrics and Gynecology
+Postpartum day 2 after primary low transverse cesarean delivery
+
+SUBJECTIVE
+Feels much better since the transfusion yesterday. Walking in the hall without dizziness. Pain controlled. Breastfeeding
+with lactation support.
+
+OBJECTIVE
+T 36.9 C, HR 88, BP 138/88 (131-140/86-89 since the afternoon of 12/10 on nifedipine), RR 16.
+Fundus firm, lochia light. Incision clean, dry and intact. No edema of the calves.
+Labs: hemoglobin 9.3 at 16:00 yesterday after 1 unit of red cells, 9.1 this morning.
+
+ASSESSMENT AND PLAN
+Postpartum day 2, recovering well.
+1. Hemoglobin stable at 9.1 after the transfusion. Continue ferrous sulfate.
+2. Preeclampsia with severe features, blood pressure controlled on nifedipine ER 30 mg daily. Magnesium completed.
+3. Routine postpartum care. Plan discharge tomorrow with a blood pressure check in clinic within 72 hours of discharge.
+
+Electronically signed by Lauren Castellano, MD on 12/11/2026 at 08:35

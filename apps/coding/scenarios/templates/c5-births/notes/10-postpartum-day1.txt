@@ -1,0 +1,34 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+POSTPARTUM PROGRESS NOTE
+
+Patient: MORETZ, ALYSSA N      MRN: 88551098      CSN: 9100000005
+Date of service: 12/10/2026 07:30
+Provider: Lauren Castellano, MD, Obstetrics and Gynecology
+Postpartum day 1 after primary low transverse cesarean delivery
+
+SUBJECTIVE
+Lightheaded when she sat up this morning. Incision pain controlled with oral medicines. Breastfeeding well. No headache,
+no visual changes, no chest pain or shortness of breath. Passing flatus.
+
+OBJECTIVE
+T 37.2 C, HR 112 at rest, BP 152/100 at 07:00 (144-152/87-100 overnight), RR 16, SpO2 98% on room air.
+Lungs clear. Fundus firm 1 cm below the umbilicus. Lochia moderate. Incision clean, dry and intact. Calves soft and
+nontender. Reflexes 2+.
+Intake 2,480 mL, urine output 1,285 mL over 24 hours.
+Labs at 05:10: hemoglobin 8.4 (11.2 on admission, 9.7 in PACU), hematocrit 25.1, platelets 136, creatinine 0.76,
+AST 38, ALT 33.
+
+ASSESSMENT AND PLAN
+27-year-old G1 now para 1, postpartum day 1 after primary cesarean for arrest of dilation, delivery complicated by
+postpartum hemorrhage from uterine atony (QBL 1,250 mL).
+
+1. Hemoglobin 8.4 after the hemorrhage, with tachycardia to 112-118 and lightheadedness on sitting. Will transfuse
+1 unit of packed red blood cells; risks, benefits and alternatives discussed and she consents. Repeat hemoglobin 4 hours
+after the transfusion. Start ferrous sulfate 325 mg daily.
+2. Preeclampsia with severe features. BP 150s/100. Start nifedipine extended release 30 mg daily. Magnesium until 10:55,
+24 hours after delivery. Labs stable, no HELLP.
+3. Postpartum care: Foley out after magnesium stops, advance diet, ambulate with assistance, SCDs, lactation support.
+Enoxaparin 40 mg daily starting this evening for VTE prophylaxis after cesarean with preeclampsia and hemorrhage.
+
+Electronically signed by Lauren Castellano, MD on 12/10/2026 at 08:20

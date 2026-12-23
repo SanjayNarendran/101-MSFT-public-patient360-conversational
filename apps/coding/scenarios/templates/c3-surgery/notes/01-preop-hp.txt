@@ -1,0 +1,52 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH OAKFIELD MEDICAL CENTER
+PREOPERATIVE HISTORY AND PHYSICAL
+
+Patient: COLLIER, BRET      MRN: 37050507      DOB: 02/18/1959 (67 y)      Sex: M
+CSN: 9100000003      Date of surgery: 11/12/2026      Setting: Hospital outpatient surgery
+Surgeon: Gregory Lindqvist, MD, Orthopaedic Surgery
+Date of service: 11/12/2026 06:50 (interval update to the office H&P of 10/29/2026)
+
+HISTORY OF PRESENT ILLNESS
+67-year-old man who twisted his right knee while pivoting during a pickleball game in late August 2026. Since then he
+has had medial joint line pain, swelling after activity and catching with deep squats. Six weeks of physical therapy
+and a corticosteroid injection on 09/17/2026 gave only short relief. MRI of the right knee on 10/14/2026 showed a
+complex tear of the posterior horn of the medial meniscus and focal high-grade cartilage loss on the medial femoral
+condyle. He wishes to proceed with arthroscopy.
+
+PAST MEDICAL HISTORY
+Emphysema, on fluticasone-salmeterol, no exacerbation in the past year, walks 2 miles a day. Ischemic stroke in 2005
+without residual deficits. Colon cancer in 2024, treated with surgery, no recurrence. Hyperlipidemia.
+
+PAST SURGICAL HISTORY
+Colon resection, 2024. No problems with anesthesia.
+
+MEDICATIONS
+Fluticasone-salmeterol 250/50 one inhalation twice daily (dose taken this morning). Simvastatin 10 mg daily. Naproxen
+220 mg as needed (last dose 11/05/2026).
+
+ALLERGIES
+No known drug allergies.
+
+SOCIAL HISTORY
+Retired machinist. Moved from North Andover, Massachusetts to Oakfield in August 2026. Former smoker, about 35
+pack-years, quit in 2005. Drinks socially. Married.
+
+REVIEW OF SYSTEMS
+Negative for fever, chest pain, recent cough or wheezing, recent illness and calf pain.
+
+PHYSICAL EXAM
+BP 132/84, HR 72, SpO2 95% on room air, weight 94 kg, BMI 28.1.
+Heart regular. Lungs with mildly decreased breath sounds at both bases, no wheezing.
+Right knee: Small effusion. Tender at the medial joint line. Positive McMurray test medially. Full extension, flexion
+to 120 degrees. Stable to varus and valgus stress, negative Lachman. Neurovascularly intact.
+
+ASSESSMENT
+Right knee medial meniscus tear, symptomatic despite conservative treatment. Emphysema, stable.
+
+PLAN
+Right knee arthroscopy with partial medial meniscectomy and possible chondroplasty. Risks, benefits and alternatives
+discussed, including infection, stiffness, blood clots, persistent pain and the possibility of future arthritis. He
+wishes to proceed. Consent signed. Site marked. No interval change since the office visit of 10/29/2026.
+
+Electronically signed by Gregory Lindqvist, MD on 11/12/2026 at 07:02

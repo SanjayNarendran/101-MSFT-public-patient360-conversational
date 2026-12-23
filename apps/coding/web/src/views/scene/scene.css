@@ -1,0 +1,296 @@
+/* The core scene: the gap river, the agent's flight strips beside it, and the words that ride on both.
+   Colours only from tokens.css. Hairlines, radii 3 to 4 px, no shadows. */
+
+.sc-root {
+  --strips-w: 30rem;
+  position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--strips-w); gap: var(--gut);
+  transition: opacity var(--dur-slow) var(--ease);
+}
+
+/* On this view the leak drawer takes the strips' column, above the horizon, so the horizon never narrows. */
+.stage.v-scene .side { bottom: calc(var(--strip-h) + 2 * var(--gut)); }
+.stage.v-scene[data-panel="on"] .strip { right: var(--gut); }
+
+/* The river ------------------------------------------------------------------------------------------------------------ */
+.sc-river { position: relative; display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-width: 0; min-height: 0; }
+.sc-head {
+  display: flex; align-items: center; gap: var(--sp-4); min-width: 0; padding: 0 0 var(--sp-2) 0;
+  border-bottom: 1px solid var(--border); margin-bottom: var(--sp-1);
+}
+.sc-head .legend { flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; overflow: hidden; }
+.sc-head .spacer { flex: 1; }
+.sc-head .tag { flex: none; }
+/* While the playhead is back in time, the river says so */
+.sc-asof-tag { flex: none; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text); padding: .12rem .45rem; border: 1px solid var(--text-2); border-radius: var(--radius-sm); white-space: nowrap; }
+.sc-asof-tag[hidden] { display: none; }
+/* The hospital spine: a hairline strip over the river */
+.sc-spine { position: relative; height: 1.87rem; margin: 0 0 2px; }
+.sc-spine-c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sc-spine-tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sc-river-draw { position: relative; min-height: 0; transform-origin: 0 0; }
+.sc-river-draw.cam { transition: transform .75s var(--ease), opacity .5s ease; }
+.sc-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sc-words { position: absolute; inset: 0; pointer-events: none; }
+
+/* The springs: each setting, its encounters and its gap */
+.sc-set { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-end; text-align: right; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.sc-set.on { opacity: 1; }
+.sc-set.on.off { opacity: 0; }
+.sc-set .t { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-title); line-height: 1.15; color: var(--text); }
+.sc-set .n { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); line-height: 1.35; white-space: nowrap; }
+.sc-set .n .tot { color: var(--text-2); }
+/* A leak pointed at: each setting says its share of it, in the leak's colour; a strip pointed at lights its setting. */
+.sc-set.share .gap { color: var(--text-2); }
+.sc-set.share[data-tone="up"] .gap { color: var(--blue); }
+.sc-set.share[data-tone="down"] .gap { color: var(--accent); }
+.sc-set.lit .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+/* What the settings' figures are, over their column */
+.sc-inflow { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-end; text-align: right; pointer-events: none; }
+.sc-inflow .k { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .04em; text-transform: uppercase; color: var(--faint); line-height: 1.2; }
+.sc-inflow .v { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title); line-height: 1.25; color: var(--text-2); }
+
+/* Where each leak lands: a figure (two when it goes both ways), a title and a line of detail */
+.sc-card {
+  position: absolute; left: 0; top: 0; display: grid; grid-template-columns: 5.9rem minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: var(--sp-2);
+  align-items: baseline; text-align: left; padding: .3rem .5rem .3rem .55rem; margin: 0; border: 0; border-left: 2px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; pointer-events: auto; opacity: 0;
+  transition: opacity .45s ease, background-color var(--dur-quick) ease, border-color var(--dur) var(--ease);
+}
+.sc-card.on { opacity: 1; }
+.sc-card.on.dim { opacity: .62; }
+.sc-card.on.dim .sub { color: var(--text-2); }
+.sc-card.quiet, .sc-card.on.quiet { opacity: 0; pointer-events: none; }
+.sc-card .figs { grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: flex-end; align-self: start; }
+.sc-card .fig { display: block; min-height: 1em; font-family: var(--font-display); font-weight: 600; font-size: 1.62rem; line-height: 1; letter-spacing: -.01em; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.sc-card .fig2 { display: block; margin-top: .2rem; font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sc-card .fig2[hidden], .sc-card .cond[hidden] { display: none; }
+.sc-card .tt { grid-column: 2; font-size: var(--fs-body); font-weight: 500; line-height: 1.18; }
+.sc-card .cond { grid-column: 2; font-size: var(--fs-small); color: var(--blue); line-height: 1.3; margin-top: .1rem; text-decoration: underline dashed; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.sc-card .sub { grid-column: 2; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); line-height: 1.35; margin-top: .12rem; }
+.sc-card [data-dir="up"] { color: var(--blue); }
+.sc-card [data-dir="down"] { color: var(--accent); }
+.sc-card [data-dir="neutral"] { color: var(--text-2); }
+.sc-card.d-clean { cursor: default; }
+.sc-card.d-clean .fig { color: var(--text-2); font-size: 1.4rem; }
+.sc-card.d-clean .tt { color: var(--text-2); }
+.sc-caption { position: absolute; left: 0; bottom: 2px; max-width: 44rem; font-family: var(--font-mono); font-size: var(--fs-label); line-height: 1.45; color: var(--faint); }
+.sc-card.open { background: var(--surface-2); }
+.sc-card.sel { border-left-color: var(--text); background: var(--surface-2); }
+.sc-card.d-up.sel { border-left-color: var(--blue); }
+.sc-card.d-down.sel { border-left-color: var(--accent); }
+.sc-card:focus-visible { outline-offset: -1px; }
+/* The leaks with nothing in this measure, on one line under the column of figures */
+.sc-quiet { position: absolute; left: 0; top: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; padding: .35rem .5rem 0 .55rem; border-top: 1px solid var(--border); font-size: var(--fs-small); color: var(--text-2); pointer-events: auto; }
+.sc-quiet[hidden] { display: none; }
+.sc-quiet .k { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .04em; text-transform: uppercase; color: var(--faint); }
+.sc-quiet button { padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.sc-quiet button:hover, .sc-quiet button.on { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
+.sc-quiet button small { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); }
+
+/* The as-of note on the river, next to the claims priced on superseded weights */
+.sc-asof {
+  position: absolute; pointer-events: none; opacity: 0; transition: opacity .4s ease; font-size: var(--fs-small); color: var(--text-2);
+  line-height: 1.35; max-width: 17rem; padding-left: var(--sp-2); border-left: 1px solid var(--border-strong);
+}
+.sc-asof.on { opacity: 1; }
+.sc-asof b { color: var(--text); font-weight: 500; }
+.sc-asof .ver { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); display: block; margin-top: .15rem; }
+.sc-asof .ver.cn { color: var(--blue); }
+
+/* While the camera flies into an encounter, everything but the river fades */
+.cam-out { opacity: 0 !important; transition: opacity .35s ease; pointer-events: none; }
+
+/* The camera's still copy of the river: it rides on the stage itself while the route changes under it, shrinking into
+   the stage's top-right corner, where it rings once on the encounter's leak band and fades */
+.sc-river-draw.sc-ghost {
+  position: absolute; z-index: 9; margin: 0; pointer-events: none; outline: 0 solid transparent; background-color: transparent;
+  transition: transform .75s var(--ease), opacity .5s ease, background-color .6s ease, outline-color .6s ease;
+}
+.sc-river-draw.sc-ghost.small { background-color: var(--panel); outline-color: var(--border-strong); }
+.sc-ghost .sc-words { transition: opacity .3s ease; }
+.sc-ghost.small .sc-words { opacity: 0; }
+
+/* The agent's flight strips ---------------------------------------------------------------------------------------------- */
+.sc-strips {
+  position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--panel); overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius); transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+}
+.sc-strips-head { flex: none; padding: 14px 16px 10px; border-bottom: 1px solid var(--border); }
+.sc-strips-head h2 { display: flex; align-items: center; gap: .55rem; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-panel); line-height: 1.1; }
+.sc-strips-head .meta { margin-top: .35rem; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); line-height: 1.4; }
+.sc-strips-body { position: relative; flex: 1; min-height: 0; overflow: hidden auto; scrollbar-width: none; padding: 2px 12px 6px; }
+.sc-strips-body::-webkit-scrollbar { display: none; }
+/* The foot of the list at rest: it ends on a strip's edge and says how many strips are further down. */
+.sc-more { flex: none; margin: 0 12px; padding: .3rem 2px .45rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text-2); visibility: hidden; }
+.sc-more.on { visibility: visible; }
+.sc-gh { display: flex; align-items: center; gap: var(--sp-2); margin: 12px 2px 7px; }
+.sc-gh .eyebrow { color: var(--text-2); }
+.sc-gh .n { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.2rem; padding: 0 .3rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text); }
+.sc-gh .note { margin-left: auto; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sc-empty, .sc-held { margin: 0 2px 8px; font-size: var(--fs-small); color: var(--text-2); line-height: 1.4; }
+
+.sc-fs {
+  display: grid; grid-template-columns: 4.1rem minmax(0, 1fr); margin-bottom: 6px; background: var(--bg);
+  border: 1px solid var(--border); border-left: 3px solid var(--st-idle); border-radius: var(--radius-sm);
+  transition: transform .6s var(--ease), border-color var(--dur) var(--ease), background-color var(--dur-quick) ease;
+}
+.sc-fs:hover { background: var(--surface-2); }
+.sc-fs.rx-open { background: var(--surface-2); border-top-color: var(--text-2); border-right-color: var(--text-2); border-bottom-color: var(--text-2); }
+/* A strip the agent just drafted drops in at the top of its group, once. */
+.sc-fs.arrive { animation: sc-arrive .7s var(--ease) both; }
+@keyframes sc-arrive { from { opacity: 0; transform: translateY(-12px); } }
+.sc-fs.s-info { border-left-color: var(--st-info); }
+.sc-fs.s-ok { border-left-color: var(--st-ok); }
+.sc-fs.s-fail { border-left-color: var(--st-fail); }
+.sc-fs.s-warn { border-left-color: var(--st-warn); }
+.sc-fs.g-veto { border-left-color: var(--blue); }
+.sc-fs .l { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; padding: 9px 0 9px 10px; border-right: 1px solid var(--border); }
+.sc-fs .l .rx-btn { margin-top: auto; padding: .1rem 0; font-size: var(--fs-label); font-family: var(--font-mono); color: var(--text-2); border: 0; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.sc-fs .l .rx-btn:hover { background: transparent; color: var(--text); }
+.sc-fs.rx-open .l .rx-btn { color: var(--text); text-decoration-color: currentColor; }
+.sc-fs .tm { display: flex; flex-direction: column; font-family: var(--font-mono); font-size: var(--fs-small); color: var(--text); white-space: nowrap; line-height: 1.25; }
+.sc-fs .tm .dy { font-size: var(--fs-label); color: var(--text-2); }
+.sc-fs .tm small { font-size: var(--fs-label); color: var(--faint); margin-left: .15rem; }
+.sc-fs .tier { align-self: flex-start; font-family: var(--font-mono); font-size: .67rem; line-height: 1; padding: .2rem .3rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text-2); }
+.sc-fs .m { min-width: 0; padding: 8px 10px 8px 11px; }
+.sc-fs .ent { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .5rem; min-width: 0; }
+.sc-fs .csn { font-family: var(--font-mono); font-size: var(--fs-small); color: var(--text); }
+.sc-fs .kind { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .03em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+.sc-fs .st { margin-left: auto; font-size: var(--fs-small); color: var(--text-2); text-align: right; padding: 0 .3rem; border-radius: var(--radius-sm); outline: 1.5px solid transparent; outline-offset: 1px; }
+.sc-fs.s-ok .st { color: var(--st-ok); }
+.sc-fs.s-fail .st { color: var(--st-fail); }
+.sc-fs.s-info .st { color: var(--st-info); }
+.sc-fs.s-warn .st { color: var(--st-warn); }
+/* A live state change lights its state once, inside the strip. */
+.sc-fs .st.pulse { animation: sc-pulse 1.2s ease-out 1; }
+@keyframes sc-pulse { 0% { outline-color: currentColor; background-color: var(--surface-3); } 100% { outline-color: transparent; background-color: transparent; } }
+/* The hospital, then kind-specific facts: timing, regroup, forecast, measure effect, risk adjustment. */
+.sc-fs .fx { display: flex; flex-wrap: wrap; align-items: center; margin-top: .3rem; font-size: var(--fs-small); color: var(--text-2); }
+.sc-fs .fx:empty { display: none; }
+.sc-fs .fx .hosp { color: var(--text); }
+.sc-fs .fx .sep { color: var(--faint); white-space: pre; }
+.sc-fs .sum { margin-top: .25rem; font-size: var(--fs-body); line-height: 1.32; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sc-fs.g-done .sum, .sc-fs.g-flight .sum { color: var(--text-2); }
+.sc-fs .acts { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); align-items: center; margin-top: .45rem; }
+.sc-fs .acts .btn { padding: .26rem .6rem; }
+.sc-fs .acts .cond { font-size: var(--fs-small); color: var(--text-2); }
+.sc-fs .veto { display: flex; align-items: center; gap: var(--sp-2); margin-top: .5rem; }
+.sc-fs .veto .track { flex: 1; height: 6px; background: var(--surface-3); border-radius: 1px; overflow: hidden; }
+.sc-fs .veto .track i { display: block; height: 100%; background: var(--blue); transform-origin: 0 50%; }
+.sc-fs .veto b { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title); min-width: 6.2rem; text-align: right; white-space: nowrap; }
+
+/* A strip's checks or receipt, whole, in a sheet at the foot of the column */
+.sc-rx-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 64%; z-index: 2; display: flex; flex-direction: column; background: var(--panel);
+  border-top: 1px solid var(--border-strong); animation: sc-sheet .45s var(--ease) both;
+}
+.sc-rx-sheet[hidden] { display: none; }
+@keyframes sc-sheet { from { transform: translateY(100%); } }
+.sc-rx-sheet .rx-h { position: relative; flex: none; padding: 12px 16px 10px; border-bottom: 1px solid var(--border); }
+.sc-rx-sheet .rx-h .eyebrow { margin-right: 6rem; }
+.sc-rx-sheet .rx-t { margin: .3rem 6rem 0 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title); line-height: 1.2; color: var(--text); }
+.sc-rx-sheet .rx-close { position: absolute; top: 9px; right: 12px; }
+.sc-rx-sheet .rx-b { flex: 1; min-height: 0; overflow: hidden auto; scrollbar-width: thin; padding: 8px 16px 14px; }
+.sc-rx-sheet .rr { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: var(--sp-2); padding: .26rem 0; font-size: var(--fs-small); line-height: 1.4; color: var(--text-2); border-bottom: 1px solid var(--border); }
+.sc-rx-sheet .rr:last-child { border-bottom: 0; }
+.sc-rx-sheet .rr .rl { padding-top: .1rem; }
+.sc-rx-sheet .rr .rv > div + div { margin-top: .15rem; }
+.sc-rx-sheet .rr q { color: var(--text); quotes: "\201C" "\201D"; }
+.sc-rx-sheet .rr .chk { display: flex; justify-content: space-between; gap: var(--sp-2); }
+.sc-rx-sheet .rr .res { font-family: var(--font-mono); font-size: var(--fs-label); white-space: nowrap; }
+.sc-rx-sheet .rr .res.ok { color: var(--st-ok); }
+.sc-rx-sheet .rr .res.fail { color: var(--st-fail); }
+.sc-rx-sheet .rr .mono { font-size: var(--fs-label); }
+.sc-rx-sheet .rr .rule > div:first-child { color: var(--text); }
+.sc-rx-sheet .rr .rule .cite { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text-2); }
+.sc-rx-sheet .rr .rule + .rule { margin-top: .35rem; }
+
+/* The leak panel ------------------------------------------------------------------------------------------------------------ */
+.sp-lede { margin: 0 0 var(--sp-3); color: var(--text-2); line-height: 1.45; }
+.sp-split { margin: 0 0 var(--sp-3); font-size: var(--fs-small); color: var(--text-2); }
+.sp-cond { margin: 0 0 var(--sp-3); padding-left: var(--sp-2); border-left: 1px dashed var(--blue); font-size: var(--fs-small); color: var(--text-2); line-height: 1.45; }
+.sp-cond b { color: var(--blue); font-weight: 500; }
+.sp-h { margin: var(--sp-4) 0 var(--sp-2); }
+.sp-bars { display: grid; gap: .35rem; }
+.sp-bar { display: grid; grid-template-columns: 10.6rem minmax(0, 1fr) 4.6rem; gap: var(--sp-2); align-items: center; font-size: var(--fs-small); }
+.sp-bar .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.sp-bar .track { height: 8px; background: var(--surface-2); }
+.sp-bar .track i { display: block; height: 100%; background: var(--text-2); }
+.sp-bar .v { text-align: right; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text-2); }
+.sp-rest { margin-top: .35rem; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); }
+.sp-enc {
+  display: grid; gap: .2rem; width: 100%; text-align: left; padding: .55rem .5rem .6rem; margin: 0; border: 0; border-top: 1px solid var(--border);
+  background: transparent; color: inherit; font: inherit; cursor: pointer; transition: background-color var(--dur-quick) ease;
+}
+.sp-enc:hover, .sp-enc.on { background: var(--surface-2); }
+.sp-enc.ref { border-left: 2px solid var(--text-2); }
+.sp-enc .top { display: flex; align-items: baseline; gap: .6rem; min-width: 0; }
+.sp-enc .csn { font-family: var(--font-mono); font-size: var(--fs-small); color: var(--text); }
+.sp-enc .where { font-size: var(--fs-small); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sp-enc .amt { margin-left: auto; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title); white-space: nowrap; }
+.sp-enc .sum { font-size: var(--fs-small); line-height: 1.4; color: var(--text-2); }
+.sp-enc .chg { font-size: var(--fs-label); color: var(--faint); }
+.sp-enc .risk { font-size: var(--fs-small); color: var(--text-2); }
+.sp-enc .risk b { color: var(--blue); font-weight: 500; }
+/* A what-if as a ladder of DRGs: without the codes, each code in turn, and what they make together */
+.sp-enc .ladder { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .12rem .6rem; margin: .15rem 0 .1rem; padding: .35rem .5rem; background: var(--surface-2); border-radius: var(--radius-sm); font-size: var(--fs-small); }
+.sp-enc .ladder .rung { display: contents; }
+.sp-enc .ladder .drg { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text); white-space: nowrap; align-self: baseline; }
+.sp-enc .ladder .why { color: var(--text-2); min-width: 0; }
+.sp-enc .ladder .why .mono { font-size: var(--fs-label); color: var(--text); }
+.sp-enc .ladder .p { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text); text-align: right; white-space: nowrap; }
+.sp-enc .ladder .rung.tot .why, .sp-enc .ladder .rung.tot .p { padding-top: .2rem; border-top: 1px solid var(--border-strong); }
+.sp-enc .ladder .rung.tot .p { color: var(--blue); }
+.sp-enc .tags { margin-top: .15rem; }
+.sp-total { margin-top: var(--sp-2); border-top: 1px solid var(--border-strong); padding-top: var(--sp-2); }
+.sp-total .ln { display: flex; justify-content: space-between; align-items: baseline; padding: .15rem .5rem; font-size: var(--fs-small); color: var(--text-2); }
+.sp-total .ln .v { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title); color: var(--text); }
+.sp-total .ln.sum { border-top: 1px solid var(--border); padding-top: .4rem; margin-top: .2rem; color: var(--text); }
+.sp-total .note { padding: .4rem .5rem 0; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); line-height: 1.45; }
+
+/* The rail's sections ----------------------------------------------------------------------------------------------------- */
+.rail .hl .hn[data-receipts] { cursor: help; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: var(--border-strong); }
+.sr-measure { margin: 0 0 var(--sp-3); font-size: var(--fs-small); line-height: 1.45; color: var(--text-2); }
+/* The headline's conditional sentence: a quieter line under it, never a competing number */
+.rail .lede .sr-cond { display: block; font-family: var(--font-display); font-weight: 500; font-size: var(--fs-title); line-height: 1.3; color: var(--text-2); margin: 0; }
+.rail .lede .sr-cond .hn { color: var(--blue); text-decoration-style: dashed; }
+.sr-sub { margin: .5rem 0 0; font-size: var(--fs-small); line-height: 1.45; color: var(--text-2); }
+.sr-rows { display: grid; }
+.sr-row {
+  display: grid; grid-template-columns: 4.7rem minmax(0, 1fr) 2.6rem; gap: var(--sp-2); align-items: baseline; width: 100%; padding: .42rem .35rem .42rem .3rem;
+  margin: 0; border: 0; border-top: 1px solid var(--border); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  transition: background-color var(--dur-quick) ease;
+}
+.sr-row:hover, .sr-row.on { background: var(--surface-2); }
+.sr-row .f { display: flex; flex-direction: column; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1; white-space: nowrap; }
+.sr-row .f b { font-weight: 600; }
+.sr-row .f b.sm { font-size: .92rem; margin-top: .15rem; }
+.sr-row .f .up { color: var(--blue); }
+.sr-row .f .down { color: var(--accent); }
+.sr-row .f .neutral { color: var(--text-2); }
+.sr-more, .sr-quiet { display: grid; grid-template-columns: 4.7rem minmax(0, 1fr) 2.6rem; gap: var(--sp-2); align-items: baseline; padding: .42rem .35rem .42rem .3rem; border-top: 1px solid var(--border); font-size: var(--fs-small); color: var(--text-2); }
+.sr-more .f { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--text-2); white-space: nowrap; }
+.sr-more .p { text-align: right; font-family: var(--font-mono); font-size: var(--fs-small); }
+.sr-quiet { display: block; color: var(--faint); }
+.sr-row .t { color: var(--text); font-size: var(--fs-body); line-height: 1.25; }
+.sr-row .t small { display: block; font-size: var(--fs-small); color: var(--faint); }
+.sr-row .p { text-align: right; font-family: var(--font-mono); font-size: var(--fs-small); color: var(--text-2); }
+.sr-agent b, .sr-clock b { color: var(--text); font-weight: 500; }
+.sr-pair { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--sp-3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.sr-pair > div { padding: var(--sp-2) var(--sp-2) var(--sp-2) 0; }
+.sr-pair > div + div { padding-left: var(--sp-3); border-left: 1px solid var(--border); }
+.sr-pair .k { font-size: var(--fs-small); color: var(--text-2); }
+.sr-pair .v { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; line-height: 1.1; color: var(--text); white-space: nowrap; }
+.sr-pair .v.cn { color: var(--blue); }
+.sr-pair .d { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); }
+.sr-tiers { margin-top: var(--sp-2); font-family: var(--font-mono); font-size: var(--fs-label); color: var(--faint); line-height: 1.5; }
+
+/* The receipts behind a headline number, in its tooltip */
+.rcpt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem var(--sp-4); min-width: 16rem; font-size: var(--fs-small); }
+.rcpt .r { color: var(--text-2); }
+.rcpt .a { text-align: right; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text); white-space: nowrap; align-self: center; }
+.rcpt .tot { border-top: 1px solid var(--border-strong); padding-top: .25rem; margin-top: .2rem; color: var(--text); font-weight: 500; }
+.sr-cond-row { display: grid; grid-template-columns: 4.7rem minmax(0, 1fr); gap: var(--sp-2); align-items: baseline; padding: .42rem .35rem .42rem .3rem; border-top: 1px solid var(--border); }
+.sr-cond-row .f { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1; color: var(--blue); }
+.sr-cond-row .t { color: var(--text); font-size: var(--fs-body); line-height: 1.25; }
+.sr-cond-row .t small { font-size: var(--fs-small); color: var(--blue); white-space: nowrap; text-decoration: underline dashed; text-decoration-thickness: 1px; text-underline-offset: .2em; }

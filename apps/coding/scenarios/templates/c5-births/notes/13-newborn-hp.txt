@@ -1,0 +1,47 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+NEWBORN ADMISSION HISTORY AND PHYSICAL
+
+Patient: MORETZ, GIRL ALYSSA      MRN: 88551099      DOB: 12/09/2026 10:55      Sex: F
+CSN: 9100000006      Mother: Alyssa Moretz, MRN 88551098, CSN 9100000005
+Provider: Naomi Park, MD, Pediatrics (Newborn Hospitalist)
+Date of service: 12/09/2026 13:30
+
+BIRTH HISTORY
+Term female born at 37 weeks 3 days by primary low transverse cesarean delivery for arrest of dilation after induction
+of labor for maternal preeclampsia with severe features. Mother received magnesium sulfate from 19:40 the evening before
+delivery and labetalol IV in triage. Membranes ruptured 8 hours 40 minutes before delivery, clear fluid. Maternal
+temperature maximum 37.4 C. GBS negative. Maternal blood type O positive, antibody screen negative. Maternal serologies
+negative, rubella immune. Cefazolin and azithromycin given to the mother at 10:40 for surgical prophylaxis.
+Delivery: vertex, cord clamping after 60 seconds, dried and stimulated, cried vigorously. Apgars 8 and 9.
+
+EXAM
+Weight 3,180 g (45th percentile), length 49 cm, head circumference 34 cm. Appropriate for gestational age.
+T 36.8 C, HR 142, RR 48, SpO2 98% on room air.
+General: Active, pink, vigorous cry.
+Head: Anterior fontanelle soft and flat, molding minimal.
+Eyes: Red reflex present bilaterally.
+Mouth: Palate intact.
+Chest: Clear, no retractions or grunting.
+Heart: Regular rhythm, no murmur, femoral pulses 2+.
+Abdomen: Soft, three-vessel cord, no masses.
+Genitourinary: Normal female.
+Hips: Negative Barlow and Ortolani.
+Spine: Straight, no dimple.
+Neuro: Good tone, strong suck, Moro symmetric.
+Skin: No jaundice, no rashes.
+
+LABS
+Cord blood: infant type A positive, direct antiglobulin test negative.
+
+ASSESSMENT
+Healthy term female infant, born by cesarean delivery. Exposed to maternal magnesium sulfate; tone, respiratory effort
+and feeding are normal, with no signs of magnesium effect. Not affected by the maternal preeclampsia on exam.
+ABO setup (mother O, infant A) with a negative direct antiglobulin test.
+
+PLAN
+Routine newborn care. Vitamin K and erythromycin ointment given at 11:40. Hepatitis B vaccine with consent. Breastfeeding
+on demand with lactation support. Transcutaneous bilirubin at 24 to 36 hours given the ABO setup. Newborn metabolic
+screen, hearing screen and critical congenital heart disease screen at 24 hours.
+
+Electronically signed by Naomi Park, MD on 12/09/2026 at 14:10

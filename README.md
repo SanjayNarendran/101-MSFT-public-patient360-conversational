@@ -1,6 +1,18 @@
-# Patient 360 and conversational insights on Microsoft Fabric
+# Patient 360, coding, revenue cycle and quality on Microsoft Fabric
 
-A Microsoft Fabric demo that brings several healthcare data sources and formats together into one semantic model, makes them queryable in natural language, and opens any patient's whole record on one page, with a conversation about one patient or many. The project is built in stages:
+Follow a simulated encounter from the clinical note to the codes on a claim. Open the supporting evidence in Patient 360, review a proposed correction in the Coding Command Center, or examine claims and denials across a hospital system in Revenue Cycle. Digital Quality Measures shows how the evidence in the record affects care gaps. The research workflow includes cohort discovery, data requests and delivery, imaging and conversational insights.
+
+**Start here:** [Local setup without Fabric](docs/setup.md#local-setup-without-fabric) · [Full Fabric setup](docs/setup.md#1-questions-to-ask-first) · [Architecture](#architecture)
+
+| Application | What to try | Local address |
+|---|---|---|
+| [Patient 360 and Ask](#patient-360-and-ask) | Open a code mismatch, inspect its note or transcript, and compare the claim with the chart | `http://localhost:5178` |
+| [Coding Command Center](apps/coding/README.md) | Review the five simulated charts, dated rules, worklist and replacement claims | `http://127.0.0.1:8774` |
+| [Revenue Cycle](apps/rcm/README.md) | Follow about 1.88 million simulated accounts through billing, denials, appeals and collections. Explore a forecast or export one of 23 reports | `http://127.0.0.1:8773` |
+| [Digital Quality Measures](apps/dqm/README.md) | Compare seven fictional hospitals, inspect measure logic and open the care-gap worklist | `http://127.0.0.1:8772` |
+| [Cohort Discovery](#cohort-discovery) | Build an i2b2 query with Copilot, submit a request and review it in the approval app | `http://127.0.0.1:8766` (uses Fabric) |
+
+## Project stages
 
 | Stage | What it shows | Status |
 |---|---|---|
@@ -10,14 +22,19 @@ A Microsoft Fabric demo that brings several healthcare data sources and formats 
 | 4. Semantic models and cohort discovery | Two **semantic models** (i2b2 for counts, OMOP + PACS + documents for patient-level data). **GitHub Copilot** turns a question into an **i2b2 query** and returns obfuscated counts. A local **Cohort Discovery app** puts that next to a live query builder; data requests are approved in a **Fabric App** (Project Rayfin) and delivered to their own lakehouse | Done |
 | 5. NLP | Extract entities from the reports, notes and scans into OMOP `NOTE_NLP` and compare them with the ground-truth facts | Planned |
 | 6. Patient 360 and Ask | One patient's whole record on a lifetime timeline, read where each part lives (Epic, the PACS, the imaging archive, the documents, tumour genomics), with CT, MRI, X-ray, slide, document and genome viewers; **Ask**, a conversation with GitHub Copilot about one patient or many that answers with the same viewers. Locally and as a **Fabric App** | Done |
+| 7. Optional applications | Coding Command Center, the Patient 360 Coding tab, Revenue Cycle and Digital Quality Measures, with local builders and optional Fabric hosting | Done |
 
-**This repository holds code only.** No data is committed: every dataset is downloaded from its publisher when you run the setup, onto your computer and into your own OneLake. The only images in the repository are the presentation's small figures, credited in [presentation/assets/img/NOTICE.md](presentation/assets/img/NOTICE.md). The hospital's 3,539 patients are synthetic. The images come from public research archives, with synthetic identities attached (see [The imaging data](#the-imaging-data)). Patient 360's 15 oncology research patients are public, de-identified TCGA cases with synthetic names ([research/README.md](research/README.md)).
+**What the clone contains.** The source includes handwritten simulation templates, tests, interface assets and [presentation figures](presentation/assets/img/NOTICE.md). Setup downloads source material from its publishers and builds the databases, charts, claims and snapshots on your computer. There are no database dumps, patient archives, saved conversations or tenant settings in Git. The base hospital cohort has 3,539 synthetic patients. Coding adds episodes for three of them and two new simulated patients. The optional [15 TCGA research cases](research/README.md) are public and de-identified, with synthetic display names.
 
 ## Set it up with an AI agent
 
-The setup is written for an AI coding agent working with you. In VS Code, open the repository and pick the **Demo Setup** agent in Copilot Chat; with another agent (the GitHub Copilot CLI, Claude Code, Codex), ask it to read [AGENTS.md](AGENTS.md) and follow [docs/setup.md](docs/setup.md). The agent asks its questions first (tenant, capacity, workspace name, how much of the imaging and research data to build, which optional parts), checks every prerequisite below with you, then runs the numbered scripts in order and checks each one. Steps that need you, such as signing in, accepting the licence and creating the GitHub OAuth Apps, are marked **[person]**; the agent tells you what to do and waits.
+In VS Code, pick **Demo Setup** in Copilot Chat. For a local run, give it this prompt:
 
-## Prerequisites
+> Read AGENTS.md and follow “Local setup without Fabric” in docs/setup.md. Build Patient 360 with Coding and Revenue Cycle from public inputs. Check the five coding charts, claim previews and dashboards in a browser. Leave chat off, do not deploy, and pause for me before accepting any terms.
+
+For the full demo, ask the agent to follow [the tenant runbook](docs/setup.md) and choose the optional apps with you. Steps marked **[person]** need your approval or sign-in. Digital Quality Measures uses the licensed OMOP build. Only the DAX agent needs FabricIQ.
+
+## Prerequisites for the full Fabric demo
 
 | Needed | For | Usually provided by |
 |---|---|---|
@@ -28,7 +45,7 @@ The setup is written for an AI coding agent working with you. In VS Code, open t
 | A **GitHub Copilot** seat, signed in on your computer (`gh auth login` or `copilot login`) | the VS Code agents, the local Discovery app, Ask on your computer | you or your GitHub organisation |
 | An **Azure subscription** and resource group where you are Contributor, with the `Microsoft.App` and `Microsoft.ContainerRegistry` providers, and Azure Policy that allows a container registry with its admin user and a Container App with public ingress | the Discovery tab and Ask in Fabric, whose GitHub Copilot relays run in **Azure Container Apps** | Azure administrator |
 | A **GitHub account** to own two OAuth Apps. Where an organisation grants the Copilot seats: the **Copilot CLI** policy on, Claude Opus 5.5 allowed, and the OAuth Apps approved if third-party access is restricted | the Discovery tab and Ask in Fabric | GitHub organisation owner |
-| **macOS or Linux** with Python 3.12, the Azure CLI, git, Node.js 20, 22 or 24 (the Rayfin CLI rejects Node 26), OpenSSL 3, Java 17 or newer, AzCopy, the GitHub CLI, and VS Code with GitHub Copilot in agent mode | the scripts, pipelines and apps | you |
+| **macOS or Linux** with Python 3.12, the Azure CLI, git, Node.js 22.12+ (22.x) or 24, OpenSSL 3, JDK 17, AzCopy, the GitHub CLI, and VS Code with GitHub Copilot in agent mode | the scripts, pipelines and apps | you |
 | **Disk:** about 25 GB for stages 1 to 4 (images are deleted after upload), and about 180 GB free for everything with Patient 360's research data; [docs/setup.md](docs/setup.md#this-computer) breaks it down | downloads and builds | you |
 | **Network:** PyPI, npm, GitHub, the NCI Imaging Data Commons buckets on AWS and Google Cloud, the NCI GDC and cBioPortal APIs, gin.g-node.org, TemplateFlow, Mendeley Data and download.microsoft.com. No download needs a sign-in | downloads | your network administrator |
 | **Time:** stage 2 with all images takes 5 to 6 hours (about 290 GB up to OneLake at about 15 MB/s); the research pipelines take several hours more, mostly downloads and slide tiling | | |
@@ -81,7 +98,17 @@ research/patient360, research/imaging  public TCGA, IDC, HCP1065 and dHCP data, 
   Patient360 lakehouse                 patient index, demo patients, viewer files, showcase studies
   patient-360 (Fabric App)             Patient 360 and Ask: reads every Bronze item in place through Patient360's
                                        SQL analytics endpoint; Ask's GitHub Copilot relay runs in Azure Container Apps
+
+Optional applications built from local inputs
+  Clarity + crosswalks + documents    -> Revenue Cycle (DuckDB, forecasts, work queues, reports)
+  Clarity + documents + Silver OMOP  -> Digital Quality Measures (DuckDB, evidence and care gaps)
+  Scenarios + public reference files -> Coding Command Center (DuckDB, rules, encounters and simulated actions)
+                                        | export_p360.py -> 33_patient360_coding.py
+                                        v
+  Patient 360 Coding tab               local Parquet + Coding API, or native OneLake Delta + claim previews
 ```
+
+The three optional apps can publish protected static builds to Fabric. The Coding snapshot simulates approvals in the browser. Revenue Cycle and Digital Quality Measures can share a [dedicated Copilot relay](apps/rcm/FABRIC_DEPLOY.md) for the two generated databases. Their hosted dashboards display the last build; refreshing the source requires rebuilding and republishing.
 
 Every item that holds data as it arrives from a source has a **Bronze_** prefix. The standardized layers are **Silver_OMOP** and **Gold_i2b2**. All names are set in the settings file (`config/settings.<name>.env`).
 
@@ -165,7 +192,7 @@ The notebooks run the same code in Fabric (Python notebooks, single node, no Spa
 
 `22_approval_app.py` deploys `apps/approval` into the workspace and saves its URL; the first run opens a browser to sign in to the Rayfin CLI. Open the app's URL and sign in with your Fabric account. New data requests link to their page in it; set `APPROVAL_UI=powerbi` in the settings file to go back to the Power BI dashboards.
 
-Then open the repository in VS Code. `.vscode/mcp.json` registers two MCP servers: **cohort-discovery** (this repository's `scripts/cohort_mcp.py`, started by VS Code with the `.venv` Python) and **FabricIQ** (Microsoft's hosted MCP server, used by the optional DAX agent). Start them from the MCP view or when Copilot first asks, then pick the **Cohort Discovery** agent in the Copilot Chat agent picker. Both use your `az login` identity. The GitHub Copilot CLI reads `.mcp.json` at the repository root, which registers FabricIQ for it too.
+In VS Code, start **cohort-discovery** from the MCP view, then pick **Cohort Discovery** in Copilot Chat. Start **FabricIQ** only if you use the optional Cohort Explorer (DAX) agent. Both use your `az login` identity. The GitHub Copilot CLI reads `.mcp.json` at the repository root, which registers FabricIQ for it too.
 
 `21_verify_stage4.py --e2e` runs a test request through submit, approval and delivery, checks the delivered patients against the exact count, and removes everything it created.
 
@@ -374,10 +401,12 @@ reopen with their viewers. `apps/patient360/chat/QUESTIONS.md` lists the questio
 `apps/patient360/chat/TESTING.md` the evaluation, which runs 58 questions through the real page.
 
 Both run on this computer with no capacity (`npm run dev:local` and `apps/patient360/chat/server.py`) and in Fabric as
-the Fabric App `patient-360`, whose functions read every source as the signed-in user through one SQL analytics
+the Fabric App `patient-360`, whose functions read the sources as the application identity through one SQL analytics
 endpoint and hand the viewers short-lived, read-only links to the files in OneLake. Ask in Fabric goes through a relay
 in Azure Container Apps, and each user signs in to GitHub with their own Copilot plan. Setup is step 9 of
 [docs/setup.md](docs/setup.md); the design and build log are in [docs/patient-360.md](docs/patient-360.md).
+
+When the [Coding integration](apps/coding/README.md#patient-360-integration) is installed, the list shows open and critical mismatches. Select a count to open that patient's Coding tab. Expand an encounter to compare coded and supported lines, read the evidence, inspect an agent's proposed action or preview a corrected claim. Planned encounters stay separate from completed care. Ask history is private to the signed-in user; signed-in users share tumour board notes.
 
 ## The presentation
 
@@ -507,6 +536,8 @@ The optional Discovery tab and Ask in Fabric add a Basic container registry (abo
 
 ## Licences and attribution
 
+- **Coding, revenue and quality:** [Coding references](apps/coding/README.md#references-and-terms), [Revenue Cycle sources](apps/rcm/README.md) and [quality measure scope](apps/dqm/README.md). Publisher files, terminology and fee schedules remain subject to their own terms. The simulations do not grant a licence to use any third-party code set.
+- **Interface assets:** the dashboards include D3 under the ISC licence ([Revenue Cycle](apps/rcm/assets/vendor/LICENSE-d3.txt), [Digital Quality Measures](apps/dqm/assets/vendor/LICENSE-d3.txt)). Revenue Cycle uses [Fluent System Icons](apps/rcm/assets/icons/NOTICE.md) under MIT. Coding uses [Fira fonts](apps/coding/web/src/kit/fonts/FiraSans-OFL.txt) under SIL OFL 1.1.
 - **EHR data:** Synthea Coherent Data Set, © The MITRE Corporation, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Walonoski J, et al. *The "Coherent Data Set": Combining Patient Data and Imaging in a Comprehensive Synthetic Health Record.* Electronics 2022; 11(8):1199. https://doi.org/10.3390/electronics11081199. The Epic-style tables are derived from it, with dates shifted and identifiers, names, contact details and organizations reworked.
 - **LIDC-IDRI:** Armato SG III, et al. Data from LIDC-IDRI. The Cancer Imaging Archive, 2015. https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX. CC BY 3.0. The nodule SEG/SR objects: https://doi.org/10.7937/TCIA.2018.h7umfurq, described in Fedorov A, et al. *DICOM re-encoding of volumetrically annotated Lung Imaging Database Consortium (LIDC) nodules.* Med Phys 2020; 47(11):5953-5965. https://doi.org/10.1002/mp.14445.
 - **TCGA:** slide microscopy from the TCGA-LUAD, TCGA-LUSC, TCGA-BRCA, TCGA-COAD and TCGA-PRAD collections as converted to DICOM by IDC (Zenodo DOIs above), with clinical data from the TCGA Research Network (https://www.cancer.gov/tcga). CC BY 3.0.
@@ -536,6 +567,8 @@ downloaded at setup.
   device**, has not been reviewed or cleared by any regulator, and has not been clinically validated.
 - It must **not** be used to diagnose, treat, monitor or make any decision about a real patient, or in place of
   professional medical judgement.
+- Coding, payments, quality measures, approvals and claims are simulations. Do not use them for actual billing,
+  payer decisions, patient communication or regulatory submissions. Only load the demo sources.
 - The hospital's patients are synthetic, and the generated reports, notes and scanned documents aren't clinically
   valid. The research patients are public, de-identified TCGA cases; their display names and primary-care histories
   are synthetic and labelled as such in the app.

@@ -6,6 +6,9 @@ import { useChat, type PanelContext } from '@/chat/ChatContext';
 import { AskMenu } from '@/chat/SidePanel';
 
 import { ClinicalSection, NotesSection, ReportSection, type NoteAnchor } from '@/components/patient/Clinical';
+import { CodingTab } from '@/components/patient/coding/CodingTab';
+import { codingOf } from '@/components/patient/coding/data';
+import type { CodingBundle } from '@/components/patient/coding/types';
 import { CohortsSection } from '@/components/patient/Cohorts';
 import { GenomicsSection } from '@/components/patient/Genomics';
 import { ShowcasePanel } from '@/components/patient/Showcase';
@@ -20,7 +23,7 @@ import { num, parseJson, SOURCE_INFO, str, type PatientBundle, type Row, type So
 import { DemoStory, DocumentPanel, EpicCancer, epicBarLine, EpicOverview, SlideFacts, StudyFacts } from '@/components/patient/EpicSections';
 import { ageAt, fmtBytes, fmtDate, fmtMonth, fmtMs, fmtNum, fmtSpan, parseDate, plain, shortStage } from '@/lib/format';
 import { LOCAL_DATA } from '@/lib/localMode';
-import { itemsFor, tabDef, TAB_IDS, TABS, tabFor, tabShown, type TabGroup, type TabId } from '@/lib/record';
+import { defaultItem, itemsFor, tabDef, TAB_IDS, TABS, tabFor, tabShown, type TabGroup, type TabId } from '@/lib/record';
 import { OPEN_EVENT, type OpenRequest } from '@/lib/timelineLink';
 
 function personLine(b: PatientBundle): string {
@@ -127,7 +130,7 @@ function Overview({ b, onProvenance, loadMs }: { b: PatientBundle; onProvenance:
           {b.diagnoses.length} diagnoses · {b.treatments.filter((t) => t.given).length} treatments · {b.followUps.length} follow-ups
         </Modality>
         <Modality silo="clinical" label="Primary care" synthetic>
-          {b.encounters.length} visits · {fmtNum(b.observations.filter((o) => o.synthetic).length, 0)} results
+          {b.encounters.length} encounters · {fmtNum(b.observations.filter((o) => o.synthetic).length, 0)} results
         </Modality>
         <Modality silo="genomics" label="Tumour genome">
           {fmtNum(num(prof.mutation_count), 0)} mutations · {b.segments.length} CN segments
@@ -290,7 +293,7 @@ const STRIP = { top: 112, left: 72 };
 const KEEP_ALIVE: TabId[] = ['pathology', 'radiology', 'report'];
 
 /** Tab groups, separated by a thin rule. */
-const GROUPS: { id: TabGroup }[] = [{ id: 'overview' }, { id: 'primary' }, { id: 'cancer' }, { id: 'diagnostics' }, { id: 'board' }];
+const GROUPS: { id: TabGroup }[] = [{ id: 'overview' }, { id: 'coding' }, { id: 'primary' }, { id: 'cancer' }, { id: 'diagnostics' }, { id: 'board' }];
 
 /** Visits with numeric primary-care results: the items of the Measurements tab. */
 function measuredVisits(b: PatientBundle): Set<string> {
@@ -448,7 +451,7 @@ function ItemScrubber({ items, selected, onSelect, noun, plural }: { items: Mark
       items={scrub}
       selected={selected}
       onSelect={onSelect}
-      name={`Choose a ${noun}`}
+      name={`Choose ${/^[aeiou]/i.test(noun) ? 'an' : 'a'} ${noun}`}
       gutter={96}
       leading={
         <>
@@ -498,9 +501,12 @@ function Record({ id, b, loadMs }: { id: string; b: PatientBundle; loadMs: numbe
   const [controlsHost, setControlsHost] = useState<HTMLDivElement | null>(null);
 
   // The tab and the selected event live in the URL (?tab=visits&e=v:<encounter>), so links and Back work.
+  // `?tab=encounters` is the Encounters tab too; the Coding tab opens only for a patient with coding episodes.
   const [params, setParams] = useSearchParams();
-  const tabParam = params.get('tab');
-  const tab: TabId = tabParam && TAB_IDS.has(tabParam) ? (tabParam as TabId) : 'summary';
+  const coding = useMemo(() => codingOf(b), [b]);
+  const tabParam = params.get('tab') === 'encounters' ? 'visits' : params.get('tab');
+  const tab: TabId = tabParam && TAB_IDS.has(tabParam) && (tabParam !== 'coding' || coding) ? (tabParam as TabId) : 'summary';
+  const codingSel = tab === 'coding' ? params.get('e') : null;
   const tabItems = useMemo(
     () => Object.fromEntries(TABS.map((t) => [t.id, itemsFor(t.id, model.marks, measured)])) as Record<TabId, Mark[]>,
     [model, measured]
@@ -514,13 +520,16 @@ function Record({ id, b, loadMs }: { id: string; b: PatientBundle; loadMs: numbe
     if (last && list.some((m) => m.id === last)) return last;
     // A research patient's slides share a date; the diagnostic slide (the one with the AI map) opens first.
     const diagnostic = t === 'pathology' ? [...list].reverse().find((m) => m.rows[0]?.role === 'diagnostic') : undefined;
-    return diagnostic?.id ?? (list.length ? list[list.length - 1].id : null);
+    return diagnostic?.id ?? defaultItem(list)?.id ?? null;
   };
   const selected = selFor(tab, items, params.get('e'));
   const selMark = selected ? byId.get(selected) ?? null : null;
   useEffect(() => {
     if (selected) lastByTab.current[tab] = selected;
   }, [tab, selected]);
+  useEffect(() => {
+    if (tab === 'coding') lastByTab.current.coding = codingSel ?? undefined;
+  }, [tab, codingSel]);
 
   // The last event viewed outside the notes tab: what a new note is about.
   const [anchorId, setAnchorId] = useState<string | null>(null);
@@ -559,6 +568,7 @@ function Record({ id, b, loadMs }: { id: string; b: PatientBundle; loadMs: numbe
   );
   const step = useCallback((markId: string) => select(markId, false), [select]);
   const openTab = useCallback((t: TabId) => go(t, lastByTab.current[t] ?? null, true), [go]);
+  const selectCoding = useCallback((e: string | null, push = true) => go('coding', e, push), [go]);
 
   // Links from charts and tables elsewhere in the record (openInTimeline).
   useEffect(() => {
@@ -692,8 +702,9 @@ function Record({ id, b, loadMs }: { id: string; b: PatientBundle; loadMs: numbe
     const out: Partial<Record<TabId, number>> = {};
     for (const t of TABS) if (t.kinds.length) out[t.id] = itemsOf(t.id).length;
     out.cohorts = b.cohorts?.length ?? 0;
+    out.coding = coding?.episodes.length ?? 0;
     return out;
-  }, [itemsOf, b]);
+  }, [itemsOf, b, coding]);
   const lens = useMemo(() => new Set(tabDef(tab).kinds), [tab]);
   const tabIndex = TABS.findIndex((t) => t.id === tab);
   const prevIndex = useRef(tabIndex);
@@ -740,6 +751,9 @@ function Record({ id, b, loadMs }: { id: string; b: PatientBundle; loadMs: numbe
         compose={compose}
         onProvenance={openProvenance}
         loadMs={loadMs}
+        coding={coding}
+        codingSel={t === 'coding' ? codingSel : null}
+        onCoding={selectCoding}
       />
     );
   };
@@ -894,6 +908,9 @@ const TabPane = memo(function TabPane({
   compose,
   onProvenance,
   loadMs,
+  coding,
+  codingSel,
+  onCoding,
 }: {
   tab: TabId;
   b: PatientBundle;
@@ -911,8 +928,19 @@ const TabPane = memo(function TabPane({
   compose: number;
   onProvenance: () => void;
   loadMs: number | null;
+  coding: CodingBundle | null;
+  /** The Coding tab's `?e=`: a finding, an episode or an encounter. */
+  codingSel: string | null;
+  onCoding: (e: string | null, push?: boolean) => void;
 }) {
   const def = tabDef(tab);
+  if (tab === 'coding') {
+    return (
+      <div className="rec-pane">
+        {coding ? <CodingTab b={b} c={coding} sel={codingSel} onSelect={onCoding} /> : <p className="t-faint text-[13px]">No coding review for this patient.</p>}
+      </div>
+    );
+  }
   if (tab === 'cohorts') {
     return (
       <div className="rec-pane">

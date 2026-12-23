@@ -1,0 +1,18 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+LABOR PROGRESS NOTE
+
+Patient: MORETZ, ALYSSA N      MRN: 88551098      CSN: 9100000005
+Date of service: 12/08/2026 23:50
+Provider: Monica Treadwell, MD, Obstetrics and Gynecology (overnight, covering for Dr. Castellano)
+
+Seen at the bedside. Contracting regularly every 3 to 4 minutes since about 21:40 on oxytocin, now at 12 mU/min.
+Transcervical balloon placed at 20:20 and came out at 23:30. Cervix now 4 cm, 70%, -2. Headache 1/10.
+BP 129-144/84-93 over the last 2 hours, no severe-range values since 19:22. Magnesium at 2 g/hr since 20:00; reflexes
+2+, RR 16, urine output 65 to 70 mL/hr. No visual symptoms or epigastric pain.
+Fetal heart tracing: baseline 140, moderate variability, accelerations, no decelerations. Category I.
+
+Assessment and plan: G1P0 at 37w2d, induction of labor for preeclampsia with severe features, in latent labor.
+Continue oxytocin per protocol and magnesium. Epidural when she wants it. Repeat labs at 01:00.
+
+Electronically signed by Monica Treadwell, MD on 12/09/2026 at 00:05

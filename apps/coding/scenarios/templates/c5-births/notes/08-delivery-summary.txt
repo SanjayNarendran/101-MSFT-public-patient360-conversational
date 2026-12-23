@@ -1,0 +1,36 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+DELIVERY SUMMARY
+
+Mother: MORETZ, ALYSSA N      MRN: 88551098      CSN: 9100000005
+Infant: MORETZ, GIRL ALYSSA   MRN: 88551099      CSN: 9100000006
+Recorded: 12/09/2026 11:40 by Carmen Ruiz, RN; reviewed by Lauren Castellano, MD
+
+OB HISTORY AT DELIVERY ADMISSION
+Gravida 1   Para 1   Term 1   Preterm 0   Abortions 0   Living 1
+
+PREGNANCY
+EDD 12/27/2026 by LMP and 7-week ultrasound. Gestational age at delivery 37 weeks 3 days.
+Complications: Preeclampsia with severe features. GBS negative. Blood type O positive.
+
+LABOR
+Labor type: Induced. Induction methods: transcervical balloon 12/08/2026 20:20; oxytocin from 20:35.
+Onset of regular contractions: 12/08/2026 21:40.
+Rupture of membranes: artificial, 12/09/2026 02:15, clear fluid.
+Analgesia: epidural 12/09/2026 01:05.
+Magnesium sulfate: from 12/08/2026 19:40.
+Antibiotics before delivery: cefazolin 2 g IV and azithromycin 500 mg IV at 10:40.
+
+DELIVERY
+Date and time: 12/09/2026 10:55.
+Method: Cesarean, primary, low transverse. Trial of labor: yes. Indication: arrest of dilation.
+Presentation: Vertex, left occiput transverse.
+Quantitative blood loss: 1,250 mL.
+Placenta: delivered 10:58, intact, to pathology: no.
+Lacerations: none. Episiotomy: none.
+
+INFANT
+Female, live born, single. Birth weight 3,180 g. Apgars 8 at 1 minute, 9 at 5 minutes.
+Resuscitation: dried and stimulated only. Disposition: mother-baby unit.
+
+Electronically signed by Lauren Castellano, MD on 12/09/2026 at 13:05

@@ -1,0 +1,7 @@
+/data/
+/media/
+/web/dist/
+/web/src/fixtures/
+/web/src/views/**/*.json
+*.tsbuildinfo
+.scratch/

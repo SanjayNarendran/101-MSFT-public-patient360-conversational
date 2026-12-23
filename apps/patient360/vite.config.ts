@@ -61,6 +61,10 @@ export default defineConfig(({ mode, command }) => {
   }
   // Local mode (`npm run dev:local`, .env.localdata): no Fabric; the dev server serves the data from work/.
   const localData = env.VITE_LOCAL_DATA === '1';
+  const localProxy = {
+    '/chat-api': { target: 'http://127.0.0.1:8771', rewrite: (p: string) => p.replace(/^\/chat-api/, '/api') },
+    '/ccc-api': { target: env.VITE_CCC_URL || 'http://127.0.0.1:8774', rewrite: (p: string) => p.replace(/^\/ccc-api/, '/api') },
+  };
   return {
     plugins: [react(), tailwindcss(), localData ? localMode(projectRoot) : rayfinLocalDev(), pdfjsAssets()],
     resolve: {
@@ -68,14 +72,15 @@ export default defineConfig(({ mode, command }) => {
         '@': resolve(projectRoot, 'src'),
       },
     },
-    // Local mode: the chat server (chat/server.py, port 8771) answers /chat-api on the same origin.
+    // Local mode: the chat server (chat/server.py, port 8771) answers /chat-api on the same origin, and the coding
+    // command center (apps/coding/server/server.py, port 8774) /ccc-api, for the Coding tab's live action status.
     ...(port || localData
       ? {
           server: {
             ...(port ? { port, strictPort: true } : {}),
-            ...(localData ? { proxy: { '/chat-api': { target: 'http://127.0.0.1:8771', rewrite: (p: string) => p.replace(/^\/chat-api/, '/api') } } } : {}),
+            ...(localData ? { proxy: localProxy } : {}),
           },
-          preview: localData ? { proxy: { '/chat-api': { target: 'http://127.0.0.1:8771', rewrite: (p: string) => p.replace(/^\/chat-api/, '/api') } } } : undefined,
+          preview: localData ? { proxy: localProxy } : undefined,
         }
       : {}),
     build: {

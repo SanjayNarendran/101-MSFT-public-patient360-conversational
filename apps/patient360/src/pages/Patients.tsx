@@ -204,6 +204,7 @@ function SearchBar({ search, onSearch }: { search: SearchRequest; onSearch: (s: 
 
 function PatientsOverview() {
   const { search, setSearch, patients, total, result, loading, fromCache, error, more } = useCohort();
+  const showCoding = patients.some((p) => 'code_mismatches' in p);
   const [showSql, setShowSql] = useState(false);
   const q = result?.provenance.queries.find((x) => x.id === 'patients');
   return (
@@ -211,10 +212,9 @@ function PatientsOverview() {
       <div className="t-label">Patient 360</div>
       <h1 className="t-display mt-1 text-[40px]">Patients</h1>
       <p className="t-muted mt-3 text-[15px] leading-relaxed">
-        3,539 synthetic patients, each with a whole record across the hospital's systems: visits, problems,
-        prescriptions and results from Epic, studies from the PACS, DICOM images from the archive, and
-        reports and notes, typed and scanned. The demo patients come first; search to find anyone else. Select a
-        patient to open their record.
+        Search the synthetic hospital records for encounters, problems, prescriptions, test results, imaging studies
+        and reports. The demo patients come first. Select a patient to open their record.
+        {showCoding && ' Select a code mismatch count to review the evidence and claims for that patient.'}
       </p>
       <SearchBar search={search} onSearch={setSearch} />
       {error && (
@@ -241,6 +241,16 @@ function PatientsOverview() {
           <thead>
             <tr>
               <th>Patient</th>
+              {showCoding && (
+                <>
+                  <th className="text-right" title="Open coding findings on the patient's accounts and claims (Simulated)">
+                    Code mismatches
+                  </th>
+                  <th className="text-right" title="Open findings that change payment, bill an unsupported code, move a quality report, have a filing deadline within 7 days or miss a risk-adjusting diagnosis">
+                    Critical
+                  </th>
+                </>
+              )}
               <th>Cancer</th>
               <th>Stage</th>
               <th>Outcome</th>
@@ -264,6 +274,26 @@ function PatientsOverview() {
                     {s(p.mrn) ? ` · MRN ${s(p.mrn)}` : ''}
                   </div>
                 </td>
+                {showCoding && (
+                  <>
+                    <td className="num text-right align-top">
+                      {n(p.code_mismatches) ? (
+                        <Link to={`/p/${s(p.patient_id)}?tab=coding`} className="hover:underline" title="Open the Coding tab">
+                          {fmtInt(n(p.code_mismatches))}
+                        </Link>
+                      ) : (
+                        <span className="t-faint">–</span>
+                      )}
+                    </td>
+                    <td className="num text-right align-top">
+                      {n(p.critical_mismatches) ? (
+                        <span style={{ color: 'var(--c-alert)' }}>{fmtInt(n(p.critical_mismatches))}</span>
+                      ) : (
+                        <span className="t-faint">–</span>
+                      )}
+                    </td>
+                  </>
+                )}
                 <td className="align-top">
                   {s(p.cancer_type) ? (
                     s(p.cancer_type)!
@@ -304,7 +334,7 @@ function PatientsOverview() {
                 <td className="align-top text-[12.5px]">
                   <div>{online(p)}</div>
                   <div className="t-faint text-[12px]">
-                    {count(p.visits, 'visit')} · {count(p.studies, 'study', 'studies')}, {fmtInt(n(p.studies_online))} online ·{' '}
+                    {count(p.visits, 'encounter')} · {count(p.studies, 'study', 'studies')}, {fmtInt(n(p.studies_online))} online ·{' '}
                     {count(p.documents, 'document')}
                   </div>
                 </td>

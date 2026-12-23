@@ -1,0 +1,176 @@
+/* Overview: the six-piece diagram and the page's own styles (owned by assets/js/overview.js). */
+
+/* Hero: the headline, a short lede, then the diagram */
+.ov-hero { padding-bottom: 18px; }
+.ov-hero .headline { max-width: none; }
+.ov-hero .lede { max-width: none; margin-bottom: 0; }
+
+/* The platform as one frame (#ovPieces, drawn by pieces() in overview.js), like Microsoft Fabric in the cohort
+   presentation: the Revenue Cycle Briefing is the frame, its name breaking the top edge in orange; five cells in two
+   ruled rows; the Fabric semantic model and OneLake as bars across the bottom; the sources below on dashed lines with
+   a chevron at each end. Every icon in the frame is one size (--ovf-ico). */
+.ov-pieces { padding: 14px 0 40px; }
+.ovf { --ovf-ico: 32px; --ovf-pad: 18px; }
+.ovf a { color: inherit; text-decoration: none; }
+.ovf-fig { margin: 0; min-width: 0; }
+
+.ovf-frame { position: relative; margin-top: 22px; border: 2px solid var(--accent); border-radius: var(--radius); padding: 34px 0 0; }
+.ovf-brand {
+  position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 14px;
+  height: 48px; padding: 0 20px; background: var(--bg); white-space: nowrap;
+}
+.ovf-mark { width: 16px; height: 16px; background: var(--accent); flex: none; }
+.ovf-brand-name { font: 500 31px/1 var(--font-display); letter-spacing: -0.012em; color: var(--text); transition: color .2s ease; }
+.ovf-brand:hover .ovf-brand-name, .ovf-brand:focus-visible .ovf-brand-name { color: var(--accent-strong); }
+.ovf-brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ovf-lead { margin: 0 auto; max-width: 760px; padding: 0 var(--ovf-pad) 18px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--text-2); text-wrap: balance; }
+.ovf-lead b { color: var(--text); font-weight: 600; }
+.ovf .ovf-lead a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; white-space: nowrap; }
+
+/* The five parts: ruled cells; names, notes and figures line up across each row (subgrid) */
+.ovf-row { display: grid; grid-template-rows: auto auto auto auto; border-top: 1px solid var(--border); }
+.ovf-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ovf-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ovf-cell {
+  position: relative; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; justify-items: center; align-content: start;
+  padding: 22px 26px 20px; text-align: center; border-left: 1px solid var(--border); transition: background-color .2s ease;
+}
+.ovf-cell:first-child { border-left: 0; }
+.ovf-cell::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform .45s var(--hm-ease); }
+.ovf-cell:hover, .ovf-cell:focus-visible { background: var(--surface-2); outline: none; }
+.ovf-cell:hover::before, .ovf-cell:focus-visible::before { transform: none; }
+.ovf-cell .ovf-fic { width: var(--ovf-ico); height: var(--ovf-ico); color: var(--accent-strong); }
+.ovf-name { margin-top: 10px; font: 500 21px/1.15 var(--font-display); letter-spacing: -0.005em; color: var(--text); text-wrap: balance; }
+.ovf-cell.is-small .ovf-name { font-size: 18px; }
+.ovf-tag { margin-top: 6px; max-width: 460px; font-size: 13px; line-height: 1.5; color: var(--text-2); text-wrap: balance; }
+.ovf-num { align-self: end; margin-top: 12px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ovf-num b { margin-right: 2px; font: 500 22px/1 var(--font-display); color: var(--text); letter-spacing: -0.01em; }
+.ovf-cell.is-small .ovf-num b { font-size: 19px; }
+
+/* Microsoft Fabric underneath: the semantic model, then OneLake as a bar closing the frame's bottom edge */
+.ovf-plat { position: relative; border-top: 1px solid var(--border); }
+.ovf-plat-label {
+  position: absolute; top: 0; left: var(--ovf-pad); transform: translateY(-50%); display: inline-flex; align-items: center; gap: 7px;
+  padding: 0 8px 0 0; background: var(--bg); font-size: 12px; font-weight: 600; color: var(--text-2);
+}
+.ovf-plat-label .ovf-fic { width: 18px; height: 18px; }
+.ovf-bar { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 16px 18px; background: var(--surface-2); }
+.ovf-bar + .ovf-bar { border-top: 1px solid var(--border); }
+.ovf-bar.is-sem { background: transparent; padding-top: 20px; }
+.ovf-bar.is-lake { border-radius: 0 0 calc(var(--radius) - 2px) calc(var(--radius) - 2px); }
+.ovf-bar .ovf-fic { width: var(--ovf-ico); height: var(--ovf-ico); flex: none; }
+.ovf-bar-text { display: grid; gap: 2px; text-align: left; }
+.ovf-bar .ovf-name { margin: 0; font-size: 18px; }
+.ovf-bar .ovf-tag { margin: 0; }
+
+/* Sources: dashed boxes on dashed lines with a chevron at each end, labeled with how each source reaches OneLake */
+.ovf-flow, .ovf-src { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 16px; padding: 0 var(--ovf-pad); }
+.ovf-arrow { position: relative; display: flex; justify-content: center; height: 62px; padding: 4px 0; }
+.ovf-arrow i { position: relative; display: block; width: 0; height: 100%; border-left: 1px dashed var(--border-strong); }
+.ovf-arrow i::before, .ovf-arrow i::after {
+  content: ""; position: absolute; left: 50%; width: 7px; height: 7px; border: 0 solid var(--border-strong); transform: translateX(-50%) rotate(45deg);
+}
+.ovf-arrow i::before { top: 0; border-top-width: 1.25px; border-left-width: 1.25px; }
+.ovf-arrow i::after { bottom: 0; border-bottom-width: 1.25px; border-right-width: 1.25px; }
+.ovf-via { position: absolute; top: 50%; left: calc(50% + 12px); transform: translateY(-50%); font: 500 12px var(--font-mono); color: var(--text-2); white-space: nowrap; }
+.ovf-src { list-style: none; margin: 0; }
+.ovf-source {
+  display: grid; justify-items: center; align-content: start; gap: 6px; padding: 16px 14px 16px; text-align: center;
+  border: 1px dashed var(--border-strong); border-radius: var(--radius-sm);
+}
+.ovf-sic { display: inline-flex; width: var(--ovf-ico); height: var(--ovf-ico); color: var(--text); }
+.ovf-sic img, .ovf-sic svg { display: block; width: 100%; height: 100%; }
+.ovf-source .ovf-name { margin-top: 4px; font-size: 16px; }
+.ovf-source .ovf-tag { margin-top: 0; font-size: 12.5px; }
+.ovf-via-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.ovp-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin: 30px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--text-2); }
+.ovf .ovp-note a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.ovf .ovp-note a:hover { color: var(--accent-strong); }
+
+@media (prefers-reduced-motion: reduce) { .ovf-cell, .ovf-cell::before { transition: none; } }
+@container page (max-width: 1100px) {
+  .ovf-brand-name { font-size: 26px; }
+  .ovf-cell { padding: 20px 16px 18px; }
+  .ovf-via { font-size: 11px; }
+}
+@container page (max-width: 820px) {
+  .ovf-cell { padding: 18px 12px 16px; }
+  .ovf-flow { display: none; }
+  .ovf-src { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+  /* without the arrows, each source says how it reaches OneLake */
+  .ovf-via-sr { position: static; width: auto; height: auto; margin: 2px 0 0; overflow: visible; clip: auto; white-space: normal; font: 500 11.5px var(--font-mono); color: var(--text-2); }
+}
+@container page (max-width: 600px) {
+  .ovf-row-2, .ovf-row-3 { grid-template-columns: minmax(0, 1fr); }
+  .ovf-row-2 .ovf-cell, .ovf-row-3 .ovf-cell { border-left: 0; border-top: 1px solid var(--border); }
+  .ovf-row-2 .ovf-cell:first-child, .ovf-row-3 .ovf-cell:first-child { border-top: 0; }
+  .ovf-brand { position: static; transform: none; justify-content: center; height: auto; padding: 0 0 12px; background: none; white-space: normal; }
+  .ovf-frame { padding-top: 16px; }
+  .ovf-src { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* What the platform does: the two groups of tabs */
+.ov-pillar-table .ov-tgroup th { padding: 18px 0 8px; font-size: 13px; font-weight: 600; color: var(--accent-strong); border-bottom: 1px solid var(--border-strong); white-space: normal; }
+.ov-pillar-table tbody tr:first-child.ov-tgroup th { padding-top: 12px; }
+.ov-pillar-table .ov-tn { display: inline-block; min-width: 26px; font: 500 12px var(--font-mono); color: var(--muted); }
+.ov-pillar-table td:first-child .ds-full { margin-left: 26px; }
+
+/* Linked starting points in the tables: one link per destination */
+.ov .ov-starts a { display: inline-block; margin: 0 18px 2px 0; }
+.ov .ov-starts a:last-child { margin-right: 0; }
+
+/* Section subheadings */
+.ov-h3 { margin: 26px 0 10px; font: 500 17px/1.25 var(--font-display); color: var(--text); }
+
+/* Published hospital benchmarks: one lead figure, then the rest grouped by topic */
+.ov-pain-lead .pain-item { grid-template-columns: 190px minmax(0, 1fr); border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); padding: 20px 0; }
+.ov-pain-lead .pain-num { font-size: 44px; color: var(--accent-strong); }
+.ov-pain-lead .pain-text { font-size: 16px; color: var(--text); }
+.ov-pgroup { margin: 20px 0 0; padding-bottom: 6px; font-size: 13.5px; font-weight: 600; color: var(--accent-strong); }
+.ov-pain .pain-ledger { margin-left: 16px; }
+.ov-pain .pain-num { font-size: 26px; }
+.ov-pain .pain-item { grid-template-columns: 110px minmax(0, 1fr); }
+.ov-pain .pain-src { font-size: 13px; }
+@container page (max-width: 1180px) { .ov-pain .pain-ledger { grid-template-columns: minmax(0, 1fr); } }
+
+/* Fig 3: one worked signal above the architecture */
+.ov-flow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 14px; font-size: 13.5px; color: var(--text); }
+.ov-flow span { margin-right: 6px; color: var(--muted); }
+.ov-flow b { font-weight: 500; }
+.ov-flow i { font-style: normal; color: var(--accent-strong); }
+.ov-pillar-table td:first-child .ds-full { font-size: 13px; }
+
+/* How much earlier the platform sees it (#ovLead): one bar of days gained per kind of problem */
+.ov-lead-sub { margin: 4px 0 14px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+.ov-lead { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border-strong); }
+.ovl-row, .ovl-axis { display: grid; grid-template-columns: minmax(300px, 1.05fr) minmax(0, 1.5fr) 190px; gap: 0 22px; align-items: center; }
+.ovl-row { padding: 13px 0; border-bottom: 1px solid var(--border); }
+.ovl-l { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.ovl-n { color: var(--accent-strong, var(--accent)); font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ovl-name { font-family: var(--font-display); font-size: 17px; font-weight: 500; line-height: 1.25; color: var(--text); }
+.ovl-how { margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.ovl-how span:not(.ovl-sep) { color: var(--text-2); font-weight: 600; }
+.ovl-track { position: relative; height: 22px; }
+.ovl-grid { position: absolute; top: -13px; bottom: -13px; width: 1px; background: var(--border); }
+.ovl-bar { position: absolute; left: 0; top: 3px; height: 16px; background: var(--accent); border-radius: 1px; }
+.ovl-bar.ovl-range { opacity: .32; }
+.ovl-bar.ovl-open { border-right: 0; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+.ovl-v { line-height: 1.2; }
+.ovl-val { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+.ovl-unit { font-size: 12.5px; color: var(--muted); }
+.ovl-axis { padding: 6px 0 0; }
+.ovl-ticks { position: relative; height: 16px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ovl-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.ovl-ticks span:first-child { transform: none; }
+.ovl-ticks span:last-child { transform: translateX(-100%); }
+.ov-lead-note { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+@container page (max-width: 1180px) {
+  .ovl-row, .ovl-axis { grid-template-columns: minmax(220px, 1fr) minmax(0, 1.1fr) 160px; gap: 0 16px; }
+  .ovl-val { font-size: 19px; }
+}
+@container page (max-width: 760px) {
+  .ovl-row { grid-template-columns: minmax(0, 1fr) 130px; row-gap: 8px; }
+  .ovl-l { grid-column: 1 / -1; }
+  .ovl-axis { display: none; }
+}

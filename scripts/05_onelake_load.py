@@ -38,7 +38,8 @@ def header(path) -> list[str]:
 
 
 def table_query(path, cols: list[tuple[str, str]]) -> str:
-    columns = ", ".join(f"'{name}': '{duck_type(t)}'" for name, t in cols)
+    # The optional coding encounters use ten-digit serial numbers, including their diagnosis links.
+    columns = ", ".join(f"'{name}': '{'BIGINT' if name.endswith('ENC_CSN_ID') else duck_type(t)}'" for name, t in cols)
     select = ", ".join(f'CAST("{name}" AS TIMESTAMPTZ) AS "{name}"' if t == "TIMESTAMP" else f'"{name}"' for name, t in cols)
     return (f"SELECT {select} FROM read_csv('{path}', header = true, columns = {{{columns}}}, nullstr = '', "
             f"dateformat = '%Y-%m-%d', timestampformat = '%Y-%m-%d %H:%M:%S')")

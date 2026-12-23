@@ -14,6 +14,27 @@ import { LOCAL_DATA, localApi } from '@/lib/localMode';
 import { getRayfinClient } from '@/services/rayfin/RayfinClientService';
 
 export type { DocumentText, Genome, SearchRequest, SearchResult, SourceId };
+export type {
+  CodingAccount,
+  CodingAction,
+  CodingBundle,
+  CodingChangeKind,
+  CodingCitation,
+  CodingClaim,
+  CodingCode,
+  CodingCodeRef,
+  CodingDrg,
+  CodingEncounter,
+  CodingEpisode,
+  CodingFinding,
+  CodingFoundBy,
+  CodingMed,
+  CodingNote,
+  CodingOrder,
+  CodingResult,
+  CodingSecondReview,
+  CodingTranscript,
+} from '../../rayfin/functions/src/record';
 export { SOURCE_INFO, withGenome } from '../../rayfin/functions/src/record';
 export type PatientBundle = RecordBundle;
 export type Provenance = RecordProvenance;

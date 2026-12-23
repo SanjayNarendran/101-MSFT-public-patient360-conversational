@@ -1,0 +1,62 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+EMERGENCY DEPARTMENT PROVIDER NOTE
+
+Patient: LAKIN, KARLY      MRN: 34516427      DOB: 09/07/1953 (73 y)      Sex: F
+CSN: 9100000002      Arrival: 12/02/2026 06:40      Seen by provider: 06:58
+Provider: Danielle Okoro, MD, Emergency Medicine
+
+CHIEF COMPLAINT
+Cough and fever for 3 days.
+
+HISTORY OF PRESENT ILLNESS
+73-year-old woman with hypertension, hyperlipidemia and an ischemic stroke in 1992 with a residual memory deficit who
+presents with 3 days of cough productive of yellow sputum, fever to 101.4 F at home last night, fatigue and shortness
+of breath when she walks to her mailbox. History from the patient and her daughter, who manages her medicines and
+checks on her every day. No chest pain except soreness from coughing. No leg swelling. No sick contacts. Got her flu
+shot in October. Per her daughter she had pneumonia once about 15 years ago and recovered at home. Never smoker. She
+moved from Framingham, Massachusetts to Charlotte in May to be near her daughter.
+
+PAST MEDICAL HISTORY
+Hypertension. Hyperlipidemia. Ischemic stroke in 1992 with a residual memory deficit. Breast cancer in 2004, treated,
+no recurrence. Multiple small pulmonary nodules on CT in 2021. Chronic sinusitis.
+
+MEDICATIONS
+Lisinopril 10 mg daily. Hydrochlorothiazide 25 mg daily. Simvastatin 10 mg daily. Acetaminophen as needed.
+
+ALLERGIES
+No known drug allergies.
+
+REVIEW OF SYSTEMS
+Positive for cough, fever, fatigue and dyspnea on exertion. Negative for chest pain, hemoptysis, leg swelling,
+abdominal pain, vomiting, dysuria and new confusion.
+
+PHYSICAL EXAM
+Triage vitals: T 38.4 C, HR 104, RR 22, BP 148/86, SpO2 91% on room air.
+General: Tired-appearing, speaking full sentences, no distress at rest.
+Lungs: Crackles at the right base. No wheezes. No retractions.
+Cardiovascular: Regular, mildly tachycardic. No murmur.
+Extremities: No edema.
+Neuro: Alert and oriented to person and place; recalls 1 of 3 words at 5 minutes, which her daughter says is her
+usual. No focal deficit.
+
+ED COURSE AND MEDICAL DECISION MAKING
+Differential includes community-acquired pneumonia and viral bronchitis.
+Orders and results reviewed: CBC with WBC 12.8. BMP with creatinine 0.94. Lactate 1.4. High-sensitivity troponin
+6 ng/L. BNP 88 pg/mL. Blood cultures x2 sent. Chest x-ray per the radiology report: patchy opacity at the right lung
+base that may represent early pneumonia or atelectasis.
+Treatment: acetaminophen 650 mg PO. Ceftriaxone 1 g IV and azithromycin 500 mg IV for suspected community-acquired
+pneumonia. Supplemental oxygen at 2 L by nasal cannula with SpO2 94%.
+Ambulatory pulse oximetry at 09:30 on room air dropped to 88% after 40 feet. Because of the exertional hypoxemia and
+her memory deficit she is not safe for discharge on oral antibiotics today.
+Request for observation placed through the hospitalist intake line at 09:52.
+
+IMPRESSION
+1. Suspected community-acquired pneumonia
+2. Acute cough with fever
+3. Hypoxemia with exertion
+
+DISPOSITION
+Observation, telemetry not required. Condition stable.
+
+Electronically signed by Danielle Okoro, MD on 12/02/2026 at 11:40

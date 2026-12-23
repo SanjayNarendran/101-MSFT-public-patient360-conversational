@@ -1,0 +1,25 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+LABOR PROGRESS NOTE - DECISION FOR CESAREAN
+
+Patient: MORETZ, ALYSSA N      MRN: 88551098      CSN: 9100000005
+Date of service: 12/09/2026 10:05
+Provider: Lauren Castellano, MD, Obstetrics and Gynecology
+
+Cervical exams: 6 cm, 100%, -1 at 05:40; 6 cm, 100%, -1 at 07:50; 6 cm, 100%, -1 at 09:50 by me. Fetal head in left
+occiput transverse position. Montevideo units 220 to 240 since 05:40 on oxytocin 16 mU/min. Membranes ruptured since
+02:15, clear fluid. Afebrile, T max 37.4 C.
+BP 136-149/86-92 since 05:40; one reading of 160/102 at 05:10 was 154/98 on recheck at 05:20 and was not
+treated. Magnesium
+continues. Reflexes 2+.
+Fetal heart tracing: baseline 145, moderate variability, occasional early decelerations, category I.
+
+Assessment: G1P0 at 37w3d with preeclampsia with severe features. Arrest of dilation: no cervical change at 6 cm for
+more than 4 hours with adequate contractions and ruptured membranes.
+
+Plan: Primary low transverse cesarean delivery. Risks including bleeding, transfusion, infection, injury to bowel and
+bladder, and blood clots discussed with the patient and her partner; consent signed. Anesthesia to extend the epidural.
+Cefazolin 2 g and azithromycin 500 mg IV before incision. Type and screen current; 2 units crossmatch-ready. Pediatrics
+aware.
+
+Electronically signed by Lauren Castellano, MD on 12/09/2026 at 10:16

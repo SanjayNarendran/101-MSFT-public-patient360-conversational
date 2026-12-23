@@ -7,7 +7,13 @@ config/.cohort-env
 
 # Everything downloaded or generated: the setup scripts and the research pipelines recreate it.
 data/
+# These directories hold TypeScript packages, not dataset files.
+!apps/approval/packages/data/
+!apps/patient360/rayfin/data/
 research/*/work/
+*.duckdb
+*.duckdb.wal
+.pytest_cache/
 
 .venv/
 __pycache__/

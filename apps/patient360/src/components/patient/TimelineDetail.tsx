@@ -86,7 +86,7 @@ function markFor(marks: Mark[], kind: Mark['kind'], row: Row): Mark | undefined 
 }
 
 function visitLabel(e: Row): string {
-  const cls = VISIT_CLASS[str(e.encounter_class) ?? '']?.label ?? 'Visit';
+  const cls = VISIT_CLASS[str(e.encounter_class) ?? '']?.label ?? 'Encounter';
   return `${cls}, ${fmtDate(str(e.start))}`;
 }
 
@@ -231,7 +231,7 @@ function VisitDetail({ ctx, e }: { ctx: Ctx; e: Row }) {
     <div>
       {b.source === 'epic' ? (
         <div className="mb-5 grid gap-x-10 gap-y-2 text-[13px] md:grid-cols-2 xl:grid-cols-[1fr_1.5fr_1fr_1fr]">
-          <Kv tight rows={[['Reason', term(str(e.reason)) || 'Routine'], ['Type', str(e.encounter_type) ?? '']]} />
+          <Kv tight rows={[['Reason', term(str(e.reason)) || 'Routine'], ['Type', `${str(e.encounter_type) ?? ''}${e.planned ? ' · planned, not seen yet' : ''}`]]} />
           <Kv tight rows={[['Clinician', [str(e.provider), str(e.provider_specialty)?.toLowerCase()].filter(Boolean).join(', ')], ['Department', [str(e.department), str(e.organization)].filter(Boolean).join(', ')]]} />
           <Kv tight rows={[['Duration', fmtDuration(num(e.duration_minutes))], ['Admitted from', str(e.admission_source) ?? '']]} />
           <Kv tight rows={[['Discharged to', str(e.discharge_disposition) ?? ''], ['Encounter', <span className="mono">CSN {str(e.encounter_id)}</span>]]} />
@@ -245,7 +245,9 @@ function VisitDetail({ ctx, e }: { ctx: Ctx; e: Row }) {
       </div>
       )}
       {nothing ? (
-        <div className="t-faint text-[13px]">Nothing else was recorded at this visit.</div>
+        <div className="t-faint text-[13px]">
+          {e.planned ? `Planned for ${fmtDate(str(e.start))}. Its notes and results come once the visit takes place.` : 'Nothing else was recorded at this encounter.'}
+        </div>
       ) : (
         <div className="columns-1 gap-x-12 lg:columns-2 2xl:columns-3">
           {panelsInOrder.map((panel) => {
@@ -295,7 +297,7 @@ function VisitDetail({ ctx, e }: { ctx: Ctx; e: Row }) {
             </Block>
           )}
           {conditions.length > 0 && (
-            <Block title="Diagnosed at this visit">
+            <Block title="Diagnosed at this encounter">
               {conditions.map((c, i) => {
                 const m = markFor(ctx.marks, 'condition', c);
                 return (
@@ -603,10 +605,10 @@ function DiagnosisDetail({ ctx }: { ctx: Ctx }) {
       <div>
         <Block title="Leading up to it" note="synthetic primary care">
           <div className="text-[13px]">
-            {yearBefore.length} visits in the year before diagnosis
+            {yearBefore.length} encounters in the year before diagnosis
             {lastVisit ? (
               <>
-                ; last visit <VisitLink ctx={ctx} encounterId={lastVisit.encounter_id} />
+                ; last encounter <VisitLink ctx={ctx} encounterId={lastVisit.encounter_id} />
               </>
             ) : null}
             .
@@ -1036,7 +1038,7 @@ export function TimelineDetail({
 
   const title =
     mark.kind === 'visit' && b.source !== 'epic'
-      ? `${VISIT_CLASS[str(mark.rows[0].encounter_class) ?? '']?.label ?? 'Visit'}: ${term(str(mark.rows[0].description))}`
+      ? `${VISIT_CLASS[str(mark.rows[0].encounter_class) ?? '']?.label ?? 'Encounter'}: ${term(str(mark.rows[0].description))}`
       : mark.title;
   const silo = SILO[mark.kind] ?? 'Bronze_Oncology_Clinical';
   const epic = b.source === 'epic';

@@ -1,0 +1,38 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+OBSERVATION DISCHARGE SUMMARY
+
+Patient: LAKIN, KARLY      MRN: 34516427      DOB: 09/07/1953      CSN: 9100000002
+Observation start: 12/02/2026 10:15      Discharge: 12/03/2026 16:30
+Attending: Victor Hsu, MD, Hospital Medicine
+Disposition: Home (self-care), daughter to drive and stay with her for the first night
+
+DISCHARGE DIAGNOSES
+1. Suspected community-acquired pneumonia, right base, improving
+2. Hypoxemia with exertion, resolved
+3. Hypertension
+4. Hyperlipidemia
+5. Memory deficit after ischemic stroke in 1992
+
+HOSPITAL COURSE
+Ms. Lakin came to the ED with 3 days of productive cough, fever and breathlessness and had SpO2 88% on room air when
+walking. Chest x-ray showed a patchy opacity at the right base. She was placed in observation for IV ceftriaxone and
+azithromycin and oxygen. She was afebrile from the evening of 12/02. Oxygen was stopped at 07:30 on 12/03; ambulatory
+SpO2 on room air was 92% after 200 feet at 10:00. Blood cultures have no growth at 24 hours. She is eating and walking
+with her cane at her baseline, and her orientation is at her usual level.
+
+CONDITION AT DISCHARGE
+Stable. T 37.1 C, HR 82, BP 132/78, SpO2 95% on room air at rest.
+
+DISCHARGE MEDICATIONS
+- Amoxicillin-clavulanate 875-125 mg PO twice daily for 4 days (new)
+- Azithromycin 250 mg PO daily for 4 days (new)
+- Guaifenesin 600 mg PO twice daily as needed for cough (new)
+- Lisinopril 10 mg daily, hydrochlorothiazide 25 mg daily, simvastatin 10 mg daily (continue)
+The new medicines were added to her pill box with her daughter before discharge.
+
+FOLLOW-UP
+Primary care in 5 to 7 days. Return for fever above 101 F after 48 hours of antibiotics, worsening shortness of
+breath, chest pain or new confusion. Repeat chest x-ray in 6 to 8 weeks.
+
+Electronically signed by Victor Hsu, MD on 12/03/2026 at 17:05

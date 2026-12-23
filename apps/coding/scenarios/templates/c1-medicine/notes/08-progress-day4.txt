@@ -1,0 +1,34 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH PINECREST MEDICAL CENTER
+HOSPITALIST PROGRESS NOTE
+
+Patient: BERNHARD, STANLEY      MRN: 24245484      CSN: 9100000001
+Hospital day 4      Date of service: 11/26/2026 09:10
+Attending: Meera Raghavan, MD, Hospital Medicine
+
+SUBJECTIVE
+Feels much better. Walked the hall twice with PT yesterday. Cough is occasional. Room air since yesterday morning.
+His family is bringing Thanksgiving dinner to the room this afternoon.
+
+OBJECTIVE
+Vitals: T 36.7 C, HR 78, RR 16, BP 128/78, SpO2 95% on room air.
+Lungs: Few crackles at the right base, otherwise clear.
+Neuro: Alert, oriented, conversant, at baseline.
+Labs: WBC 9.6, BUN 66, creatinine 5.12, glucose 138.
+Micro: Blood cultures no growth at 66 hours. Sputum culture reviewed.
+
+ASSESSMENT AND PLAN
+Sepsis due to right lower lobe pneumonia, resolving. Sputum culture reviewed. Change ceftriaxone to cefpodoxime
+200 mg PO once daily (renal dosing) today to complete 7 days of antibiotics through 11/29.
+
+Acute kidney injury, resolved. Creatinine 5.12, near his baseline of 4.8 with chronic kidney disease stage 4. Resume
+amlodipine at discharge. Restart insulin 70/30 at a lower dose, 10 units twice daily, given his A1c of 4.5%.
+
+Encephalopathy resolved.
+
+Type 2 diabetes mellitus with hyperglycemia, improved. Coronary artery disease stable. Anemia of chronic kidney
+disease stable.
+
+Plan discharge home tomorrow if he stays stable on oral antibiotics.
+
+Electronically signed by Meera Raghavan, MD on 11/26/2026 at 11:05

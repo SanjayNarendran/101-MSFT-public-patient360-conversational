@@ -15,12 +15,17 @@ PACS index (`Bronze_PACS`, a Fabric SQL database), the imaging archive (`Bronze_
 (`Bronze_ClinicalDocuments`) and the research silos (`Bronze_Oncology_Clinical`, `_Genomics`, `_Imaging`). The
 `Patient360` lakehouse holds only derived tables (the patient index, demo patients, viewer index, time companions,
 inventory) and the viewer files. Functions query its SQL analytics endpoint, which reaches every other item by
-three-part name, **as the signed-in user** (`ctx.Tokens.Sql`), and sign read-only, folder-scoped OneLake SAS links
-with the user's storage token, so the browser streams files straight from OneLake. Tumour board notes are the only
-app-owned data (`TumorBoardNote`). Production auth is Fabric Entra SSO; `rayfin dev` signs in locally with the Rayfin
+three-part name, **as the application identity** (`ctx.Tokens.Sql`), and sign read-only, folder-scoped OneLake SAS links
+with the app's storage token. The app owns tumour board notes (`TumorBoardNote`) and private Ask history
+(`AskFolder`, `AskChat`, `AskTurn`). Production auth is Fabric Entra SSO; `rayfin dev` signs in locally with the Rayfin
 CLI login (dev-only dynamic import in `src/main.tsx`).
 
 ## Repo map
+
+- Optional Coding tab: `src/components/patient/coding/`, `src/lib/codingView.ts`, `src/lib/codingClaims.ts`.
+  On the local server `/ccc-api` proxies to port 8774. In Fabric the tab reads generated claim previews.
+  [Integration and checks](../coding/README.md#patient-360-integration). Keep search and patient queries
+  usable without `33`; the deployment selects the feature by lakehouse ID.
 
 - `src/` – React UI
 - `src/components/ui/` – Radix-based UI components (shadcn)

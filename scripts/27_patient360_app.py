@@ -72,6 +72,7 @@ def write_config(state: dict) -> dict:
     ws_id = state["workspace_id"]
     items = workspace_items(ws_id)
     config = {"workspaceId": ws_id, "workspaceName": workspace_name(ws_id),
+              "codingEnabled": state.get("coding_lakehouse_id") == items[P360]["id"],
               "sqlServer": sql_endpoint(ws_id, items[P360]["id"]),
               "items": {name: item["id"] for name, item in items.items()},
               "chatUrl": (state.get("patient360_chat") or {}).get("url", ""),
@@ -82,9 +83,16 @@ def write_config(state: dict) -> dict:
     (FUNCTIONS / "src" / "config.generated.ts").write_text(
         "// Written by scripts/27_patient360_app.py for this workspace.\n"
         "export const CONFIG = {\n" + "\n".join(fields) + "\n} as const;\n")
+    # The coding command center's Fabric app (apps/coding/deploy_fabric.py saves it as coding_app): the Coding tab's
+    # links into its worklist and rules and sources go there.
+    ccc_url = ((state.get("coding_app") or {}).get("url") or "").rstrip("/")
     (APP / ".env.production.local").write_text(
-        "# Written by scripts/27_patient360_app.py: the workspace linked from the app header. Not committed.\n"
-        f"VITE_FABRIC_WORKSPACE_ID={ws_id}\nVITE_FABRIC_WORKSPACE_NAME={config['workspaceName']}\n")
+        "# Written by scripts/27_patient360_app.py: the workspace linked from the app header, and the coding command\n"
+        "# center the Coding tab links to. Not committed.\n"
+        f"VITE_FABRIC_WORKSPACE_ID={ws_id}\nVITE_FABRIC_WORKSPACE_NAME={config['workspaceName']}\n"
+        f"VITE_CCC_APP_URL={ccc_url}\n")
+    if config["codingEnabled"] and not ccc_url:
+        print("  No coding command center app yet (coding_app in the state file): the Coding tab's links go to port 8774")
     print(f"Functions configured for {config['workspaceName']} ({ws_id}), SQL endpoint {config['sqlServer']}"
           + ("" if config["chatUrl"] else "\n  No Ask relay yet: run scripts/28_patient360_chat.py deploy, then this again"))
     return config

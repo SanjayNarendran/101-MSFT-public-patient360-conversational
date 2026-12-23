@@ -1,0 +1,60 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH PINECREST MEDICAL CENTER
+DISCHARGE SUMMARY
+
+Patient: BERNHARD, STANLEY      MRN: 24245484      DOB: 11/07/1953 (73 y)      CSN: 9100000001
+Admission date: 11/23/2026      Discharge date: 11/27/2026      Length of stay: 4 days
+Attending: Meera Raghavan, MD, Hospital Medicine
+Discharge disposition: Home with wife (self-care)
+
+DISCHARGE DIAGNOSES
+Principal: Sepsis due to right lower lobe community-acquired pneumonia, resolved
+Secondary:
+- Type 2 diabetes mellitus with hyperglycemia and diabetic kidney disease, on insulin
+- Chronic kidney disease stage 4
+- Anemia of chronic kidney disease
+- Coronary artery disease
+- Hypertriglyceridemia
+- History of non-small cell lung cancer, treated with chemotherapy, no active disease
+- Former smoker
+
+HOSPITAL COURSE
+Mr. Bernhard is a 73-year-old man with insulin-treated type 2 diabetes with diabetic kidney disease, chronic kidney
+disease stage 4 and coronary artery disease who came to the ED with 4 days of productive cough, fever and right
+pleuritic chest pain and a day of confusion. He met sepsis criteria on arrival with fever, tachycardia, tachypnea,
+leukocytosis with bandemia and lactate 3.6, and chest x-ray showed right lower lobe consolidation. Blood cultures were
+drawn and ceftriaxone given within the first hour, followed by azithromycin and 30 mL/kg of crystalloid, and his blood
+pressure responded without vasopressors. He was admitted to progressive care.
+
+His mental status and kidney function returned to baseline as the infection was treated. He completed 3 days of
+azithromycin and 3 days of ceftriaxone and was changed to cefpodoxime, dosed for his kidney function, on 11/26. Oxygen
+was weaned to room air on 11/25. Blood cultures have no growth to date (final pending). Sputum culture reviewed.
+Amlodipine and his home insulin were held; amlodipine restarts now, and insulin 70/30 restarts at a lower dose because
+his A1c was 4.5% in July. He was seen by nutrition for a poor appetite, which has improved.
+
+PROCEDURES
+None.
+
+CONDITION AT DISCHARGE
+Good. Afebrile for more than 72 hours. SpO2 96% on room air. Alert and oriented, at baseline per his wife. Ambulating
+independently.
+
+DISCHARGE LABS
+WBC 8.7, Hgb 10.4, BUN 61, creatinine 4.96, glucose 131.
+
+DISCHARGE MEDICATIONS
+- Cefpodoxime 200 mg PO once daily through 11/29/2026 (new)
+- Insulin 70/30 10 units subcutaneously twice daily (changed from 18 units twice daily)
+- Amlodipine 5 mg PO daily (resume)
+- Clopidogrel 75 mg PO daily (continue)
+- Simvastatin 20 mg PO daily (continue)
+- Nitroglycerin 0.4 mg spray as needed (continue)
+
+FOLLOW-UP
+Dr. Abernethy, his PCP, in 2 to 3 weeks with a BMP to recheck kidney function and review glucose logs. Nephrology
+referral to establish care here. Oncology referral to continue lung cancer surveillance. Chest x-ray in 6 to 8 weeks to
+confirm the consolidation clears. Final blood cultures will be followed by the hospitalist team.
+
+Time spent on discharge: more than 30 minutes, including medication reconciliation and insulin teaching with his wife.
+
+Electronically signed by Meera Raghavan, MD on 11/27/2026 at 14:40

@@ -1,0 +1,41 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO MEDICAL CENTER, BOSTON - NEPHROLOGY
+NEW PATIENT CONSULTATION (outside record, received through Care Everywhere)
+
+Patient: BERNHARD, STANLEY      MRN: 24245484      DOB: 11/07/1953 (71 y)      Sex: M
+CSN: 9100000007      Date of service: 10/20/2025 14:00
+Provider: Faisal Rahimi, MD, Nephrology
+Referring provider: Lon Quitzon, MD, General Practice
+
+REASON FOR CONSULTATION
+Falling eGFR and albuminuria in a man with long-standing diabetic kidney disease.
+
+HISTORY OF PRESENT ILLNESS
+Mr. Bernhard is a 71-year-old man with type 2 diabetes since 1982 and diabetic kidney disease since 1993, referred for
+an eGFR of 15 to 26 over the past year with a urine albumin-creatinine ratio of 164 to 245 mg/g. He received cisplatin
+and paclitaxel for lung cancer from 12/2021. He feels well apart from fatigue. No NSAID use, no urinary symptoms.
+
+MEDICATIONS
+Insulin 70/30 twice daily. Clopidogrel 75 mg daily. Amlodipine 5 mg daily. Simvastatin 20 mg daily. Nitroglycerin
+spray as needed.
+
+PHYSICAL EXAM
+BP 134/78, HR 74, weight 86.4 kg. No edema. Lungs clear. Heart regular.
+
+DATA
+10/18/2025: creatinine 3.8 mg/dL, eGFR 26.3 mL/min/1.73 m2, urine albumin-creatinine ratio 245.4 mg/g. Hemoglobin A1c
+4.5%. Renal ultrasound 09/2025: kidneys 9.6 and 9.8 cm, increased echogenicity, no hydronephrosis.
+
+ASSESSMENT AND PLAN
+Chronic kidney disease stage 4 (G4, A3), from diabetic kidney disease, with a possible contribution from cisplatin.
+eGFR has stayed under 30 for more than 3 months.
+- Avoid NSAIDs and IV contrast where possible; renally dose all medicines.
+- His A1c of 4.5% on insulin raises the risk of low sugars as kidney function falls; ask his primary care physician to
+  review the insulin dose.
+- Kidney diet teaching; discussed kidney replacement options for the future.
+- BMP and urine albumin-creatinine ratio in 3 months.
+- Return to nephrology clinic in 3 months.
+
+Thank you for this consultation.
+
+Electronically signed by Faisal Rahimi, MD on 10/20/2025 at 16:22

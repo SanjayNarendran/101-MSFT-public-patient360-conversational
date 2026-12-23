@@ -1,0 +1,18 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+NEWBORN PROGRESS NOTE
+
+Patient: MORETZ, GIRL ALYSSA      MRN: 88551099      CSN: 9100000006
+Date of service: 12/10/2026 09:00
+Provider: Naomi Park, MD, Pediatrics (Newborn Hospitalist)
+Day of life 1
+
+Breastfeeding every 2 to 3 hours, latching well per lactation. 3 voids and 2 meconium stools in 24 hours.
+Weight 3,105 g (down 2.4% from birth). T 36.9 C, HR 138, RR 44.
+Exam: Active and alert, no jaundice, lungs clear, no murmur, abdomen soft, good tone.
+Hepatitis B vaccine given 12/09 at 15:00.
+
+Assessment and plan: Healthy term female infant, doing well. Continue breastfeeding. Transcutaneous bilirubin, metabolic
+screen, hearing screen and CCHD screen today.
+
+Electronically signed by Naomi Park, MD on 12/10/2026 at 09:25

@@ -8,8 +8,8 @@ the **Demo Setup** agent ([.github/agents/demo-setup.agent.md](../.github/agents
 Steps marked **[person]** need the person: signing in, accepting a licence, clicking in a web page or copying a secret.
 The agent says exactly what to do, waits, and then checks the result.
 
-The repository holds code only. Every dataset is downloaded from its publisher during setup, onto this computer, and
-uploaded to the person's own OneLake. The [README](../README.md) describes what each stage builds.
+Setup downloads public inputs, runs the simulation code and builds the databases on this computer. Only the Fabric
+steps upload data. The [README](../README.md) describes what each stage builds.
 [patient-360.md](patient-360.md) and [fabric-hosted-discovery.md](fabric-hosted-discovery.md) are the design notes of
 the original deployment; names in angle brackets there stand for this deployment's own.
 
@@ -17,6 +17,47 @@ Rough timings: Stage 1 takes about 20 minutes, Stage 2 takes 5 to 6 hours with a
 quick sample), Stage 3 about 30 minutes, Stage 4 about 30 minutes, the Discovery tab another 30, and Patient 360 with
 Ask about an hour, plus the research pipelines (step 9.1): several hours, mostly downloads and slide tiling. Stages run
 one after another; the research pipelines can run in a second terminal while Stages 1 to 4 run.
+
+## Local setup without Fabric
+
+First ask which apps the person wants, whether to use Copilot and whether they want any cloud deployment.
+For a local install, skip the tenant questions and all deployment steps. Use a new checkout, a local disk with
+room for the inputs and working files (allow 25 GB for this path), Python 3.12, git and Node 22.12+ (22.x) or 24.
+Coding also needs a JDK 17. Check `df -h .`, `python3.12 --version`, `node -v` and the ports before starting.
+No private repository, release asset or database server is required.
+
+Choose the shortest path:
+
+| Requested app | Inputs and checks |
+|---|---|
+| Coding Command Center alone | Go straight to the [Coding build](../apps/coding/README.md#build-from-a-fresh-checkout). Use offline reader mode unless the person opts in to model calls. |
+| Patient 360 with Coding | Run the shared local steps below, then the [Coding build](../apps/coding/README.md) and its [Patient 360 integration](../apps/coding/README.md#patient-360-integration). |
+| Revenue Cycle | Run the shared local steps through `11`, then the [Revenue Cycle build](../apps/rcm/README.md). |
+| Digital Quality Measures | Requires the local OMOP tables from step 6. If absent, complete the prerequisites in the tenant runbook with the person, including the step `13` licence. Never substitute test rows for their OMOP data. See [Digital Quality Measures](../apps/dqm/README.md). |
+
+From the repository root (clone with step 3.1 if needed), install the dependencies once. Check the source terms
+in the [README](../README.md#licences-and-attribution) before downloading. Steps `01` and `02` download Synthea
+and imaging metadata and annotations (about 4 GB), then generate 3,539 synthetic EHR records. `08` builds the
+imaging plan and `11` writes the documents. There is no DICOM pixel transfer or active capacity on this path.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+export PATH="$PWD/.venv/bin:$PATH"
+.venv/bin/python scripts/01_download_sources.py
+.venv/bin/python scripts/02_generate_epic_data.py
+.venv/bin/python scripts/08_build_pacs_manifest.py
+.venv/bin/python scripts/11_generate_documents.py --no-upload
+```
+
+For the patient record, run `.venv/bin/python scripts/24_patient360_data.py --local-only`. This skips data requests
+and treats studies as offline. Research patients and viewers need the additional steps in section 9. Check that
+`data/generated/p360/p360_patient.parquet` exists. If adding the Coding tab, **now** follow the Coding guide above.
+Otherwise run `(cd apps/patient360 && npm ci --legacy-peer-deps && npm run dev:local)` and open
+`http://localhost:5178`. Without the coding load, the list and charts work without coding tables.
+
+In separate terminals, run the selected apps. Use the health checks under [Optional application checks](#optional-application-checks).
+Stop here for a local install. Never run `--fabric`, `--upload`, `rayfin up` or a relay deployment on this path.
 
 ## 1. Questions to ask first
 
@@ -35,6 +76,8 @@ Ask all of these before running anything, and write the answers into the environ
 | 9 | Patient 360's research data (step 9.1): the 15 TCGA research patients (about 30 GB to download, 60 GB on disk), and the six showcase studies with the CyCIF slide at full resolution (52 GB), half (16 GB) or left out (3 GB)? | ask | step 9.1 |
 | 10 | Patient 360's full-size studies and atlas files (scripts `31` and `32`, about 32 GB)? | ask | step 9.1 |
 | 11 | Pause the capacity, and stop the Container Apps, whenever work is finished? | yes | |
+| 12 | Which additional apps: Coding Command Center, the Coding tab in Patient 360, Revenue Cycle or Digital Quality Measures? Local or protected Fabric hosting? | opt in | [Application checks](#optional-application-checks) |
+| 13 | For hosted Revenue Cycle or Digital Quality Measures, is the dedicated shared chat relay needed? Is the audience authorised for both datasets? | off | `RCM_DQM_*` in the named environment, [relay guide](../apps/rcm/FABRIC_DEPLOY.md) |
 
 Check the free disk space against the answers (section 2, *This computer*) before starting.
 
@@ -98,11 +141,11 @@ Rayfin secret.
   the local Discovery app and Ask (steps 7 and 9.2).
 - OpenSSL 3, for the SQL driver. On macOS: `brew install openssl@3`; the scripts put Homebrew's copy on the library
   path themselves.
-- Node.js 20, 22 or 24. The Rayfin CLI rejects other versions, including Node 26. On macOS: `brew install node@24`;
+- Use Node.js 22.12+ (22.x) or 24 for all apps. The Rayfin CLI also accepts 20 but Coding needs a newer version. On macOS: `brew install node@24`;
   the scripts find Homebrew's `node@24`, `node@22` or `node@20`, or set `NODE_HOME`. For `npx rayfin` by hand, put it
   first on the path: `PATH=/opt/homebrew/opt/node@24/bin:$PATH`.
-- Java 17 or newer, for the research patients' synthetic primary care (Synthea, step 9.1). On macOS:
-  `brew install openjdk@21`.
+- Use a JDK 17 for the coding grouper and for Synthea (step 9.1). On macOS:
+  `brew install openjdk@17` and `export CCC_JAVA_HOME="$(brew --prefix openjdk@17)"`.
 - AzCopy, for Patient 360's file uploads (`brew install azcopy`). It signs in with the Azure CLI.
 - Disk, by part (on macOS the copies into `data/generated` are APFS clones and take no extra space; on Linux add the
   last column):
@@ -279,7 +322,8 @@ output is deterministic: the study question finds 358 patients.
 
 Open the repository folder in VS Code. `.vscode/mcp.json` registers the **cohort-discovery** MCP server (this
 repository's `scripts/cohort_mcp.py`, which uses `config/.cohort-env`) and **FabricIQ** (Microsoft's hosted MCP server,
-for the optional DAX agent). Start them from the MCP view, then pick the **Cohort Discovery** agent in Copilot Chat.
+for the optional DAX agent). Start **cohort-discovery** from the MCP view, then pick the **Cohort Discovery** agent
+in Copilot Chat. Leave **FabricIQ** stopped unless the person chose the DAX agent.
 Both use the `az login` identity. The GitHub Copilot CLI reads `.mcp.json` at the repository root instead, which
 registers FabricIQ for it. The Cohort Explorer (DAX) agent names the `MedicalCohortDemo` workspace in
 `.github/agents/cohort-explorer-dax.agent.md`; with another workspace name, change it in that file.
@@ -515,6 +559,11 @@ The capacity must be running.
 
 Skip the lines for the parts left out in 9.1.
 
+The Coding integration is optional. After this initial deployment, follow
+[Coding in Fabric](../apps/coding/README.md#optional-fabric-hosting). Run the coding export and `33` again after
+rebuilding the index with `24`. The Fabric functions read SQL and OneLake with the app identity; restrict app
+access to users authorised to see the entire demo. Ask chat history is scoped to the signed-in user.
+
 - `25 --upload-only` creates the lakehouse `Patient360` and copies the viewer files (about a minute).
 - `26 --upload-local` creates `Bronze_Oncology_Clinical`, `Bronze_Oncology_Genomics` and `Bronze_Oncology_Imaging`,
   writes their tables and uploads their files; the slides make it about 28 GB.
@@ -567,6 +616,23 @@ Check: `curl -s https://<relay>/healthz` answers `{"ok":true,"mode":"relay",...}
 **Ask**, select **Sign in with GitHub** and authorise the OAuth App, then ask a starter question: the steps stream in
 and the answer shows the record's viewers; it is saved under *Your chats*, private to each user, in the app's Rayfin
 database.
+
+## Optional application checks
+
+Run the requested local builders from the root. Keep the serving processes in separate terminals. Stop before
+publishing to Fabric unless the person explicitly chose that option.
+
+| App | Build and run | Verify |
+|---|---|---|
+| [Coding](../apps/coding/README.md) | Follow the reference download, scenario generation, export and web build in the linked guide. Keep `CCC_JOBS=0 CCC_CHANGEWATCH=0` for a fixed demo. | `http://127.0.0.1:8774/api/health` reports `ok`. Check Overview, Changes and Worklist. For integration, open a code mismatch at `http://localhost:5178` and follow a citation. |
+| [Revenue Cycle](../apps/rcm/README.md) | After `01`, `02`, `08`, `11`: `.venv/bin/python apps/rcm/build_rcm_data.py`, then `NO_CHAT=1 .venv/bin/python apps/rcm/copilot/server.py`. | `http://127.0.0.1:8773/healthz` reports `db: true`. Open a total in Explore and check its accounts. |
+| [Digital Quality Measures](../apps/dqm/README.md) | After `14`: `.venv/bin/python apps/dqm/build_dqm_data.py`, then `NO_CHAT=1 .venv/bin/python apps/dqm/copilot/server.py`. | `http://127.0.0.1:8772/healthz` reports `db: true`. Select a hospital, review its measures and open the worklist. |
+
+Local Copilot chat is opt-in: sign in with a Copilot-enabled account and restart the dashboard without `NO_CHAT`.
+For hosted snapshots use the [dashboard deployment guide](../apps/rcm/FABRIC_DEPLOY.md) or the
+[Coding deployment guide](../apps/coding/README.md#optional-fabric-hosting). The dashboards' optional Azure
+relay uses a separate GitHub OAuth App and Container App from Discovery and Ask. Each viewer needs Copilot access.
+Do not upload local chats, environment files, generated assets or databases to Git.
 
 ## 10. The presentation
 

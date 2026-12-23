@@ -172,9 +172,36 @@ export type LocalApi = {
 
 export function createLocalApi(root: string): LocalApi {
   let ready: Promise<DuckDBInstance> | null = null;
+  let stamp = '';
   const tables = new Map<string, string[]>();
+  const codingEnabled = () => tables.get(N.p360)?.includes('p360_coding_finding') ?? false;
 
-  const connect = () =>
+  // The Parquet files behind the catalogs, with their sizes and times: when a script rewrites them (33 adds tables and
+  // widens columns), the catalogs are attached again, since DuckDB's views keep the types they were created with.
+  const filesStamp = () =>
+    catalogs(root)
+      .map((c) =>
+        existsSync(c.dir)
+          ? readdirSync(c.dir)
+              .filter((f) => f.endsWith('.parquet'))
+              .sort()
+              .map((f) => {
+                const st = statSync(resolve(c.dir, f));
+                return `${f}:${st.size}:${st.mtimeMs}`;
+              })
+              .join(',')
+          : ''
+      )
+      .join('|');
+
+  const connect = () => {
+    const now = filesStamp();
+    if (ready && now !== stamp) ready = null;
+    stamp = now;
+    return open();
+  };
+
+  const open = () =>
     (ready ??= (async () => {
       const index = resolve(root, 'data', 'generated', 'p360', 'p360_patient.parquet');
       if (!existsSync(index)) {
@@ -233,17 +260,20 @@ export function createLocalApi(root: string): LocalApi {
   return {
     async searchPatients(req) {
       const tracer = new Tracer(await connect());
-      const { count, list, params } = searchSql('duckdb', N, req);
+      const coding = codingEnabled();
+      const { count, list, params } = searchSql('duckdb', N, req, coding);
+      const sources = ['p360_patient', 'PATIENT', 'PAT_ENC', 'Study', 'document_index'];
+      if (coding) sources.push('p360_coding_finding');
       const [total, patients] = await Promise.all([
         tracer.run('count', ['p360', 'clarity'], ['p360_patient'], count, params),
-        tracer.run('patients', ['p360', 'clarity', 'pacs', 'documents'], ['p360_patient', 'PATIENT', 'PAT_ENC', 'Study', 'document_index'], list, params),
+        tracer.run('patients', ['p360', 'clarity', 'pacs', 'documents'], sources, list, params),
       ]);
       return {
         patients,
         total: Number(total[0]?.n ?? 0),
         offset: req.offset ?? 0,
         limit: req.limit ?? 10,
-        provenance: tracer.provenance(searchSql('tsql', N, req).list),
+        provenance: tracer.provenance(searchSql('tsql', N, req, coding).list),
       };
     },
 
@@ -280,7 +310,7 @@ export function createLocalApi(root: string): LocalApi {
       );
       if (!head.length) throw new Error(`Patient ${patientId} not found`);
       const params = { id: patientId, mrn: String(head[0].mrn) };
-      const defs = [...epicQueries('duckdb', N), ...(Number(head[0].has_genome) === 1 ? epicGenomeQueries('duckdb', N) : [])];
+      const defs = [...epicQueries('duckdb', N, codingEnabled()), ...(Number(head[0].has_genome) === 1 ? epicGenomeQueries('duckdb', N) : [])];
       const results = await Promise.all(
         defs.map((q) => tracer.run(q.id, q.sources, q.tables, q.sql, params).catch((e) => (optional(q.id) ? [] : Promise.reject(e))))
       );

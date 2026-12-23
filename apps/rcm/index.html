@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Revenue Cycle Insights and Operational Intelligence · Microsoft Fabric</title>
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#FAF9F5" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/chat.css" />
+  <link rel="stylesheet" href="assets/rcm.css" />
+  <link rel="stylesheet" href="assets/tab-insights.css" />
+  <link rel="stylesheet" href="assets/tab-operations.css" />
+  <link rel="stylesheet" href="assets/tab-intelligence.css" />
+  <link rel="stylesheet" href="assets/glossary.css" />
+  <link rel="stylesheet" href="assets/tab-explore.css" />
+  <link rel="stylesheet" href="assets/tab-reports.css" />
+  <link rel="stylesheet" href="assets/overview.css" />
+  <link rel="stylesheet" href="assets/pipeline.css" />
+  <link rel="stylesheet" href="assets/actions.css" />
+  <link rel="stylesheet" href="assets/worklist.css" />
+  <link rel="stylesheet" href="assets/tab-briefing.css" />
+  <link rel="stylesheet" href="assets/deck.css" />
+  <link rel="stylesheet" href="assets/layout.css" />
+  <link rel="prefetch" href="assets/explore.js" as="script" id="exploreData" />
+</head>
+<body>
+  <script src="assets/js/icons.js"></script>
+  <div class="page" id="page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#overview" aria-label="Revenue Cycle, overview">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">Revenue Cycle</span>
+          <span class="brand-sub">on Microsoft Fabric</span>
+        </a>
+        <div class="view-tabs" role="tablist" aria-label="Views">
+          <a class="view-tab" role="tab" id="tab-overview" href="#overview" data-view="overview" aria-controls="view-overview"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-overview"></use></svg><span>Overview</span></a>
+          <a class="view-tab" role="tab" id="tab-briefing" href="#briefing" data-view="briefing" aria-controls="view-briefing"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-briefing"></use></svg><span>Briefing</span></a>
+          <a class="view-tab" role="tab" id="tab-insights" href="#insights" data-view="insights" aria-controls="view-insights"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-insights"></use></svg><span>Insights</span></a>
+          <a class="view-tab" role="tab" id="tab-operations" href="#operations" data-view="operations" aria-controls="view-operations"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pipeline"></use></svg><span>Operations</span></a>
+          <a class="view-tab" role="tab" id="tab-oi" href="#oi" data-view="oi" aria-controls="view-oi"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-operations"></use></svg><span>Operational Intelligence</span></a>
+          <a class="view-tab" role="tab" id="tab-explore" href="#explore" data-view="explore" aria-controls="view-explore"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-explore"></use></svg><span>Explore</span></a>
+          <a class="view-tab" role="tab" id="tab-reports" href="#reports" data-view="reports" aria-controls="view-reports"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-reports"></use></svg><span>Reports</span></a>
+          <a class="view-tab" role="tab" id="tab-ask" href="#ask" data-view="ask" aria-controls="view-ask"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-ask"></use></svg><span>Ask<span class="vt-more">&nbsp;Copilot</span></span></a>
+          <span class="view-tab-ink" aria-hidden="true"></span>
+        </div>
+        <div class="actions">
+          <span class="source-id mono" id="sourceId" title="Built from simulated accounts, synthetic charts and public benchmarks">Contoso Health · Synthetic</span>
+          <button type="button" class="qc-launch" id="qcLaunch" aria-controls="sideChat" aria-expanded="false" title="Quick chat: ask Copilot beside the dashboard">
+            <svg class="cp-mark" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M1 2h14v10H8l-5 3v-3H1zM3 4v6h2v1.5L7.5 10H13V4z" fill-rule="evenodd"/></svg>
+            <span>Quick chat</span>
+          </button>
+          <div class="seg" id="themeSeg" role="group" aria-label="Color theme">
+            <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
+            <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+      </div>
+      <div class="section-bar" id="sectionBar">
+        <div class="section-bar-inner">
+          <nav class="chapter-pills" id="sectionBarPills" aria-label="Sections"></nav>
+          <a class="section-bar-name" id="sectionBarName" href="#insights"></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <main id="view-overview" class="view ov" role="tabpanel" aria-labelledby="tab-overview" hidden>
+      <section class="hero ov-hero">
+        <div class="pillar-eyebrow" id="ovEyebrow">Contoso Health · seven hospitals · synthetic data</div>
+        <h1 class="headline" id="ovHeadline">Every visit at seven hospitals, from scheduling to the last dollar collected</h1>
+        <p class="lede" id="ovLede">The revenue cycle is the work that turns a scheduled visit into payment, from checking coverage to collecting what the patient owes. This platform puts Contoso Health's Epic data, claims, remittances and clinical documents in one place on Microsoft Fabric. Insights covers the past, today and the forecasts, Operations and Operational Intelligence cover the work to do today, and three more tabs give each person a way into the same data.</p>
+      </section>
+
+      <section class="ov-pieces" id="ovPieces" aria-label="How the platform fits together"></section>
+
+      <section class="doc-sec" id="ov-predict">
+        <div class="doc-head">
+          <h2>Predicting instead of reporting</h2>
+          <p>A monthly denial report shows a payer's change in the middle of the following month. A weekly test shows it while the claims are still arriving.</p>
+        </div>
+        <div class="doc-body">
+          <div class="fig">
+            <div class="card-head">
+              <div>
+                <div class="eyebrow">Fig 1 · UnitedHealthcare Medicare Advantage, inpatient level-of-care denials</div>
+                <h3 id="ovPredictTitle">When each method would have shown the change</h3>
+                <p class="sub" id="ovPredictSub"></p>
+              </div>
+            </div>
+            <div class="chart" id="ovPredict"></div>
+          </div>
+          <h3 class="ov-h3" id="ovLeadTitle">How much earlier the platform sees it</h3>
+          <p class="ov-lead-sub" id="ovLeadSub">Days of warning over a monthly report, for six kinds of problem. Each row says when the report shows it and when the platform does.</p>
+          <ol class="ov-lead" id="ovLead" aria-label="Days of warning by kind of problem"></ol>
+          <p class="ov-lead-note" id="ovLeadNote"></p>
+        </div>
+      </section>
+
+
+      <section class="doc-sec" id="ov-what">
+        <div class="doc-head">
+          <h2>What revenue cycle management is</h2>
+          <p>HFMA defines it as all administrative and clinical functions that contribute to the capture, management and collection of patient service revenue.</p>
+        </div>
+        <div class="doc-body">
+          <p class="ov-p">A hospital is paid weeks after it delivers care, and only if a chain of steps goes right. The patient's coverage has to be active and correctly recorded. Many services need the payer's approval in advance. The care has to be documented well enough to support the codes, and the codes have to match the payer's rules. The claim has to pass the hospital's edits, the clearinghouse and the payer. Then the remittance has to be checked against the contract, the denials worked before their deadlines, and the patient's share collected. A miss at any step becomes a denial, a delay, an underpayment or a write-off.</p>
+          <div class="fig ov-journey-fig">
+            <div class="card-head">
+              <div>
+                <div class="eyebrow">Fig 2 · The revenue cycle at Contoso Health</div>
+                <h3>Twelve steps from scheduling to payment</h3>
+                <p class="sub">Under each step, this health system's result for FY2026 to date. The document count is the whole collection.</p>
+              </div>
+            </div>
+            <div class="chart" id="ovJourney"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table ov-tx">
+              <thead><tr><th>Transaction</th><th>Standard</th><th>What it carries</th></tr></thead>
+              <tbody>
+                <tr><td>Eligibility</td><td class="mono">X12 270/271</td><td>Is the patient covered, by which plan, with how much deductible left</td></tr>
+                <tr><td>Authorization</td><td class="mono">X12 278; FHIR from 2027</td><td>Has the payer approved the service in advance</td></tr>
+                <tr><td>Claim</td><td class="mono">X12 837I, 837P</td><td>What was done, how it is coded and what it costs</td></tr>
+                <tr><td>Claim status</td><td class="mono">X12 276/277, 277CA</td><td>Where the claim is; whether the clearinghouse or payer rejected it</td></tr>
+                <tr><td>Remittance</td><td class="mono">X12 835</td><td>What the payer paid, adjusted or denied, with CARC and RARC reason codes</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="ov-users">
+        <div class="doc-head">
+          <h2>Who uses it</h2>
+          <p>Each role sees its own findings first. Choose a role above the findings on Insights or Operational Intelligence.</p>
+        </div>
+        <div class="doc-body">
+          <div class="table-wrap">
+            <table class="data-table ov-roles">
+              <thead><tr><th>Role</th><th>The questions they ask</th><th>Where they start</th></tr></thead>
+              <tbody id="ovRoles"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="ov-pain">
+        <div class="doc-head">
+          <h2>Published hospital benchmarks</h2>
+          <p>Industry benchmarks and surveys from 2025 and 2026. Each figure names its source and year.</p>
+        </div>
+        <div class="doc-body">
+          <div class="ov-pain" id="ovPain"></div>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="ov-pillars">
+        <div class="doc-head">
+          <h2>What the platform does</h2>
+          <p>Insights covers the past, today and the forecasts; Operations shows where every account sits and what the agent prepared; Operational Intelligence lists the work for each team today. Three more tabs are ways into the same data, and the Briefing puts what leaders need from all six on one page.</p>
+        </div>
+        <div class="doc-body">
+          <div class="table-wrap">
+            <table class="data-table ov-pillar-table">
+              <thead><tr><th>Tab</th><th>The question it answers</th><th>Start with</th></tr></thead>
+              <tbody>
+                <tr class="ov-tgroup"><th colspan="3" scope="colgroup">Understand, then act</th></tr>
+                <tr><td><span class="ov-tn">01</span><a href="#insights"><b>Insights</b></a><span class="ds-full">The past, today and the forecasts</span></td><td>What happened, where do we stand, and what comes next?</td><td class="ov-starts"><a href="#int-warnings">Early warnings</a><a href="#ins-revenue">Revenue to cash</a><a href="#ins-denials">Denials by reason and owner</a><a href="#int-cash">13-week cash forecast</a></td></tr>
+                <tr><td><span class="ov-tn">02</span><a href="#operations"><b>Operations</b></a><span class="ds-full">Today</span></td><td>Where does every open account sit, and what has the agent prepared?</td><td class="ov-starts"><a href="#ops-pipeline">Every account at each step</a><a href="#ops-actions">Agent actions waiting for approval</a></td></tr>
+                <tr><td><span class="ov-tn">03</span><a href="#oi"><b>Operational Intelligence</b></a><span class="ds-full">Today</span></td><td>What should each team work on today?</td><td class="ov-starts"><a href="#ops-today">Today's work across <span data-ov="queues">16</span> queues</a><a href="#ops-auth">Authorizations</a><a href="#ops-capacity">Team capacity</a></td></tr>
+                <tr class="ov-tgroup"><th colspan="3" scope="colgroup">Three ways into the same data</th></tr>
+                <tr><td><span class="ov-tn">04</span><a href="#reports"><b>Reports</b></a></td><td>What do I print, file or send?</td><td class="ov-starts"><a href="#reports">Download one of <span data-ov="reports">23</span> reports as PDF or Excel</a></td></tr>
+                <tr><td><span class="ov-tn">05</span><a href="#explore"><b>Explore</b></a></td><td>What is behind this number?</td><td class="ov-starts"><a href="#explore">Compare payers, hospitals or months, down to the account</a></td></tr>
+                <tr><td><span class="ov-tn">06</span><a href="#ask"><b>Ask Copilot</b></a></td><td>Anything else</td><td class="ov-starts"><a href="#ask">Ask a question, or have Copilot draft an appeal from the chart for a person to review</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="ov-data">
+        <div class="doc-head">
+          <h2>Where the data comes from</h2>
+          <p>Every patient and every dollar is synthetic. Payer names are real; their rates and behavior in this data are made up.</p>
+        </div>
+        <div class="doc-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Source</th><th>Contents</th><th>Used for</th></tr></thead>
+              <tbody id="ovData"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="ov-fabric">
+        <div class="doc-head">
+          <h2>How it runs on Microsoft Fabric</h2>
+          <p>The demo uses the local build of the synthetic tables that Stage 1 writes directly to OneLake as Delta. This diagram shows how a production system could extend that design.</p>
+        </div>
+        <div class="doc-body">
+          <div class="fig">
+            <div class="card-head">
+              <div>
+                <div class="eyebrow">Fig 3 · Architecture</div>
+                <h3>From Epic and the payers to the people doing the work</h3>
+                <p class="sub">The design for a production deployment. The note under the figure describes what this demo runs.</p>
+              </div>
+            </div>
+            <p class="ov-flow" aria-label="One signal through the design"><span>One signal through it</span><b>Remittance</b><i aria-hidden="true">→</i><b>Denial rate</b><i aria-hidden="true">→</i><b>Weekly check</b><i aria-hidden="true">→</i><b>Alert</b><i aria-hidden="true">→</i><b>Managed care</b></p>
+            <div class="chart" id="ovArch"></div>
+          </div>
+          <p class="ov-p ov-note" id="ovArchNote">The dashboard runs locally or as a protected Fabric app. Python builds the models, charts and a DuckDB database. In Fabric the optional Azure Container App relay reads the database for Explore and GitHub Copilot; it does not query a live semantic model.</p>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="ov-reports">
+        <div class="doc-head">
+          <h2>From reports to one platform</h2>
+          <p>Reports a revenue cycle team at an Epic site typically keeps, and where each one lives here.</p>
+        </div>
+        <div class="doc-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Report today</th><th>Usually built with</th><th>Here</th></tr></thead>
+              <tbody>
+                <tr><td>Hospital billing AR aging by payer</td><td>Clarity SQL, SSRS paginated report</td><td><a href="#ins-ar">Accounts receivable on Insights</a>, refreshed with the data, every payer and bucket</td></tr>
+                <tr><td>DNFB by reason and hospital</td><td>Radar dashboard, Excel</td><td>The <a href="#ops-dnfb">DNFB board</a> on Operational Intelligence and the <a href="#int-backlog">coding backlog forecast</a> on Insights</td></tr>
+                <tr><td>Denials by CARC, payer and department</td><td>Excel pivot from remittance extracts</td><td><a href="#ins-denials">Denials on Insights</a>, with owner and preventable share</td></tr>
+                <tr><td>Payer scorecard for the contracting meeting</td><td>Monthly slide deck</td><td>The <a href="#ins-payers">payer scorecard</a> and the <a href="#int-warnings">early warnings</a> on Insights</td></tr>
+                <tr><td>Coder productivity and backlog</td><td>Excel from Reporting Workbench</td><td><a href="#ops-capacity">Team capacity</a> on Operational Intelligence</td></tr>
+                <tr><td>Cash forecast</td><td>Finance spreadsheet</td><td>The <a href="#int-cash">13-week cash forecast</a> on Insights, simulated from every open claim and backtested</td></tr>
+                <tr><td>Underpayments</td><td>Vendor portal or contract management tool</td><td><a href="#int-underpay">Underpayments</a> on Insights, against the contract model</td></tr>
+                <tr><td>Authorization log for upcoming visits</td><td>Work queue and Excel</td><td><a href="#ops-auth">Authorizations</a> on Operational Intelligence, with predicted risk</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ov-p ov-note">Analysts who build these in Excel or as paginated reports can pivot and drill to the account in <a href="#explore">Explore</a>, and print or download the standard reports in <a href="#reports">Reports</a>. Every term is explained in the <a href="#ov-plain">guide and glossary</a> at the end of this page.</p>
+        </div>
+      </section>
+
+      <section class="doc-sec ov-plain" id="ov-plain" aria-label="Guide and glossary"></section>
+    </main>
+
+    <!-- BRIEFING -->
+    <main id="view-briefing" class="view briefing" role="tabpanel" aria-labelledby="tab-briefing" hidden>
+      <div id="brApp"></div>
+    </main>
+
+    <!-- INSIGHTS: the year so far, today and the forecasts (Intelligence merged in) -->
+    <main id="view-insights" class="view pillar" role="tabpanel" aria-labelledby="tab-insights" data-pillar="Insights" hidden>
+      <div class="q-layout is-flow">
+        <aside class="q-rail" aria-label="Insights sections"><div class="q-rail-inner"><ol class="q-toc" id="qToc-insights"></ol></div></aside>
+        <div class="q-main">
+          <section class="exec" id="ins-summary" data-short="Executive summary" aria-labelledby="insHeadline">
+            <div class="hero pillar-hero is-compact">
+              <div class="pillar-eyebrow"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-insights"></use></svg><span>Executive summary · the year so far, today and the next 13 weeks</span></div>
+              <h1 class="headline" id="insHeadline"></h1>
+              <p class="lede" id="insLede"></p>
+            </div>
+            <div class="role-bar" data-view="insights"></div>
+            <section class="strip" id="insStrip" aria-label="Measures for this role">
+              <div class="strip-head">
+                <p class="strip-sub">Most concerning first. Select a measure for its trend, benchmark and definition.</p>
+                <div class="strip-nav"><button type="button" class="strip-btn" data-strip-go="-1" aria-label="Earlier measures"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg></button><button type="button" class="strip-btn" data-strip-go="1" aria-label="More measures"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></button></div>
+              </div>
+              <div class="kpi-strip" id="insKpis" role="list" aria-label="Measures, most concerning first"></div>
+              <div class="strip-detail" id="insKpiDetail" aria-live="polite"><div><div class="strip-panel"></div></div></div>
+            </section>
+            <section class="findings" id="insFindings" aria-label="Findings for this role"></section>
+          </section>
+          <div class="q-sections" id="qSections-insights"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- OPERATIONS: every open account at each step, and the actions the agent prepared -->
+    <main id="view-operations" class="view pillar" role="tabpanel" aria-labelledby="tab-operations" data-pillar="Operations" hidden>
+      <section class="hero pillar-hero is-compact">
+        <div class="pillar-eyebrow"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pipeline"></use></svg><span>Operations · every open account, and the work prepared for it</span></div>
+        <h1 class="headline">Where every open account sits today, and the actions waiting for a person</h1>
+        <p class="lede">Pipeline draws the twelve steps of the cycle with the dollars waiting at each. Agent actions lists what the operations agent prepared overnight, for a person to approve, edit or reject. The account list under both tabs follows the steps and the action groups you select, and approves an action for a whole group or only the accounts you pick.</p>
+      </section>
+      <div class="ops-tabs" data-tabs id="opsTabs">
+        <div class="ops-tablist" role="tablist" aria-label="Pipeline and agent actions">
+          <button type="button" role="tab" class="ops-tab on" id="opsTabPipeline" aria-controls="ops-pipeline" aria-selected="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pipeline"></use></svg><span class="ops-tab-name">Pipeline</span><span class="ops-tab-count" id="opsTabPipelineN"></span></button>
+          <button type="button" role="tab" class="ops-tab" id="opsTabActions" aria-controls="ops-actions" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-agent"></use></svg><span class="ops-tab-name">Agent actions</span><span class="ops-tab-count" id="opsTabActionsN"></span></button>
+        </div>
+        <div class="ops-tabpanel" role="tabpanel" id="ops-pipeline" aria-labelledby="opsTabPipeline"><section class="ops-pipeline" id="opsPipeline" aria-label="Where every account is today"></section></div>
+        <div class="ops-tabpanel is-off" role="tabpanel" id="ops-actions" aria-labelledby="opsTabActions"><section class="ops-actions" id="opsActions" aria-label="Agent actions"></section></div>
+      </div>
+      <section class="band ops-wl-band" id="opsWorklistBand" aria-labelledby="opsWlH">
+        <div class="band-head"><h2 class="band-title" id="opsWlH"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-table"></use></svg><span>Accounts</span></h2></div>
+        <p class="band-sub">One list for both tabs. Select rows to approve or reject their suggested actions, or select a row to open the account.</p>
+        <section class="ops-worklist" id="opsWorklist" aria-label="Accounts"></section>
+      </section>
+    </main>
+
+    <!-- OPERATIONAL INTELLIGENCE: today's work -->
+    <main id="view-oi" class="view pillar" role="tabpanel" aria-labelledby="tab-oi" data-pillar="Operational Intelligence" hidden>
+      <div class="q-layout is-flow">
+        <aside class="q-rail" aria-label="Operational Intelligence sections"><div class="q-rail-inner"><ol class="q-toc" id="qToc-oi"></ol></div></aside>
+        <div class="q-main">
+          <section class="exec" id="ops-summary" data-short="Executive summary" aria-labelledby="opsHeadline">
+            <div class="hero pillar-hero is-compact">
+              <div class="pillar-eyebrow"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-operations"></use></svg><span>Executive summary · today's work</span></div>
+              <h1 class="headline" id="opsHeadline"></h1>
+              <p class="lede" id="opsLede"></p>
+            </div>
+            <div class="role-bar" data-view="oi"></div>
+            <section class="strip" id="opsStrip" aria-label="Measures for this role">
+              <div class="strip-head">
+                <p class="strip-sub">Most concerning first. Select a measure for its detail.</p>
+                <div class="strip-nav"><button type="button" class="strip-btn" data-strip-go="-1" aria-label="Earlier measures"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg></button><button type="button" class="strip-btn" data-strip-go="1" aria-label="More measures"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></button></div>
+              </div>
+              <div class="kpi-strip" id="opsKpis" role="list" aria-label="Measures, most concerning first"></div>
+              <div class="strip-detail" id="opsKpiDetail" aria-live="polite"><div><div class="strip-panel"></div></div></div>
+            </section>
+            <section class="findings" id="opsFindings" aria-label="Findings for this role"></section>
+          </section>
+          <div class="q-sections" id="qSections-oi"></div>
+        </div>
+      </div>
+    </main>
+
+    <main id="view-explore" class="view pillar" role="tabpanel" aria-labelledby="tab-explore" data-pillar="Explore" hidden>
+      <section class="hero pillar-hero is-compact">
+        <div class="pillar-eyebrow"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-explore"></use></svg><span>Explore · pivot any measure and drill to the account</span></div>
+        <h1 class="headline" id="exHeadline"></h1>
+        <p class="lede" id="exLede"></p>
+      </section>
+      <div id="exApp"></div>
+    </main>
+
+    <!-- REPORTS -->
+    <main id="view-reports" class="view pillar" role="tabpanel" aria-labelledby="tab-reports" data-pillar="Reports" hidden>
+      <section class="hero pillar-hero is-compact">
+        <div class="pillar-eyebrow"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-reports"></use></svg><span>Reports · paginated, ready to print, save as PDF or open in Excel</span></div>
+        <h1 class="headline" id="repHeadline"></h1>
+        <p class="lede" id="repLede"></p>
+      </section>
+      <div id="repApp"></div>
+    </main>
+
+    <!-- ASK -->
+    <main id="view-ask" class="view ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+      <div class="ask-hero">
+        <div class="ask-band">
+          <div class="ask-band-top">
+            <div class="ask-title">
+              <h1 class="headline">Ask Copilot</h1>
+              <p class="ask-sub" id="askSub">Copilot answers from the revenue cycle data, draws the app's charts, pivots and reports, and drafts appeal letters for a person to review.</p>
+            </div>
+            <div class="ask-cta">
+              <div class="ask-account" id="askAccount"></div>
+            </div>
+          </div>
+          <div class="ask-roles" id="askRoles" role="tablist" aria-label="Role"></div>
+        </div>
+      </div>
+
+      <div id="askOfflineBanner" class="ask-unavailable" hidden>
+        <b>The Copilot server is not connected.</b> Start it to ask questions and draw live figures:
+        <code>.venv/bin/python apps/rcm/copilot/server.py</code> then open <code>http://127.0.0.1:8773/#ask</code>. The findings below still open their pre-drawn charts.
+      </div>
+
+      <div class="ask-shell" id="askShell">
+        <aside class="ask-side" id="askSide" aria-label="Saved chats">
+          <div class="hs-in">
+            <div class="hs-head">
+              <span class="hs-label">Saved chats</span>
+              <div class="hs-tools">
+                <button type="button" class="sc-icon" id="hsHideBtn" title="Hide chat list" aria-label="Hide chat list">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M6 2.5v11"/></svg>
+                </button>
+              </div>
+            </div>
+            <button type="button" class="hs-new" id="hsNewBtn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg>
+              <span>New chat</span>
+            </button>
+            <div class="hs-search">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3 3"/></svg>
+              <input type="search" id="hsSearch" placeholder="Filter chats…" />
+            </div>
+            <div class="hs-tree" id="hsTree"></div>
+          </div>
+        </aside>
+
+        <div class="hs-rail" id="hsRail">
+          <button type="button" class="sc-icon" id="hsShowBtn" title="Show saved chats" aria-label="Show saved chats">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M6 2.5v11"/></svg>
+          </button>
+          <button type="button" class="sc-icon" id="hsRailNewBtn" title="New chat" aria-label="New chat">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg>
+          </button>
+        </div>
+
+        <div class="ask-main">
+          <div class="ask-body">
+            <div class="ask-fold" id="askStart">
+              <div class="ask-fold-in">
+                <p class="ask-start-label" id="askStartLabel">Sample questions</p>
+                <div class="q-chips" id="askSamples"></div>
+                <p class="ask-start-label ask-findings-label">Findings with their charts ready to open</p>
+                <div class="ask-findings" id="askFindings"></div>
+              </div>
+            </div>
+            <div class="ask-log" id="askLog"></div>
+          </div>
+
+          <div class="ask-dock" id="askDock">
+            <div class="ask-gate" id="askGate" hidden></div>
+            <div class="chat-models" id="askModels"></div>
+            <div class="chat-box" id="askComposer">
+              <textarea id="askInput" rows="1" placeholder="Ask about denials, payers, cash, AR, DNFB, authorizations or any account…"></textarea>
+              <div class="chat-box-foot">
+                <button type="button" class="btn btn-ink" id="askSendBtn">Ask</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <h4>About this demonstration</h4>
+          <p>Patients, accounts, claims and payments are synthetic. The Epic-style records come from the Synthea Coherent Data Set (CC BY 4.0); the revenue cycle on top of them is simulated. Payer names are real national payers and every rate, denial and payment attributed to them here is invented. Benchmarks marked CMS come from public CMS files.</p>
+        </div>
+        <div>
+          <h4>Data as of</h4>
+          <p id="footAsOf"></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ACCOUNT DRAWER -->
+  <aside class="acct-drawer" id="acctDrawer" aria-label="Account detail" tabindex="-1">
+    <div class="acct-head">
+      <div class="acct-title" id="acctTitle"></div>
+      <button type="button" class="sc-icon" id="acctClose" aria-label="Close account">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+    <div class="acct-body" id="acctBody"></div>
+  </aside>
+
+  <!-- QUICK CHAT SIDE PANEL -->
+  <aside class="side-chat" id="sideChat" aria-label="Quick chat" tabindex="-1">
+    <div class="sc-resize" id="scResize" title="Drag to resize; double-click to reset"></div>
+    <div class="sc-head">
+      <span class="sc-title">
+        <svg class="cp-mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1 2h14v10H8l-5 3v-3H1zM3 4v6h2v1.5L7.5 10H13V4z" fill-rule="evenodd"/></svg>
+        Quick chat
+      </span>
+      <div class="sc-actions">
+        <button type="button" class="sc-icon" id="scNewBtn" title="New quick chat" aria-label="New quick chat">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg>
+        </button>
+        <button type="button" class="sc-icon" id="scExpandBtn" title="Open in the Ask tab" aria-label="Open in the Ask tab">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9.5 2.5h4v4M13.5 2.5 8.5 7.5M6.5 13.5h-4v-4M2.5 13.5l5-5"/></svg>
+        </button>
+        <button type="button" class="sc-icon" id="scCloseBtn" title="Hide Quick chat" aria-label="Hide Quick chat">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sc-meta" id="scMeta"></div>
+    <div class="sc-body" id="scBody">
+      <div class="sc-ctx" id="scCtx" hidden></div>
+      <div class="sc-log" id="scLog"></div>
+      <div id="scSuggestions" style="margin-top:12px"></div>
+    </div>
+    <div class="sc-dock">
+      <div class="chat-models" id="scModels"></div>
+      <div class="chat-box" id="scComposer">
+        <textarea id="scInput" rows="1" placeholder="Ask about what is on screen…"></textarea>
+        <div class="chat-box-foot">
+          <button type="button" class="btn btn-ink" id="scSendBtn">Ask</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT-CLICK ASK COPILOT POPUP -->
+  <div class="qc-pop" id="qcPop" hidden role="dialog" aria-label="Ask Copilot">
+    <div class="qc-pop-head">
+      <span class="qc-title">Ask Copilot</span>
+      <button type="button" class="sc-icon" id="qcPopClose" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+    <div class="qc-pop-body">
+      <div class="sc-ctx" id="qcPopCtx" style="padding-top:0;border-bottom:0;margin-bottom:10px"></div>
+      <div class="q-chips" id="qcPopChips" style="margin-bottom:0"></div>
+      <div class="qc-pop-explore" id="qcPopExplore" hidden></div>
+    </div>
+    <div class="qc-pop-dock">
+      <div class="chat-box">
+        <textarea id="qcPopInput" rows="1" placeholder="Ask your own question…"></textarea>
+        <div class="chat-box-foot">
+          <button type="button" class="btn btn-ink" id="qcPopSend">Ask</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <script src="assets/vendor/d3.min.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/accounts.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/findings.js"></script>
+  <script src="assets/js/drawer.js"></script>
+  <script src="assets/js/overview.js"></script>
+  <script src="assets/js/insights.js"></script>
+  <script src="assets/js/operations.js"></script>
+  <script src="assets/js/intelligence.js"></script>
+  <script src="assets/js/strip.js"></script>
+  <script src="assets/js/xlsx.js"></script>
+  <script src="assets/js/glossary.js"></script>
+  <script src="assets/js/explore.js"></script>
+  <script src="assets/js/reports.js"></script>
+  <script src="assets/js/pipeline.js"></script>
+  <script src="assets/js/actions.js"></script>
+  <script src="assets/js/worklist.js"></script>
+  <script src="assets/js/briefing.js"></script>
+  <script src="assets/js/deck.js"></script>
+  <script src="assets/js/chat.js"></script>
+</body>
+</html>

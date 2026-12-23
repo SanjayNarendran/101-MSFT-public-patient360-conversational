@@ -1,0 +1,231 @@
+/* Shared layout pieces: Fluent icons (assets/js/icons.js), tab icons, compact pillar headers, the measures strip with
+   its detail panel, the grouped rail beside one long page, and the tab sets on Operations.
+   Flat surfaces and hairline rules, one orange accent. */
+
+.ic { width: 16px; height: 16px; flex: none; fill: currentColor; vertical-align: -3px; }
+.ic-sm { width: 13px; height: 13px; vertical-align: -2px; }
+.btn .ic { color: inherit; }
+
+/* Tabs: they shrink and scroll sideways before the bar would push Quick chat or the theme switch out of view */
+.view-tabs { gap: 18px; flex: 0 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.view-tabs::-webkit-scrollbar { display: none; }
+.view-tab-ink { bottom: 0; }
+.view-tab { gap: 7px; }
+.view-tab .ic { color: var(--muted); transition: color .2s ease; }
+.view-tab:hover .ic, .view-tab.on .ic { color: var(--accent-strong); }
+/* the bar keeps the theme switch in view: the workspace name goes first, then the brand's second line, then the long tab words */
+@container page (max-width: 1580px) { .source-id { display: none; } }
+@container page (max-width: 1520px) { .brand-sub { display: none; } .view-tabs { gap: 15px; } }
+@container page (max-width: 1320px) { .vt-more { display: none; } .view-tabs { gap: 14px; } }
+@container page (max-width: 1180px) { .view-tab .ic { display: none; } }
+
+/* Compact pillar headers */
+.pillar-hero.is-compact { padding: 26px 0 0; }
+.pillar-hero.is-compact .pillar-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pillar-hero.is-compact .headline { font-size: clamp(21px, 1.95cqw, 27px); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 6px; }
+.pillar-hero.is-compact .lede { font-size: 14px; line-height: 1.55; margin: 0; color: var(--text-2); }
+
+/* Measures strip: one row of tiles, most concerning first; a selected tile opens its detail underneath */
+.strip { margin-top: 20px; }
+.strip.band { margin-top: 30px; }
+.strip-head { display: flex; align-items: center; gap: 14px; padding: 0 0 8px; }
+.strip-title { display: flex; align-items: center; gap: 7px; margin: 0; font: 600 13px/1.2 var(--font); color: var(--text); }
+.strip-title .ic { color: var(--accent-strong); }
+.strip-sub { margin: 0; min-width: 0; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strip-nav { margin-left: auto; display: flex; gap: 4px; flex: none; }
+.strip-nav[hidden] { display: none; }
+.strip-btn {
+  all: unset; box-sizing: border-box; display: inline-grid; place-items: center; width: 28px; height: 26px; cursor: pointer;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text-2); transition: border-color .15s, color .15s;
+}
+.strip-btn:hover:not(:disabled) { color: var(--text); border-color: var(--text-2); }
+.strip-btn:disabled { opacity: .35; cursor: default; }
+.strip-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.kpi-strip {
+  display: flex; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+  border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border);
+}
+.kpi-strip::-webkit-scrollbar { display: none; }
+.kpi-strip .kpi {
+  position: relative; flex: 1 0 auto; width: clamp(190px, 14.6cqw, 232px);
+  display: grid; grid-row: auto; grid-template-rows: auto; grid-template-columns: minmax(0, 1fr) 64px;
+  grid-template-areas: "label label" "value spark" "row row" "note note"; column-gap: 8px; align-content: start;
+  padding: 11px 14px 11px; border-left: 1px solid var(--border); cursor: pointer; transition: background-color .15s ease;
+}
+.kpi-strip .kpi:first-child { border-left: 0; }
+.kpi-strip .kpi:hover { background: var(--surface-2); }
+.kpi-strip .kpi:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.kpi-strip .kpi.is-open { background: var(--surface-2); }
+.kpi-strip .kpi.is-open::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--text); }
+.kpi-strip .kpi.is-concern::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--accent); }
+.kpi-strip .kpi-label {
+  grid-area: label; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  min-height: calc(2 * 1.35em); font-size: 12.5px; line-height: 1.35; color: var(--text-2);
+}
+.kpi-strip .kpi-value { grid-area: value; align-self: end; margin-top: 6px; font-size: 25px; }
+.kpi-strip .kpi-value .kpi-unit { font-size: 11.5px; margin-left: 3px; }
+.kpi-strip .spark, .kpi-strip .kpi .spark { grid-area: spark; align-self: end; height: 24px; margin: 0 0 2px; overflow: hidden; }
+.kpi-strip .kpi-row { grid-area: row; margin-top: 6px; gap: 2px 6px; flex-wrap: nowrap; min-width: 0; overflow: hidden; }
+.kpi-strip .kpi-row .kpi-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.kpi-strip .kpi-row .kpi-sub b { color: var(--text); font-weight: 600; }
+.kpi-strip .kpi-note { grid-area: note; padding-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-strip .delta .ic { width: 11px; height: 11px; vertical-align: -1px; margin-right: 1px; }
+
+.strip-detail { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .42s var(--hm-ease), visibility 0s .42s; }
+.strip-detail > div { min-height: 0; overflow: hidden; }
+.strip-detail.is-open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .42s var(--hm-ease), visibility 0s; }
+.strip-panel {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; padding: 16px 0 20px; border-bottom: 1px solid var(--border-strong);
+}
+@container page (max-width: 980px) { .strip-panel { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+.sd-head { display: flex; align-items: baseline; gap: 12px; }
+.sd-label { font-family: var(--font-display); font-size: 19px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; }
+.sd-rank { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.sd-fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; }
+.sd-value { font-family: var(--font-display); font-size: 34px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.sd-value .kpi-unit { font-size: 13px; }
+.sd-fig .kpi-sub { font-size: 12.5px; }
+.sd-fig .kpi-sub b { color: var(--text); font-weight: 600; }
+.sd-bench { font-size: 12.5px; color: var(--text-2); }
+.sd-chart { margin-top: 12px; min-height: 40px; }
+.sd-part + .sd-part { margin-top: 20px; }
+.sd-part-h { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--text); }
+.sd-cap { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.sd-side { min-width: 0; }
+.sd-side h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 600; color: var(--text); }
+.sd-side p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
+.sd-side p b { color: var(--text); font-weight: 600; }
+.sd-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.sd-close { margin-left: auto; }
+
+/* Grouped rail */
+.q-toc-head { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 600 13px/1.25 var(--font); color: var(--text); }
+.q-toc-head .ic { color: var(--accent-strong); }
+.q-toc-group { list-style: none; }
+.q-toc-group + .q-toc-group { margin-top: 14px; }
+.q-toc-glabel { display: flex; align-items: center; gap: 7px; margin: 0 0 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.q-toc-glabel .ic { width: 14px; height: 14px; color: var(--text-2); }
+.q-toc-sub { list-style: none; margin: 0; padding: 0; }
+.q-toc-sub > .q-toc-item.on:first-child { margin-top: 4px; }
+.q-layout.is-panes { margin-top: 30px; }
+.q-layout.is-panes .q-sections { min-width: 0; }
+.q-layout.is-panes .chapter { margin-top: 0; }
+.q-layout.is-panes .chapter.is-off { height: 0; padding: 0; overflow: hidden; visibility: hidden; }
+.q-layout.is-panes .chapter-act { display: none; }
+.q-layout.is-panes .chapter.pane-in { animation: pane-in .32s var(--hm-ease); }
+@keyframes pane-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@container page (max-width: 1099px) {
+  .q-toc-head, .q-toc-glabel { display: none; }
+  .q-toc-group, .q-toc-sub { display: contents; }
+}
+
+/* Insights and Operational Intelligence: the rail beside one long page. The executive summary comes first (the headline,
+   the role's measures and its findings), then each group of sections under a heading in the accent, with wide space
+   between sections so one ends well before the next begins. */
+.q-layout.is-flow { margin-top: 0; }
+.q-layout.is-flow .q-rail { margin-top: 26px; }
+.q-main { min-width: 0; }
+.exec .role-bar { margin-top: 22px; }
+.exec .strip { margin-top: 20px; }
+.exec .findings { margin-top: 34px; }
+.kpi-strip .kpi[hidden] { display: none; }
+.q-layout.is-flow .q-sections > .chapter { margin-top: 176px; }
+.q-layout.is-flow .q-sections > .q-gband { margin-top: 320px; }
+.q-layout.is-flow .q-sections > .q-gband + .chapter { margin-top: 36px; }
+.q-gband { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.005em; color: var(--accent-strong); }
+.q-gband .ic { width: 20px; height: 20px; color: var(--accent-strong); }
+.q-gband::after { content: ""; flex: 1 1 auto; height: 1px; margin-left: 6px; background: var(--accent); opacity: .6; }
+.q-toc-glabel { color: var(--accent-strong); font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; }
+.q-toc-glabel .ic { color: var(--accent-strong); }
+.q-toc-group + .q-toc-group { margin-top: 18px; }
+.q-toc-sum { margin-bottom: 18px; }
+.q-toc-sum.on { margin: 0 0 22px; }
+.q-toc-sum .chapter-pill .ic { width: 13px; height: 13px; }
+@container page (max-width: 1099px) {
+  .q-layout.is-flow .q-rail { margin: 22px 0 0; }
+  .q-rail-toggle, .q-rail-handle { display: none; }
+}
+/* The rail's width follows its drag handle, and the rail can be hidden; with it hidden, each section shows its own
+   title and introduction, which the rail otherwise carries. */
+.q-rail-toggle {
+  all: unset; box-sizing: border-box; position: absolute; top: -4px; right: 4px; z-index: 3; display: inline-grid; place-items: center;
+  width: 26px; height: 26px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--text-2); cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.q-rail-toggle:hover { color: var(--text); border-color: var(--text-2); }
+.q-rail-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.q-rail-toggle .ic { width: 14px; height: 14px; transition: transform .2s ease; }
+.q-layout.is-flow .q-toc-head { padding-right: 36px; }
+.q-rail-handle { position: absolute; top: 0; bottom: 0; right: -28px; z-index: 2; width: 12px; cursor: col-resize; touch-action: none; }
+.q-rail-handle::after { content: ""; position: absolute; top: 0; bottom: 0; left: 5px; width: 1px; background: var(--border); transition: background-color .15s, left .15s, width .15s; }
+.q-rail-handle:hover::after, .q-rail-handle:focus-visible::after, .q-layout.is-resizing .q-rail-handle::after { left: 4px; width: 3px; background: var(--accent); }
+.q-rail-handle:focus-visible { outline: none; }
+.q-layout.is-resizing, .q-layout.is-resizing * { cursor: col-resize; user-select: none; }
+@container page (min-width: 1100px) {
+  .q-layout.is-flow { grid-template-columns: var(--rail-w, clamp(290px, 23cqw, 380px)) minmax(0, 1fr); }
+  .q-layout.is-flow.is-rail-off { grid-template-columns: 26px minmax(0, 1fr); column-gap: 32px; }
+  .q-layout.is-rail-off .q-rail-inner, .q-layout.is-rail-off .q-rail-handle { display: none; }
+  .q-layout.is-rail-off .q-rail { min-height: 26px; }
+  .q-layout.is-rail-off .q-rail-toggle { top: 0; right: 0; }
+  .q-layout.is-rail-off .q-rail-toggle .ic { transform: rotate(180deg); }
+  .q-layout.is-rail-off .chapter-title, .q-layout.is-rail-off .chapter-lede {
+    position: static; width: auto; height: auto; margin: 0 0 12px; overflow: visible; clip: auto; white-space: normal;
+  }
+  .q-layout.is-rail-off .chapter-lede { margin-bottom: 0; }
+}
+
+/* Tab sets inside a view: Operational Intelligence's Pipeline and Agent actions */
+.ops-tabs { margin-top: 26px; }
+.ops-tablist { display: flex; gap: 4px; border-bottom: 1px solid var(--border-strong); }
+.ops-tab {
+  all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 10px;
+  margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 14.5px; color: var(--text-2); transition: color .15s, border-color .2s;
+}
+.ops-tab:first-child { padding-left: 0; }
+.ops-tab:hover { color: var(--text); }
+.ops-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ops-tab.on { color: var(--text); font-weight: 500; border-bottom-color: var(--accent); }
+.ops-tab .ic { color: var(--muted); }
+.ops-tab.on .ic { color: var(--accent-strong); }
+.ops-tab-count { font-size: 12.5px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ops-tabpanel { padding-top: 16px; }
+.ops-tabpanel.is-off { height: 0; padding: 0; overflow: hidden; visibility: hidden; }
+
+/* Section heads with an icon */
+.fd-head h2 { display: flex; align-items: center; gap: 9px; }
+.fd-head h2 .ic { width: 18px; height: 18px; color: var(--accent-strong); }
+.role-label { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Findings as single-line rows that open on click */
+.findings { margin: 22px 0 0; }
+.fd-head { margin-bottom: 6px; }
+.fd-head h2 { font-size: 20px; }
+.fd-group-h { margin: 12px 0 0; }
+.fd-group + .fd-group { margin-top: 6px; }
+.fd-row { padding: 9px 4px 9px 0; align-items: center; }
+.fd-title { font-size: 16px; }
+.finding.open .fd-title { font-size: 19px; }
+.fd-meta { flex-direction: row; align-items: baseline; gap: 6px; }
+
+/* Explore and Reports keep their own apps under the compact header */
+.pillar-hero.is-compact + #exApp, .pillar-hero.is-compact + #repApp { margin-top: 22px; }
+
+/* Bands: the parts of Insights and Operational Intelligence above and around the rail (Measures, Pipeline and agent
+   actions, Findings, Topics or Work and oversight), each opened by a 2px ink rule carrying its name, one level above
+   the orange rules of the chapters inside the rail's pane */
+.band { margin-top: 52px; }
+.pillar-hero + .band { margin-top: 30px; }
+.band-head { position: relative; display: flex; align-items: center; gap: 12px; min-height: 30px; }
+.band-head::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--text); }
+.band-head > * { position: relative; }
+.band-title { display: inline-flex; align-items: center; gap: 9px; margin: 0; padding-right: 14px; background: var(--bg); font: 600 16px/1.2 var(--font); color: var(--text); }
+.band-title .ic { width: 18px; height: 18px; color: var(--accent-strong); }
+.band-head .strip-nav { margin-left: auto; padding-left: 12px; background: var(--bg); }
+.band-sub { margin: 2px 0 14px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.band .role-bar { margin-top: 6px; border-top: 0; padding-top: 2px; }
+.band .findings { margin-top: 16px; }
+.band .ops-tabs { margin-top: 4px; }
+.band .q-layout.is-panes { margin-top: 18px; }
+.band .q-toc-head { display: none; }
+.fd-head h3 { margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }

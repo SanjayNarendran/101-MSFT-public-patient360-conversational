@@ -119,7 +119,7 @@ export const ROLES: Role[] = [
     starters: [
       {
         q: 'Summarise Kaley Witting’s record for a new GP: her long-term conditions, current medications and the results to watch.',
-        why: 'The longest record: 737 visits and 1,512 results',
+        why: 'The longest record: 737 encounters and 1,512 results',
       },
       {
         q: 'Kaley Witting has diabetes with kidney disease. Chart her creatinine and blood pressure over the last ten years and list the medications she takes for them.',
@@ -233,7 +233,7 @@ export function panelStarters(tab: string, hasItem: boolean, text = ''): string[
     pathology: ['What does the pathology report say about this slide?', 'Show this slide beside its report'],
     documents: ['Summarise this document', 'Show the facts this document was written from'],
     measurements: ['How has this changed over time?', 'Which results here are out of range?'],
-    visits: ['Why was this visit?', 'What changed at this visit?'],
+    visits: ['What was this encounter for?', 'What changed at this encounter?'],
     conditions: ['When did this start, and what treats it?', 'Show this on the timeline'],
     medicines: ['What is this medication for, and for how long?', 'Which results changed after it started?'],
     cancer: ['Summarise the cancer course', 'Show the treatment on the timeline'],

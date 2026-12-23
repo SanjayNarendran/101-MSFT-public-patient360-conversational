@@ -1,0 +1,158 @@
+/* The plain look: Patient 360's (apps/patient360/src/atlas.css). Warm neutrals, one orange accent, Fira Sans with
+   Fira Sans Condensed for headings, hairlines, 3 px radii, light by default. The router puts class "plain" on <html> for
+   the plain pages (Overview, Changes, Worklist, About); the tokens below then take Patient 360's values. The old kit
+   shares some token names (--bg, --accent, --field), so they are set here only under .plain, and every class is
+   prefixed pl- so the old kit's .btn, .seg, .tbl and .lede never leak in. */
+
+:root.plain,
+:root.plain[data-theme='light'] {
+  color-scheme: light;
+  --bg: #faf9f5;
+  --surface: #f0eee6;
+  --well: #e9e6dc;
+  --field: #ffffff;
+  --line: #dedacd;
+  --line-strong: #c9c4b4;
+  --ink: #141413;
+  --ink-2: #57564f;
+  --ink-3: #85837a;
+  --accent: #b0450a;
+  --accent-ink: var(--accent);
+  --accent-wash: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  --on-accent: #ffffff;
+  --c-syn: #a39f93;
+  --c-alert: #b42318;
+  --c-gain: #c0392b;
+  --c-loss: #2b6cb0;
+  --c-good: #2f7d4f;
+}
+
+:root.plain[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1d1c1a;
+  --surface: #262522;
+  --well: #141413;
+  --field: #262522;
+  --line: #34332f;
+  --line-strong: #4a4843;
+  --ink: #f1efe8;
+  --ink-2: #b9b6ac;
+  --ink-3: #8a877e;
+  --accent: #f26419;
+  --accent-ink: var(--accent);
+  --accent-wash: color-mix(in srgb, var(--accent) 20%, var(--bg));
+  --on-accent: #141413;
+  --c-syn: #6f6c64;
+  --c-alert: #f0715f;
+  --c-gain: #f07a6a;
+  --c-loss: #6fa8e8;
+  --c-good: #6cc495;
+}
+
+:root.plain {
+  --font: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fira Sans Condensed', 'Fira Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Mono', ui-monospace, Menlo, monospace;
+}
+
+:root.plain body { background: var(--bg); color: var(--ink); }
+:root.plain ::selection { background: var(--accent-wash); color: var(--ink); }
+
+/* The frame: the header over a page that scrolls. The old stage hides while a plain page shows. */
+.app[hidden] { display: none; }
+.pl-app {
+  position: fixed; inset: 0; display: grid; grid-template-rows: 56px minmax(0, 1fr);
+  background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.55;
+  font-feature-settings: 'kern' 1; -webkit-font-smoothing: antialiased;
+}
+.pl-app[hidden] { display: none; }
+.pl-app :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pl-head { display: flex; align-items: center; gap: 32px; min-width: 0; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.pl-word { display: flex; align-items: center; gap: 10px; flex: none; white-space: nowrap; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.pl-word::before { content: ''; width: 10px; height: 10px; background: var(--accent); }
+.pl-nav { display: flex; align-self: stretch; gap: 24px; }
+.pl-tab { display: flex; align-items: center; font-size: 14px; color: var(--ink-2); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.pl-tab:hover { color: var(--ink); }
+.pl-tab[aria-current='page'] { color: var(--ink); font-weight: 500; border-bottom-color: var(--accent); }
+.pl-head-end { margin-left: auto; display: flex; align-items: center; gap: 20px; font-size: 12.5px; min-width: 0; }
+.pl-scroll { min-height: 0; overflow: auto; }
+.pl-page { max-width: 1640px; margin: 0 auto; padding: 32px 32px 56px; }
+
+/* Type */
+.pl-eyebrow, .pl-label { font-size: 11.5px; color: var(--ink-3); }
+.pl-h1 { margin: 4px 0 0; font-family: var(--font-display); font-size: 40px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.04; }
+.pl-lede { margin: 12px 0 0; max-width: 980px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.pl-lede b { color: var(--ink); font-weight: 500; }
+.pl-muted { color: var(--ink-2); }
+.pl-faint { color: var(--ink-3); }
+.pl-mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: -0.01em; }
+.pl-num { font-variant-numeric: tabular-nums; }
+.pl-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.pl-link:hover { text-decoration-color: var(--accent); }
+.pl-up { color: var(--c-loss); }
+.pl-down { color: var(--c-alert); }
+
+/* Sections: a hairline above, a condensed title with a note beside it. */
+.pl-sec { border-top: 1px solid var(--line); padding: 22px 0 26px; }
+.pl-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 14px; }
+.pl-sec-title { margin: 0; white-space: nowrap; font-family: var(--font-display); font-size: 19px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+.pl-sec-note { font-size: 12px; color: var(--ink-3); }
+.pl-sec p { margin: 0 0 8px; max-width: 980px; }
+
+/* Controls: flat, square-ish, text first. */
+.pl-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 3px;
+  background: var(--bg); color: var(--ink); font: 400 13px/1 var(--font); white-space: nowrap; cursor: pointer; text-decoration: none;
+}
+.pl-btn:hover { border-color: var(--ink); }
+.pl-btn:disabled { opacity: .45; border-color: var(--line); cursor: default; }
+.pl-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; }
+.pl-btn.primary:hover { background: #d4520f; border-color: #d4520f; }
+.pl-btn.ink { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 500; }
+.pl-btn.ink:hover { opacity: .86; }
+.pl-btn.small { height: 26px; padding: 0 8px; font-size: 12.5px; }
+.pl-seg { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.pl-seg > button {
+  height: 28px; padding: 0 9px; border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--ink-2);
+  font: 400 12.5px/1 var(--font); font-variant-numeric: tabular-nums; cursor: pointer; white-space: nowrap;
+}
+.pl-seg > button:first-child { border-left: 0; }
+.pl-seg > button:hover { background: var(--surface); color: var(--ink); }
+.pl-seg > button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.pl-field { height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--field); color: var(--ink); font: 400 13px/1 var(--font); }
+.pl-field:focus { outline: none; border-color: var(--ink); }
+.pl-field::placeholder { color: var(--ink-3); }
+
+/* Tables: Patient 360's .tbl. */
+.pl-tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.pl-tbl th { text-align: left; vertical-align: bottom; font-weight: 500; font-size: 11.5px; color: var(--ink-3); padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+.pl-tbl td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.4; }
+.pl-tbl th:last-child, .pl-tbl td:last-child { padding-right: 0; }
+.pl-tbl .r { text-align: right; }
+.pl-tbl td.r { white-space: nowrap; }
+.pl-tbl td.r .sub { white-space: normal; }
+.pl-tbl .sub { display: block; font-size: 12px; color: var(--ink-3); }
+
+/* Tags. Simulated data is always marked the same way: dashed, grey, labelled. */
+.pl-syn { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; line-height: 1.5; color: var(--ink-3); border: 1px dashed var(--c-syn); border-radius: 3px; padding: 0 6px; white-space: nowrap; }
+.pl-chip { display: inline-flex; align-items: center; font-size: 11.5px; line-height: 18px; color: var(--ink-2); border: 1px solid var(--line-strong); border-radius: 3px; padding: 0 6px; white-space: nowrap; }
+.pl-chip.alert { color: var(--c-alert); border-color: color-mix(in srgb, var(--c-alert) 50%, var(--bg)); }
+.pl-chip.good { color: var(--c-good); border-color: color-mix(in srgb, var(--c-good) 50%, var(--bg)); }
+.pl-chip.warn { color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent) 50%, var(--bg)); }
+
+/* Terms: a dotted underline the first time one shows, its plain meaning on hover and in the page's terms note. */
+.pl-term { text-decoration: underline dotted var(--ink-3); text-underline-offset: 3px; cursor: help; }
+.pl-terms { margin: 18px 0 0; max-width: 1180px; font-size: 12px; line-height: 1.6; color: var(--ink-3); }
+.pl-terms b { color: var(--ink-2); font-weight: 500; }
+.pl-terms[hidden] { display: none; }
+
+/* Definition lists and fraction bars. */
+.pl-kv { display: grid; grid-template-columns: 132px 1fr; gap: 4px 14px; margin: 0; font-size: 13px; }
+.pl-kv dt { color: var(--ink-3); }
+.pl-kv dd { margin: 0; }
+.pl-hbar { position: relative; display: block; height: 8px; background: var(--surface); }
+.pl-hbar > span { position: absolute; top: 0; bottom: 0; left: 0; background: var(--ink-2); }
+.pl-empty { color: var(--ink-3); font-size: 13px; padding: 14px 0; }
+
+/* The published snapshot's "Reset the demo", beside the time it was taken. */
+.pl-reset { font-size: 12.5px; white-space: nowrap; }

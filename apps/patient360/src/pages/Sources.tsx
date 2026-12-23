@@ -5,7 +5,7 @@ type Src = { what: string; source: string; licence: string; citation: string; ur
 /** The hospital's record: every patient in the Bronze sources. */
 const HOSPITAL: Src[] = [
   {
-    what: 'Patients, visits, problems, prescriptions, procedures, results, vital signs (reshaped into Epic Clarity tables)',
+    what: 'Patients, encounters, problems, prescriptions, procedures, results, vital signs (reshaped into Epic Clarity tables)',
     source: 'Synthea Coherent Data Set (synthetic)',
     licence: 'CC BY 4.0',
     citation: 'Walonoski J et al. The "Coherent Data Set": combining patient data and imaging in a comprehensive, synthetic health record. Electronics 2022;11(8):1199.',
@@ -189,7 +189,7 @@ export function Sources() {
           data, and the app is for demonstration, education and research only. It is not for clinical use.
         </p>
 
-        <DocSection title="The hospital's record" intro="3,539 patients across Epic, the PACS, the imaging archive and the documents lakehouse.">
+        <DocSection title="The hospital's record" intro="The base cohort has 3,539 synthetic patients. The optional coding scenarios add a mother and newborn.">
           <SourceTable rows={HOSPITAL} />
         </DocSection>
         <DocSection title="Oncology research data" intro="Fifteen TCGA patients, imported from the Patient 360 reference app with their genomes, slides and scans.">

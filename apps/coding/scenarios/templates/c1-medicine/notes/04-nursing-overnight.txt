@@ -1,0 +1,14 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH PINECREST MEDICAL CENTER
+NURSING NOTE - PROGRESSIVE CARE UNIT
+
+Patient: BERNHARD, STANLEY      MRN: 24245484      CSN: 9100000001
+Date/time: 11/24/2026 03:10
+Author: Kevin Duarte, RN
+
+Patient awake on and off overnight, picking at linens and asking where he is. Reoriented to place and situation
+several times. CAM-ICU positive at 0200. RASS +1. No falls, bed alarm on. Temp 38.6 at 0000, acetaminophen 650 mg PO
+given at 0020 with good effect. HR 96-102. SpO2 93-95% on 2 L. Voided 200 mL at 0130, urine darker yellow. LR running
+at 100 mL/hr. Wife went home at 2300 and will return in the morning. Will continue to monitor.
+
+Electronically signed by Kevin Duarte, RN on 11/24/2026 at 03:22

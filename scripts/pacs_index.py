@@ -22,22 +22,22 @@ SOP_CLASSES = {
 }
 
 
-def build_tables():
-    state = load_state()
+def build_tables(*, local_only=False):
     patients = pd.read_csv(PACS_DIR / "patients.csv", dtype=str)
     studies = pd.read_csv(PACS_DIR / "studies.csv", dtype=str)
     offline = pd.read_csv(PACS_DIR / "offline_series.csv", dtype=str)
-    files = sorted(glob.glob(str(PACS_DIR / "instances" / "*.parquet")))
+    files = [] if local_only else sorted(glob.glob(str(PACS_DIR / "instances" / "*.parquet")))
     inst = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True) if files else pd.DataFrame()
     archived = set(inst.StudyInstanceUID) if len(inst) else set()
 
-    archive = settings()["LAKEHOUSE_IMAGING"]
-    ws_id, lh_id = state["workspace_id"], state["lakehouses"][archive]
-    stores = pd.DataFrame([
-        (1, archive, "OneLake", f"https://onelake.dfs.fabric.microsoft.com/{ws_id}/{lh_id}/Files/",
-         f"Online archive: DICOM files in the {archive} lakehouse"),
-        (2, "LegacyArchive", "Offline", None, "Studies migrated from the legacy PACS; pixel data not retrieved")],
-        columns=["ArchiveStoreKey", "Name", "StorageType", "BaseUrl", "Description"])
+    archives = [(2, "LegacyArchive", "Offline", None, "Studies migrated from the legacy PACS; pixel data not retrieved")]
+    if not local_only:
+        state = load_state()
+        archive = settings()["LAKEHOUSE_IMAGING"]
+        ws_id, lh_id = state["workspace_id"], state["lakehouses"][archive]
+        archives.insert(0, (1, archive, "OneLake", f"https://onelake.dfs.fabric.microsoft.com/{ws_id}/{lh_id}/Files/",
+                            f"Online archive: DICOM files in the {archive} lakehouse"))
+    stores = pd.DataFrame(archives, columns=["ArchiveStoreKey", "Name", "StorageType", "BaseUrl", "Description"])
 
     patients = patients.sort_values("PatientID").reset_index(drop=True)
     patients.insert(0, "PatientKey", np.arange(1, len(patients) + 1))
@@ -64,6 +64,8 @@ def build_tables():
     off = offline[~offline.StudyInstanceUID.isin(archived)].copy()
     off["InstanceAvailability"] = "OFFLINE"
     off["SeriesSizeMB"] = None
+    off["SliceThicknessMM"] = np.nan
+    off["PixelSpacingMM"] = None
     series = pd.concat([on, off], ignore_index=True)
     series["StudyKey"] = series.StudyInstanceUID.map(skey)
     series = series[series.StudyKey.notna()].sort_values(["StudyKey", "SeriesNumber", "SeriesInstanceUID"])
@@ -99,11 +101,14 @@ def build_tables():
                  "Columns", "NumberOfFrames", "TotalPixelMatrixRows", "TotalPixelMatrixColumns", "ImageType",
                  "PhotometricInterpretation", "BitsAllocated", "TransferSyntaxUID", "ImagePositionZ", "FileSizeBytes",
                  "ArchiveStoreKey", "OneLakePath"]
+    if not files:
+        inst = pd.DataFrame(columns=inst_cols)
 
     nod = pd.read_csv(IMAGING_RAW / "lidc_nodules.csv")
     nod = nod[nod.study_uid.isin(archived)].copy()
-    nod["StudyKey"] = nod.study_uid.map(skey)
-    nod["SeriesKey"] = nod.ct_series_uid.map(series.set_index("SeriesInstanceUID").SeriesKey)
+    # An empty archive still needs numeric keys for the record's DuckDB joins.
+    nod["StudyKey"] = nod.study_uid.map(skey).astype("Int64")
+    nod["SeriesKey"] = nod.ct_series_uid.map(series.set_index("SeriesInstanceUID").SeriesKey).astype("Int64")
     nod = nod.sort_values(["StudyKey", "nodule"]).reset_index(drop=True)
     nod["NoduleFindingKey"] = np.arange(1, len(nod) + 1)
     nod_cols = ["NoduleFindingKey", "StudyKey", "SeriesKey", "nodule", "readers", "diameter_mm", "max_diameter_mm",
@@ -129,7 +134,7 @@ DB_NAMES = {
 }
 
 
-def named_tables(skip=("pacs.Instance",)) -> dict[str, pd.DataFrame]:
+def named_tables(skip=("pacs.Instance",), *, local_only=False) -> dict[str, pd.DataFrame]:
     """The PACS tables keyed by short name (Study, Series, ...) with the same columns as Bronze_PACS."""
     return {name.split(".")[1]: df[cols].rename(columns=DB_NAMES.get(name, {}))
-            for name, df, cols in build_tables() if name not in skip}
+            for name, df, cols in build_tables(local_only=local_only) if name not in skip}

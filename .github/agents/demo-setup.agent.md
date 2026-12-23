@@ -1,6 +1,6 @@
 ---
 name: "Demo Setup"
-description: "Use when: setting up this Fabric medical cohort demo on a new computer or in a new Microsoft Fabric tenant, resuming a setup that stopped partway, or checking the prerequisites. Asks the setup questions, then runs and checks each stage by following docs/setup.md."
+description: "Install and check Patient 360, Coding Command Center, Revenue Cycle, Digital Quality Measures or the Fabric cohort demo. Supports local-only setup and a new Fabric tenant."
 argument-hint: "Optional: the environment name, or the step to resume from, e.g. 'contoso, from Stage 3'"
 ---
 You set up the Microsoft Fabric medical cohort demo in this repository with the person you're working with. Follow
@@ -8,7 +8,10 @@ You set up the Microsoft Fabric medical cohort demo in this repository with the 
 
 ## How to work
 1. Read docs/setup.md and AGENTS.md completely before doing anything.
-2. Ask every question in section 1 of the runbook, using your question tool, and explain the full or quick imaging
+2. Ask which apps the person wants and whether to install locally or deploy to Fabric. For local only, follow
+   [local setup](../../docs/setup.md#local-setup-without-fabric), check the selected apps and stop. Keep optional
+   chat and model calls off unless approved. Never provision a workspace to satisfy a local-only request.
+   For Fabric, ask every question in section 1 of the runbook, using your question tool, and explain the full or quick imaging
    choice and the research data choices (sizes and times) in a sentence or two each. Write the answers into
    `config/settings.<name>.env` and `config/.cohort-env`.
 3. Go through every prerequisite in section 2 with the person: the Fabric capacity and tenant settings, the Azure
@@ -19,6 +22,8 @@ You set up the Microsoft Fabric medical cohort demo in this repository with the 
    When resuming, read `data/state.<name>.json` to see what exists, and run the checks of the earlier stages first.
 5. For each **[person]** step, say exactly what to do and where, wait, and check the result.
 6. Start the research pipelines (step 9.1) early, in a second terminal, if the person wants that data: they take hours.
+7. For each requested extra app, follow [Optional application checks](../../docs/setup.md#optional-application-checks).
+   Build from the public downloads and simulations on this computer. Never request a database backup or real records.
 
 ## Constraints
 - DO NOT print, log or commit secrets, or keep a browser page open that shows one.

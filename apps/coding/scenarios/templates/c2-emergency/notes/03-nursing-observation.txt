@@ -1,0 +1,16 @@
+SIMULATED TRAINING SCENARIO
+CONTOSO HEALTH LAKESHORE MEDICAL CENTER
+NURSING NOTE - OBSERVATION UNIT
+
+Patient: LAKIN, KARLY      MRN: 34516427      CSN: 9100000002
+Date/time: 12/02/2026 22:05
+Author: Rosa Castillo, RN
+
+Patient resting in bed, daughter left at 2030. Alert, oriented to person and place, asks twice where she is and
+reorients easily; daughter says this is her usual. On 2 L nasal cannula, SpO2 95%. Walked to the bathroom with her cane
+and standby assist, SpO2 91% on 2 L with exertion, recovered to 95% within a minute. Fall precautions in place, bed
+alarm on. Coughing up thick yellow sputum, using incentive spirometer to 1,250 mL with coaching. Temp 37.8 at 2000,
+acetaminophen 650 mg given at 2010 for temp and body aches. Ceftriaxone due 0800. Ate 75% of dinner. Call light in
+reach.
+
+Electronically signed by Rosa Castillo, RN on 12/02/2026 at 22:19

@@ -1,0 +1,28 @@
+{
+  "name": "coding-command-center-web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The Coding command center's web app: Vite and TypeScript, no UI framework, D3 v7, Canvas 2D.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12 <25"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "check": "npm run typecheck && vite build"
+  },
+  "dependencies": {
+    "d3": "^7.9.2",
+    "d3-sankey": "^0.12.3"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.3",
+    "@types/d3-sankey": "^0.12.5",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}

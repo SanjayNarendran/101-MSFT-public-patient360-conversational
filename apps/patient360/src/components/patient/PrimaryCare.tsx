@@ -152,7 +152,7 @@ function TrendChart({
       </div>
       <div className="t-faint num h-[16px] text-[11px]">
         {shownT !== null
-          ? `${hovered && hovered[0] ? (hoverT === null ? 'at this visit,' : 'on') : 'latest'} ${fmtDate(new Date(shownT).toISOString())}`
+          ? `${hovered && hovered[0] ? (hoverT === null ? 'at this encounter,' : 'on') : 'latest'} ${fmtDate(new Date(shownT).toISOString())}`
           : 'Not measured in this period'}
       </div>
       <div ref={ref} className="relative">
@@ -253,7 +253,7 @@ function TrendChart({
   );
 }
 
-/** Visits per year, stacked by type. */
+/** Encounters per year, stacked by type. */
 function VisitsChart({ encounters, from, to }: { encounters: Row[]; from: number; to: number }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   const H = 96;
@@ -306,7 +306,7 @@ function VisitsChart({ encounters, from, to }: { encounters: Row[]; from: number
         </svg>
       )}
       <div className="t-faint mt-1 flex flex-wrap gap-x-4 text-[11px]">
-        {['Routine', 'Problem visit', 'Emergency or inpatient'].map((l, i) => (
+        {['Routine', 'Office or outpatient', 'Emergency or inpatient'].map((l, i) => (
           <span key={l} className="flex items-center gap-1.5">
             <span className="swatch" style={{ background: fills[i], opacity: i === 0 ? 0.55 : 1 }} />
             {l}
@@ -409,7 +409,7 @@ export function MeasurementsPanel({ b, pinned }: { b: PatientBundle; pinned: num
       </div>
       <Block
         title="Measurements"
-        note={`${fmtDate(new Date(from).toISOString())} to ${word}, ${years} years · shaded band is the usual adult range · the selected visit is marked; hover to compare dates, click a point to open that visit`}
+        note={`${fmtDate(new Date(from).toISOString())} to ${word}, ${years} years · shaded band is the usual adult range · the selected encounter is marked; hover to compare dates, click a point to open that encounter`}
       >
         <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
           {MEASURES.map((m) => (
@@ -432,14 +432,14 @@ export function MeasurementsPanel({ b, pinned }: { b: PatientBundle; pinned: num
         <Block title="Care contacts" note={`${fmtDate(new Date(from).toISOString())} to ${word}`}>
           <VisitsChart encounters={b.encounters} from={from} to={dx} />
           <dl className="kv kv-tight mt-3 text-[12.5px]">
-            <dt>Visits</dt>
+            <dt>Encounters</dt>
             <dd className="num">
               {inWindow.length}
               {acute ? ` · ${acute} emergency or inpatient` : ''}
             </dd>
             <dt>Claims</dt>
             <dd className="num">{fmtMoney(cost)}</dd>
-            <dt>Last visit</dt>
+            <dt>Last encounter</dt>
             <dd>
               {lastVisit ? (
                 <Link onClick={() => openInTimeline({ id: `v:${str(lastVisit.encounter_id)}` })}>

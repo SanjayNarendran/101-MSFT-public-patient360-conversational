@@ -7,6 +7,7 @@ import type { Mark, MarkKind } from '@/components/patient/Timeline';
  */
 export type TabId =
   | 'summary'
+  | 'coding'
   | 'visits'
   | 'measurements'
   | 'conditions'
@@ -22,14 +23,14 @@ export type TabId =
   | 'notes'
   | 'cohorts';
 
-export type TabGroup = 'overview' | 'primary' | 'cancer' | 'diagnostics' | 'board';
+export type TabGroup = 'overview' | 'coding' | 'primary' | 'cancer' | 'diagnostics' | 'board';
 
 export interface TabDef {
   id: TabId;
   label: string;
   group: TabGroup;
   kinds: MarkKind[];
-  /** Name for one item, used in "visit 3 of 120", and for several. */
+  /** Name for one item, used in "encounter 3 of 120", and for several. */
   noun: string;
   plural: string;
   /** Longer name, shown as a tooltip. */
@@ -38,8 +39,9 @@ export interface TabDef {
 
 export const TABS: TabDef[] = [
   { id: 'summary', label: 'Summary', group: 'overview', kinds: [], noun: '', plural: '' },
-  { id: 'visits', label: 'Visits', group: 'primary', kinds: ['visit'], noun: 'visit', plural: 'visits' },
-  { id: 'measurements', label: 'Measurements', group: 'primary', kinds: ['visit'], noun: 'visit with results', plural: 'visits with results' },
+  { id: 'coding', label: 'Coding', hint: 'Codes on the hospital accounts and claims, checked against the record (Simulated)', group: 'coding', kinds: [], noun: 'episode', plural: 'episodes' },
+  { id: 'visits', label: 'Encounters', group: 'primary', kinds: ['visit'], noun: 'encounter', plural: 'encounters' },
+  { id: 'measurements', label: 'Measurements', group: 'primary', kinds: ['visit'], noun: 'encounter with results', plural: 'encounters with results' },
   { id: 'conditions', label: 'Conditions', group: 'primary', kinds: ['condition'], noun: 'condition', plural: 'conditions' },
   { id: 'medicines', label: 'Medications', hint: 'Medications and immunisations', group: 'primary', kinds: ['medication', 'vaccine'], noun: 'item', plural: 'medications and immunisations' },
   { id: 'cancer', label: 'Cancer course', group: 'cancer', kinds: ['diagnosis', 'spread', 'status', 'outcome'], noun: 'event', plural: 'events' },
@@ -54,9 +56,9 @@ export const TABS: TabDef[] = [
   { id: 'cohorts', label: 'Cohorts', hint: 'Approved data requests that include this patient', group: 'board', kinds: [], noun: 'request', plural: 'requests' },
 ];
 
-/** Whether a tab has anything to show: tabs of marks need marks; Cohorts needs a request. */
+/** Whether a tab has anything to show: tabs of marks need marks; Cohorts needs a request; Coding an episode. */
 export function tabShown(t: TabDef, counts: Partial<Record<TabId, number>>): boolean {
-  if (t.id === 'cohorts') return (counts.cohorts ?? 0) > 0;
+  if (t.id === 'cohorts' || t.id === 'coding') return (counts[t.id] ?? 0) > 0;
   return !t.kinds.length || t.id === 'notes' || (counts[t.id] ?? 0) > 0;
 }
 
@@ -72,6 +74,11 @@ export function itemsFor(tab: TabId, marks: Mark[], measuredVisits: Set<string>)
   return marks
     .filter((m) => kinds.includes(m.kind) && (tab !== 'measurements' || measuredVisits.has(m.id)))
     .sort((a, z) => a.start.getTime() - z.start.getTime() || a.row - z.row);
+}
+
+/** The item a tab opens on when none is chosen: its latest, passing over a visit that hasn't taken place yet. */
+export function defaultItem(list: Mark[]): Mark | null {
+  return [...list].reverse().find((m) => !m.planned) ?? list[list.length - 1] ?? null;
 }
 
 /** The tab a mark opens: the current tab when it can show the mark, otherwise the mark's own tab. */

@@ -1,0 +1,23 @@
+{
+  "name": "healthcare-dqm-fabric",
+  "description": "Healthcare Digital Quality Measures (dQM) dashboard hosted as an isolated Microsoft Fabric App (Rayfin static hosting + chatTicket function).",
+  "license": "MIT",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && python3 -m http.server 5179 --bind 127.0.0.1 --directory dist",
+    "deploy": "rayfin up",
+    "deploy:static": "rayfin up staticapp deploy"
+  },
+  "dependencies": {
+    "@microsoft/rayfin-auth-provider-fabric": "^1.36.2",
+    "@microsoft/rayfin-client": "^1.36.2",
+    "@microsoft/rayfin-core": "^1.36.2"
+  },
+  "devDependencies": {
+    "@microsoft/rayfin-cli": "^1.36.2",
+    "esbuild": "^0.28.2"
+  }
+}

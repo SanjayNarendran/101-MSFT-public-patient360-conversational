@@ -9,6 +9,58 @@ including provider numbers to look up rates. Patient histories, providers, bills
 and hospital volumes are simulated. The five charts cover an inpatient stay and follow-up, observation after an
 emergency visit, outpatient surgery, pregnancy and delivery, and a newborn.
 
+## Offline coding demo
+
+Use this path when the computer can reach GitHub, PyPI and npm but not CMS or the other data publishers.
+The included [DuckDB snapshot](../../data/coding-demo.duckdb) is 5.3 MiB. It contains the five simulated charts,
+26 findings, 49 notes and transcripts, and 42 precomputed claim selections. The Changes calendar spans January
+2025 through December 2028 as known on **23 December 2026**. Of the 34 items with 2028 effective dates,
+33 are expected and one is proposed. These are not final 2028 codes, rates or payment rules.
+
+**Agent instructions:** Use a **fresh clone** with Python 3.12 and Node 22.12+ (22.x) or 24. Skip the full
+build below, all numbered pipeline steps and any CMS, Java, Copilot or Fabric setup. Do not set `CCC_DB` to
+this file. It supplies the existing web clients, not the live pricing engine.
+
+```bash
+git clone --depth 1 https://github.com/SanjayNarendran/101-MSFT-public-patient360-conversational.git coding-demo
+cd coding-demo
+python3.12 -m venv .venv
+.venv/bin/python -m pip install duckdb==1.5.6
+.venv/bin/python scripts/restore_coding_demo.py
+npm --prefix apps/coding/web ci --no-audit --no-fund
+npm --prefix apps/patient360 ci --legacy-peer-deps --no-audit --no-fund
+```
+
+Skip the first two lines if already in a fresh clone. The [restore script](../../scripts/restore_coding_demo.py)
+verifies the download and expands the tables, document text and web assets once. It refuses to replace existing
+data. For a repeat demo, just start the two clients. Use a separate clone for a full online build.
+
+**Terminal 1**, from the repository root:
+
+```bash
+VITE_DATA=fixtures VITE_SNAPSHOT_LABEL="23 Dec 2026" npm --prefix apps/coding/web run dev -- --host 127.0.0.1 --port 8774 --strictPort
+```
+
+**Terminal 2**, from the same root:
+
+```bash
+VITE_CCC_OFF=1 npm --prefix apps/patient360 run dev:local -- --host 127.0.0.1 --port 5178 --strictPort
+```
+
+On Windows, use `py -3.12 -m venv .venv` and `.venv\Scripts\python.exe`. In PowerShell, set the variables
+before the corresponding `npm` command (`$env:VITE_DATA='fixtures'; $env:VITE_SNAPSHOT_LABEL='23 Dec 2026'`
+in terminal 1, `$env:VITE_CCC_OFF='1'` in terminal 2).
+
+Open [Coding Command Center](http://127.0.0.1:8774/#/worklist), select a finding and follow its link to
+[Patient 360](http://127.0.0.1:5178). You can also click **Code mismatches** in the patient list to read
+the chart evidence and preview a supported claim selection. Approvals and submissions are simulated in the
+browser. Live recalculation, data refresh, chat, source websites and imaging are outside this snapshot.
+
+For direct analysis, open the file read-only. `changes` holds the calendar, `p360.p360_coding_finding` the
+findings, and `clarity`, `documents` and `p360` the chart tables. `assets` contains the compressed display
+files. Only the prepared demo outputs are included, not the build database, publisher archives, grouper
+software, model caches or licensed codebooks. See [References and terms](#references-and-terms).
+
 ## Build from a fresh checkout
 
 Run from the repository root on macOS or Linux. Use Python 3.12, Node 22.12+ (22.x) or 24 and a JDK 17 with
@@ -132,7 +184,7 @@ coding guidance, claims submission or regulatory reporting.
   NC Medicaid rates, CDC and AHRQ materials. The [code set](ccc/refdata/sources.py) and [pricing](ccc/drg/sources.py)
   catalogs list the downloads, including the CMS Java dependencies. The local reference manifest records hashes.
 - Review each publisher's terms. If a source requires a licence or acceptance, the person running the demo must
-  obtain it themselves. Do not redistribute downloaded code sets, software, licensed content or generated extracts.
+  obtain it themselves. Do not redistribute downloaded code sets, software, licensed content or reference extracts.
   CPT is copyright American Medical Association. The examples use identifiers and the project's own short labels;
   the repository does not ship the AMA descriptor database or licensed edit tables.
 - Code uses the [repository licence](../../LICENSE). The [Fira fonts](web/src/kit/fonts/FiraSans-OFL.txt) use the

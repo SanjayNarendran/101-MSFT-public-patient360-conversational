@@ -9,6 +9,12 @@ the handwritten simulation templates.
 
 ## Setting it up
 
+If CMS or other data publishers are blocked, or the person asks for the offline coding demo, use
+[Offline coding demo](apps/coding/README.md#offline-coding-demo). Use a fresh clone, install just the listed
+dependencies, run `scripts/restore_coding_demo.py`, then start both clients with the snapshot flags and stop.
+Do not run `build/all.py`, `01`–`33`, the backend server or any deployment. The reviewed `data/coding-demo.duckdb`
+is the only database in Git. Keep its extracted files, working databases and publisher downloads out of Git.
+
 Ask which apps the person wants and whether to stay local. For a local install follow
 [Local setup without Fabric](docs/setup.md#local-setup-without-fabric) and stop after the requested checks.
 Never accept a licence or use a Copilot model on the person's behalf without their involvement.

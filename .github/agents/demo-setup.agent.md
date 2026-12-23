@@ -8,6 +8,9 @@ You set up the Microsoft Fabric medical cohort demo in this repository with the 
 
 ## How to work
 1. Read docs/setup.md and AGENTS.md completely before doing anything.
+   If the request is for the offline coding demo or CMS is blocked for Coding, follow
+   [Offline coding demo](../../apps/coding/README.md#offline-coding-demo), start both local web clients and stop.
+   Do not download reference data or provision Fabric.
 2. Ask which apps the person wants and whether to install locally or deploy to Fabric. For local only, follow
    [local setup](../../docs/setup.md#local-setup-without-fabric), check the selected apps and stop. Keep optional
    chat and model calls off unless approved. Never provision a workspace to satisfy a local-only request.

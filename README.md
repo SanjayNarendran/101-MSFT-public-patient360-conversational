@@ -2,7 +2,14 @@
 
 Follow a simulated encounter from the clinical note to the codes on a claim. Open the supporting evidence in Patient 360, review a proposed correction in the Coding Command Center, or examine claims and denials across a hospital system in Revenue Cycle. Digital Quality Measures shows how the evidence in the record affects care gaps. The research workflow includes cohort discovery, data requests and delivery, imaging and conversational insights.
 
-**Start here:** [Local setup without Fabric](docs/setup.md#local-setup-without-fabric) · [Full Fabric setup](docs/setup.md#1-questions-to-ask-first) · [Architecture](#architecture)
+**Start here:** [Offline coding demo](apps/coding/README.md#offline-coding-demo) · [Local setup without Fabric](docs/setup.md#local-setup-without-fabric) · [Full Fabric setup](docs/setup.md#1-questions-to-ask-first) · [Architecture](#architecture)
+
+**CMS or other data sources blocked?** The [5.3 MiB DuckDB snapshot](data/coding-demo.duckdb) supplies five
+simulated Patient 360 records and an interactive Coding Command Center. The change calendar covers January 2025
+through December 2028. Unpublished changes are labelled expected or proposed. Give your setup agent this prompt:
+
+> Follow “Offline coding demo” in apps/coding/README.md in a fresh checkout. Restore data/coding-demo.duckdb
+> and start both web clients in snapshot mode. Skip all source downloads, live refresh, Copilot and Fabric.
 
 | Application | What to try | Local address |
 |---|---|---|
@@ -24,7 +31,7 @@ Follow a simulated encounter from the clinical note to the codes on a claim. Ope
 | 6. Patient 360 and Ask | One patient's whole record on a lifetime timeline, read where each part lives (Epic, the PACS, the imaging archive, the documents, tumour genomics), with CT, MRI, X-ray, slide, document and genome viewers; **Ask**, a conversation with GitHub Copilot about one patient or many that answers with the same viewers. Locally and as a **Fabric App** | Done |
 | 7. Optional applications | Coding Command Center, the Patient 360 Coding tab, Revenue Cycle and Digital Quality Measures, with local builders and optional Fabric hosting | Done |
 
-**What the clone contains.** The source includes handwritten simulation templates, tests, interface assets and [presentation figures](presentation/assets/img/NOTICE.md). Setup downloads source material from its publishers and builds the databases, charts, claims and snapshots on your computer. There are no database dumps, patient archives, saved conversations or tenant settings in Git. The base hospital cohort has 3,539 synthetic patients. Coding adds episodes for three of them and two new simulated patients. The optional [15 TCGA research cases](research/README.md) are public and de-identified, with synthetic display names.
+**What the clone contains.** The source includes the five-chart coding snapshot, handwritten simulation templates, tests, interface assets and [presentation figures](presentation/assets/img/NOTICE.md). Full setup downloads the source material and builds the working databases on your computer. Patient archives, saved conversations and tenant settings stay out of Git. The base hospital cohort has 3,539 synthetic patients. Coding adds episodes for three of them and two new simulated patients. The optional [15 TCGA research cases](research/README.md) are public and de-identified, with synthetic display names.
 
 ## Set it up with an AI agent
 

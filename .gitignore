@@ -13,6 +13,10 @@ data/
 research/*/work/
 *.duckdb
 *.duckdb.wal
+# Only the reviewed five-chart offline demo is distributed. Keep all working databases ignored.
+!/data/
+/data/*
+!/data/coding-demo.duckdb
 .pytest_cache/
 
 .venv/

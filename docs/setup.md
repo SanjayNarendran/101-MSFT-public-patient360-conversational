@@ -20,6 +20,10 @@ one after another; the research pipelines can run in a second terminal while Sta
 
 ## Local setup without Fabric
 
+**For Coding and Patient 360 on a network that blocks data downloads**, follow the
+[offline coding demo](../apps/coding/README.md#offline-coding-demo) instead of the steps below.
+It uses the snapshot in this repository. No publisher access, Java, live app server or tenant is required.
+
 First ask which apps the person wants, whether to use Copilot and whether they want any cloud deployment.
 For a local install, skip the tenant questions and all deployment steps. Use a new checkout, a local disk with
 room for the inputs and working files (allow 25 GB for this path), Python 3.12, git and Node 22.12+ (22.x) or 24.
